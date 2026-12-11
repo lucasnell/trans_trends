@@ -1,0 +1,244 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Collaborator pitfall rows: 130 | blank in all six taxa: 18 
+Transects: BTL-1, BTL-2, HAG-1, HAG1, HEL-1, KAL-1, NES, NON, VIN 
+
+Our 2012 pitfall rows, with collaborator rows whose counts match
+(our set-col  <-  collaborator 'Date set'-'Date collected', row number)
+
+btl   5 m  05/19-06/05  <-  06/05-06/19 [20]
+btl   5 m    NA -06/05  <-  06/05-06/05 [1]
+btl   5 m  06/19-07/03  <-  avg of   NA -07/03 [76] &   NA -07/03 [115]
+btl   5 m  07/17-07/31  <-    NA -07/31 [92]
+btl   5 m  07/17-08/09  <-  06/26-08/09 [39]
+btl  50 m  05/19-06/05  <-  06/05-06/19 [21]
+btl  50 m  06/05-06/22  <-  06/22-06/05 [2]
+btl  50 m  06/19-07/03  <-    NA -07/03 [116]
+btl  50 m  07/17-07/31  <-    NA -07/31 [93]
+btl  50 m  07/17-08/09  <-  06/26-08/09 [40]
+btl 150 m  05/19-06/05  <-  06/05-06/19 [22]
+btl 150 m  06/05-06/22  <-  06/22-06/05 [3]
+btl 150 m  06/19-07/03  <-    NA -07/03 [78]
+btl 150 m  07/17-07/31  <-    NA -07/31 [94]
+btl 150 m  07/17-08/09  <-  06/26-08/09 [41]
+btl 200 m  06/19-07/03  <-    NA -07/03 [117]
+hag   5 m  05/19-06/05  <-  no match
+hag   5 m  06/05-06/22  <-  06/22-06/05 [4]
+hag   5 m  06/19-07/03  <-  avg of 06/19-07/03 [59] &   NA -07/03 [118]
+hag   5 m  07/17-07/31  <-    NA -07/31 [79]
+hag   5 m  07/17-08/09  <-  06/26-08/09 [42]
+hag  50 m  05/19-06/05  <-  06/05-06/19 [24]
+hag  50 m  06/05-06/22  <-  06/22-06/05 [5]
+hag  50 m  06/19-07/03  <-  avg of   NA -07/03 [95] &   NA -07/03 [119]
+hag  50 m  07/17-07/31  <-    NA -07/31 [80]
+hag  50 m  07/17-08/09  <-  06/26-08/09 [43]
+hag 150 m  05/19-06/05  <-  06/05-06/19 [25]
+hag 150 m  06/05-06/22  <-  06/22-06/05 [6]
+hag 150 m  06/19-07/03  <-  avg of   NA -07/03 [96] &   NA -07/03 [120]
+hag 150 m  07/17-07/31  <-    NA -07/31 [81]
+hag 150 m  07/17-08/09  <-  06/26-08/09 [44]
+hag 500 m  05/19-06/05  <-  06/05-06/19 [26]
+hag 500 m  06/05-06/22  <-  06/22-06/05 [7];   NA -06/05 [111]
+hag 500 m  06/19-07/03  <-  avg of   NA -07/03 [97] &   NA -07/03 [121]
+hag 500 m  07/17-07/31  <-    NA -07/31 [82]
+hag 500 m  07/17-08/09  <-  06/26-08/09 [45]
+kal   5 m  05/19-06/05  <-  06/05-06/19 [27]
+kal   5 m  06/05-06/22  <-  06/22-06/05 [8]
+kal   5 m  06/19-07/03  <-  avg of   NA -07/03 [83] &   NA -07/03 [122]
+kal   5 m  07/17-07/31  <-    NA -07/31 [98]
+kal  50 m  05/19-06/05  <-  06/05-06/19 [28]
+kal  50 m  06/05-06/22  <-  06/22-06/05 [9]
+kal  50 m  06/19-07/03  <-  avg of 06/19-07/03 [64] &   NA -07/03 [123]
+kal  50 m  07/17-07/31  <-    NA -07/31 [99]
+kal 150 m  05/19-06/05  <-  06/05-06/19 [29]
+kal 150 m  06/05-06/22  <-  06/22-06/05 [10]
+kal 150 m  06/19-07/03  <-  avg of 06/19-07/03 [65] &   NA -07/03 [124]
+kal 150 m  07/17-07/31  <-    NA -07/31 [100]
+non   5 m  05/19-06/05  <-  06/05-06/19 [33]
+non   5 m  06/05-06/23  <-  06/23-06/05 [14]
+non   5 m  06/19-07/03  <-  avg of 06/19-07/03 [69] &   NA -07/03 [114]
+non   5 m  07/17-07/31  <-    NA -07/31 [86]
+non   5 m  07/17-08/09  <-  06/26-08/09 [51]
+non  50 m  05/19-06/05  <-  06/05-06/19 [34]
+non  50 m  06/05-06/23  <-  06/23-06/05 [15]
+non  50 m  06/19-07/03  <-  avg of   NA -07/03 [87] &   NA -07/03 [112]
+non  50 m  07/17-08/09  <-    NA -08/09 [103]
+non 150 m  05/19-06/05  <-  06/05-06/19 [35]
+non 150 m  06/05-06/23  <-  06/23-06/05 [16]
+non 150 m  06/19-07/03  <-  avg of   NA -07/03 [88] &   NA -07/03 [113]
+non 150 m  07/17-07/31  <-    NA -07/31 [107]
+non 150 m  06/26-08/09  <-  06/26-08/09 [52]
+vin   5 m  05/19-06/05  <-  06/05-06/19 [36]
+vin   5 m  06/05-06/23  <-  06/23-06/05 [17]
+vin   5 m  06/19-07/03  <-  avg of   NA -07/03 [89] &   NA -07/03 [128]
+vin   5 m  07/17-07/31  <-    NA -07/31 [104]
+vin   5 m  06/26-08/09  <-  06/26-08/09 [53]
+vin  50 m  05/19-06/05  <-  06/05-06/19 [37]
+vin  50 m  06/05-06/23  <-  06/23-06/05 [18]
+vin  50 m  06/19-07/03  <-  avg of   NA -07/03 [90] &   NA -07/03 [129]
+vin  50 m  07/17-07/31  <-    NA -07/31 [105]
+vin  50 m  06/26-08/09  <-  06/26-08/09 [54]
+vin 150 m  05/19-06/05  <-  06/05-06/19 [38]
+vin 150 m  06/05-06/23  <-  06/23-06/05 [19]
+vin 150 m  06/19-07/03  <-  avg of   NA -07/03 [91] &   NA -07/03 [130]
+vin 150 m  07/17-07/31  <-    NA -07/31 [106]
+vin 150 m  06/26-08/09  <-  06/26-08/09 [55]
+
+Summary of date patterns (our dates -> collaborator dates):
+# A tibble: 12 × 3
+   ours          theirs                         n
+   <chr>         <chr>                      <int>
+ 1 "  NA -06/05" "06/05-06/05"                  1
+ 2 "05/19-06/05" "06/05-06/19"                 15
+ 3 "05/19-06/05" "no match"                     1
+ 4 "06/05-06/22" "06/22-06/05"                  8
+ 5 "06/05-06/22" "06/22-06/05;   NA -06/05"     1
+ 6 "06/05-06/23" "06/23-06/05"                  6
+ 7 "06/19-07/03" "  NA -07/03"                  3
+ 8 "06/19-07/03" "average of two rows"         14
+ 9 "06/26-08/09" "06/26-08/09"                  4
+10 "07/17-07/31" "  NA -07/31"                 15
+11 "07/17-08/09" "  NA -08/09"                  1
+12 "07/17-08/09" "06/26-08/09"                  8
+
+Total catch of the six taxa across analysed plots, by period (plots with a
+non-blank row in each):
+# A tibble: 6 × 4
+  period                  plots total per_plot
+  <chr>                   <int> <dbl>    <dbl>
+1 A: ?-06/05                 15   963     64.2
+2 B: 06/05-06/19             14   753     53.8
+3 C1: 07/03, first block     14   465     33.2
+4 C2: 07/03, second block    14   275     19.6
+5 D: ?-07/31                 14   275     19.6
+6 E: ?-08/09                 12   136     11.3
+
+Similarity between periods within plot and taxon:
+A: ?-06/05               vs B: 06/05-06/19           rho = 0.70 (n = 84 plot-taxa) 
+A: ?-06/05               vs C1: 07/03, first block   rho = 0.65 (n = 84 plot-taxa) 
+A: ?-06/05               vs C2: 07/03, second block  rho = 0.40 (n = 84 plot-taxa) 
+A: ?-06/05               vs D: ?-07/31               rho = 0.29 (n = 84 plot-taxa) 
+A: ?-06/05               vs E: ?-08/09               rho = 0.34 (n = 72 plot-taxa) 
+B: 06/05-06/19           vs C1: 07/03, first block   rho = 0.68 (n = 78 plot-taxa) 
+B: 06/05-06/19           vs C2: 07/03, second block  rho = 0.58 (n = 78 plot-taxa) 
+B: 06/05-06/19           vs D: ?-07/31               rho = 0.48 (n = 78 plot-taxa) 
+B: 06/05-06/19           vs E: ?-08/09               rho = 0.47 (n = 66 plot-taxa) 
+C1: 07/03, first block   vs C2: 07/03, second block  rho = 0.53 (n = 78 plot-taxa) 
+C1: 07/03, first block   vs D: ?-07/31               rho = 0.35 (n = 78 plot-taxa) 
+C1: 07/03, first block   vs E: ?-08/09               rho = 0.36 (n = 66 plot-taxa) 
+C2: 07/03, second block  vs D: ?-07/31               rho = 0.68 (n = 78 plot-taxa) 
+C2: 07/03, second block  vs E: ?-08/09               rho = 0.54 (n = 66 plot-taxa) 
+D: ?-07/31               vs E: ?-08/09               rho = 0.66 (n = 66 plot-taxa) 
+
+
+==== Infalls: E5 pairs in the collaborator's sheets ====
+New names:
+• `` -> `...16`
+
+(rawinfalls) sheet, HAG 5 m, 2012/06/05-06/19:
+# A tibble: 8 × 10
+   xrow set        col        Transect Distance Chironomus Tanytarsus
+  <dbl> <date>     <date>     <chr>    <chr>    <chr>      <chr>     
+1    48 2012-06-05 2012-06-19 HAG-1    5        4          291       
+2    49 2012-06-05 2012-06-19 HAG-1    5        7          468       
+3    50 2012-06-05 2012-06-19 HAG-1    50       129        282       
+4    52 2012-06-05 2012-06-19 HAG-1    500      10         108       
+5    53 2012-06-05 2012-06-19 HAG-2    5        21         140       
+6    54 2012-06-05 2012-06-19 HAG-2    5        38         148       
+7    55 2012-06-05 2012-06-19 HAG-2    50       205        389       
+8    56 2012-06-05 2012-06-19 HAG-2    500      16         199       
+  ...16       `Total in sample` NOTES
+  <chr>       <chr>             <chr>
+1 SUBSAMPLE   770               1    
+2 SUBSAMPLE   770               2    
+3 <NA>        435               <NA> 
+4 <NA>        124               <NA> 
+5 SUBSAMPLE 1 347               <NA> 
+6 SUBSAMPLE 2 347               <NA> 
+7 <NA>        619               <NA> 
+8 <NA>        227               <NA> 
+
+(rawinfalls) sheet, NON and KAL, 2012/07/17-07/31:
+# A tibble: 10 × 10
+    xrow set        col        Transect Distance   Chironomus Tanytarsus ...16
+   <dbl> <date>     <date>     <chr>    <chr>      <chr>      <chr>      <chr>
+ 1   169 2012-07-17 2012-07-31 KAL-1    50         2          729        <NA> 
+ 2   170 2012-07-17 2012-07-31 KAL-1    150        6          578        <NA> 
+ 3   174 2012-07-17 2012-07-31 NON      5          0          243        <NA> 
+ 4   175 2012-07-17 2012-07-31 NON      50         0          360        <NA> 
+ 5   176 2012-07-17 2012-07-31 NON      150        0          181        <NA> 
+ 6   177 2012-07-17 2012-07-31 NON      50 (TOTAL) 0          601        <NA> 
+ 7   178 2012-07-17 2012-07-31 NON      50(sub)    0          158        <NA> 
+ 8   179 2012-07-17 2012-07-31 NON      50(sub)    0          121        <NA> 
+ 9   180 2012-07-17 2012-07-31 NON      50(sub)    0          185        <NA> 
+10   181 2012-07-17 2012-07-31 NON      50(sub)    0          157        <NA> 
+   `Total in sample` NOTES                                                  
+   <chr>             <chr>                                                  
+ 1 925               <NA>                                                   
+ 2 594               <NA>                                                   
+ 3 257               <NA>                                                   
+ 4 403               1 coll.,1apocrita, 6mites,1 slug,1weevil,3staphy,10opil
+ 5 190               <NA>                                                   
+ 6 601               <NA>                                                   
+ 7 158               <NA>                                                   
+ 8 121               <NA>                                                   
+ 9 185               <NA>                                                   
+10 159               <NA>                                                   
+
+(rawinfalls) sheet, BTL, 2012/06/19-07/03 (raw transect labels):
+# A tibble: 6 × 10
+   xrow set        col        Transect Distance Chironomus Tanytarsus ...16
+  <dbl> <date>     <date>     <chr>    <chr>    <chr>      <chr>      <chr>
+1    73 2012-06-19 2012-07-03 BTL-1    5        7          449        <NA> 
+2    74 2012-06-19 2012-07-03 BTL-1    50       36         888        <NA> 
+3    75 2012-06-19 2012-07-03 BTL-1    80       27         400        <NA> 
+4    76 2012-06-19 2012-07-03 BTL-1    150      7          53         <NA> 
+5    77 2012-06-19 2012-07-03 BTL-2    5        14         653        <NA> 
+6    78 2012-06-19 2012-07-03 BTL-2    150      20         345        <NA> 
+  `Total in sample` NOTES
+  <chr>             <chr>
+1 464               <NA> 
+2 1244              <NA> 
+3 905               <NA> 
+4 98                <NA> 
+5 682               <NA> 
+6 430               <NA> 
+
+Sheet4 (processing sheet for infalls set 06/05, counted 06/20), HAG rows:
+# A tibble: 9 × 10
+  ...1                ...2  ...3  ...4  ...5  ...6  ...7  ...8    ...9       
+  <chr>               <chr> <chr> <chr> <chr> <chr> <chr> <chr>   <chr>      
+1 Madeline Raudenbush HAG-1 5     770   4     291   <NA>  3 brach SUBSAMPLE  
+2 Madeline Raudenbush HAG-1 5     770   7     468   <NA>  5 sim   SUBSAMPLE  
+3 Elsemarie deVries   HAG-1 50    435   129   282   21    3 brach <NA>       
+4 Elsemarie deVries   HAG-1 150   196   48    143   4     1       <NA>       
+5 Alex Linz           HAG-1 500   124   10    108   4     1 brach 1 liny     
+6 Alex Linz           HAG-2 5     347   21    140   1     <NA>    SUBSAMPLE 1
+7 Alex Linz           HAG-2 5     347   38    148   1     <NA>    SUBSAMPLE 2
+8 Madeline Raudenbush HAG-2 50    619   205   389   11    9 brach <NA>       
+9 Elsemarie deVries   HAG-2 500   227   16    199   10    2 brach <NA>       
+  ...10
+  <chr>
+1 1    
+2 2    
+3 <NA> 
+4 <NA> 
+5 <NA> 
+6 <NA> 
+7 <NA> 
+8 <NA> 
+9 <NA> 
+
+2012 infall set dates in the 'infalls 2012' sheet, by transect:
+# A tibble: 10 × 3
+   transect set            n
+   <chr>    <date>     <int>
+ 1 BTL1     2012-05-22     3
+ 2 BTL2     2012-05-22     4
+ 3 FLG      2012-05-23     4
+ 4 HAG1     2012-05-22     4
+ 5 HAG2     2012-05-22     4
+ 6 KAL1     2012-05-22     3
+ 7 NES      2012-05-23     3
+ 8 NON      2012-05-23     3
+ 9 SKF      2012-05-23     4
+10 VIN      2012-05-23     3

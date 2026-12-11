@@ -3,6 +3,10 @@
 *Note: dates are written year/month/day (e.g., 2012/06/05), or month/day when
 the year is clear from context (e.g., 06/05).*
 
+**Update:** the original 2012 entry sheets show that pair 1's two rows are
+subsamples of one hag 5 m sample, so the pair 1 analysis below no longer
+determines the data. See "Decision". Pair 2 is still assigned by prediction.
+
 Scripts and saved outputs are in `review/` and are cited by number below, for
 example (12) is `12-e5-assign-pairs.R` and `12-e5-assign-pairs-output.txt`.
 
@@ -226,20 +230,25 @@ In every case, drop the NA rows of pairs 3 and 4.
 
 ## Decision
 
-Both pairs were assigned as predicted (option 2). `00-clean-data-round1.R`
-relabels line 863 as btl 50 m 2012/06/19–07/03 and line 944 as kal 5 m
-2012/07/17–07/31, identifying rows by their values rather than position.
-Lines 864 and 942 stay at hag 5 m and non 50 m. Pairs 3–4's NA copies are
-dropped by the NA-count filter added for E3.
+**Pair 1 (superseded by the original entry sheets).** A collaborator's 2012
+entry and processing sheets label lines 863 and 864 "SUBSAMPLE 1" and
+"SUBSAMPLE 2" of hag 5 m 2012/06/05–06/19, both with "Total in sample" 770,
+which equals their summed midges (`24-jamie-2012-files-output.txt`). The
+collaborator agrees. `00-clean-data-round1.R` now sums them into one hag 5 m
+sample (11 large and 759 small midges), and btl 50 m 2012/06/19–07/03 stays
+missing. The earlier prediction-based assignment of line 863 to btl 50 m was
+wrong. This fits the doubt raised above, that neither row looked like hag 5 m
+in early June: each was only part of the sample.
 
-The rebuilt data match the expected values (18). The 2012 midge rates are
-hag 5 m 155.5, btl 50 m 46.9, non 50 m 40.6, and kal 5 m 77.8 midges/day.
-hag 5 m, btl 50 m, and non 50 m each have six samples and kal 5 m has four,
-with no duplicates or overlaps.
+**Pair 2 (assigned as predicted).** The entry sheets label both copies non
+50 m and have no kal 5 m sample for 2012/07/17–07/31, so they don't settle it.
+`00-clean-data-round1.R` relabels line 944 as kal 5 m 2012/07/17–07/31,
+identifying the row by its values. Line 942 stays at non 50 m. When reporting
+this, say that it rests on prediction (92–95% accuracy on known test pairs at
+that evidence strength).
 
-When reporting this, say that the pair 1 assignment rests on weaker evidence
-(81–87% accuracy at that evidence strength) and a doubtful premise, but
-changes rates by under 0.05 log units.
+Pairs 3–4's NA copies are dropped by the NA-count filter added for E3. The
+current hag 5 m and btl 50 m values are checked in `21-check-e4-july-fix-output.txt`.
 
 ## References
 

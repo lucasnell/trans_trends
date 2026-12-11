@@ -97,38 +97,44 @@ if (any(pit_mismatch$column != "acar_total")) {
 pit <- bind_rows(p1, anti_join(p2, p1, by = c("lakeid", "dist", "trans",
                                               "setdate", "coldate")))
 
-# In 2012, nine pitfall samples are recorded as 2012-07-17 to 08-09; at eight
-# plots this overlaps a 07-17 to 07-31 sample from the same trap. Infall traps
-# at these plots were serviced on 07-17, 07-31, and 08-09, so these are taken
-# to be 07-31 to 08-09 samples with a mis-entered set date. Non 50 m has no
-# 07-17 to 07-31 pitfall sample but gets the same correction, because its
-# infall trap was serviced on 07-31 (review/20-e4-infall-dates-output.txt):
-e4_july <- with(pit, lakeid == "myv" & setdate == as.Date("2012-07-17") &
-                    coldate == as.Date("2012-08-09")) %in% TRUE
-stopifnot(sum(e4_july) == 9)
-# Non 150 m and vin 5, 50, and 150 m have a 2012-06-26 to 08-09 sample (44
-# days) that overlaps three other samples, and no other sample ending 08-09.
-# No infall trap was serviced on 06-26, and counts are low, so these are also
-# taken to be 07-31 to 08-09 samples:
-e4_44d <- with(pit, lakeid == "myv" & setdate == as.Date("2012-06-26") &
-                   coldate == as.Date("2012-08-09")) %in% TRUE
-stopifnot(sum(e4_44d) == 4)
-# At 15 plots, a 2012-06-05 to 06-22 (btl, hag, kal) or 06-23 (non, vin)
-# sample overlaps the next sample, set 06-19. The pitfall collection dates are
-# kept, and the next sample's set date is moved to them. Infall traps were
-# serviced on 06-19 instead, so this assumes pitfalls and infalls were
-# serviced on different days, as in 2011, 2014, and 2015
-# (review/22-date-agreement-corrected-output.txt). Btl 5 m has no 06-05 sample
-# but gets the same set date as the other btl plots:
-e4_june <- with(pit, lakeid == "myv" & dist != 200 & setdate == as.Date("2012-06-19") &
-                    coldate == as.Date("2012-07-03")) %in% TRUE
-stopifnot(sum(e4_june) == 16)
+# 2012 pitfall dates (E4). Checked against the original 2012 entry file
+# (pitRaw2012.csv, from a collaborator; review/24-jamie-2012-files-output.txt)
+# and confirmed with him:
+#
+# 1. Samples recorded 2012-06-05 to 06-22 (btl, hag, kal) or 06-23 (non, vin)
+#    were entered with "set 06-22/06-23, collected 06-05". The set dates are
+#    May dates entered as June: infall traps at these sites were set on
+#    05-22 (btl, hag, kal) and 05-23 (non, vin). They become 05-22/05-23 to
+#    06-05. Btl 5 m's sample from this batch (set date missing here; entered
+#    as 06-05 to 06-05) becomes 05-22 to 06-05.
+# 2. Samples recorded 2012-05-19 to 06-05 were entered as 06-05 to 06-19; the
+#    05-19 set date was inferred during earlier curation. They become 06-05 to
+#    06-19.
+# 3. All 13 samples collected 2012-08-09 were entered as set 06-26; earlier
+#    curation changed nine of them to 07-17. Pitfall and infall traps were
+#    serviced on 07-31, and a July set date earlier than that would overlap
+#    the 07-17 to 07-31 samples, so all 13 become 07-31 to 08-09.
+e4_may <- with(pit, lakeid == "myv" & setdate == as.Date("2012-06-05") &
+                   coldate %in% as.Date(c("2012-06-22", "2012-06-23"))) %in% TRUE
+e4_btl5 <- with(pit, lakeid == "myv" & trans == "btl" & dist == 5 &
+                    is.na(setdate) & coldate == as.Date("2012-06-05")) %in% TRUE
+e4_jun <- with(pit, lakeid == "myv" & setdate == as.Date("2012-05-19") &
+                   coldate == as.Date("2012-06-05")) %in% TRUE
+e4_aug <- with(pit, lakeid == "myv" & coldate == as.Date("2012-08-09") &
+                   setdate %in% as.Date(c("2012-06-26", "2012-07-17"))) %in% TRUE
+stopifnot(sum(e4_may) == 15, sum(e4_btl5) == 1, sum(e4_jun) == 16,
+          sum(e4_aug) == 13)
 pit <- pit |>
     mutate(setdate = case_when(
-        e4_july | e4_44d ~ as.Date("2012-07-31"),
-        e4_june & trans %in% c("btl", "hag", "kal") ~ as.Date("2012-06-22"),
-        e4_june & trans %in% c("non", "vin") ~ as.Date("2012-06-23"),
-        .default = setdate))
+        (e4_may | e4_btl5) & trans %in% c("btl", "hag", "kal") ~ as.Date("2012-05-22"),
+        e4_may & trans %in% c("non", "vin") ~ as.Date("2012-05-23"),
+        e4_jun ~ as.Date("2012-06-05"),
+        e4_aug ~ as.Date("2012-07-31"),
+        .default = setdate),
+        coldate = case_when(
+            e4_may ~ as.Date("2012-06-05"),
+            e4_jun ~ as.Date("2012-06-19"),
+            .default = coldate))
 
 
 
@@ -196,23 +202,33 @@ colnames(inf1)[which(!colnames(inf1) %in% colnames(inf2))]
 i1 <- inf1 |>
     unique()  # one row is duplicated
 
-# Two 2012 samples appear twice under one plot and date (lines 863-864 and
-# 942/944 of infalls-08-17.csv). Curation notes say one copy of each is a
-# mislabelled sample from a plot whose sample is missing (btl 50 m
-# 2012-06-19 to 07-03, and kal 5 m 2012-07-17 to 07-31). Field sheets aren't
-# available, so each copy is assigned to the slot predicted from other
-# distances, neighbouring samples, and season (review/E5-pair-assignment.md;
-# about 81-87% and 92-95% accurate on known cases with similar evidence).
+# Two 2012 samples appear twice under one plot and date (E5).
+# - Hag 5 m 2012-06-05 to 06-19 (lines 863-864 of infalls-08-17.csv): the
+#   original entry and processing sheets label these "SUBSAMPLE 1" and
+#   "SUBSAMPLE 2", both with "Total in sample" 770, which equals their summed
+#   midges (review/24-jamie-2012-files-output.txt; confirmed by a
+#   collaborator). They are summed into one sample.
+# - Non 50 m 2012-07-17 to 07-31 (lines 942/944): curation notes say one copy
+#   is probably the missing kal 5 m sample. Field sheets don't say which, so
+#   line 944 is assigned to kal 5 m as predicted from other distances,
+#   neighbouring samples, and season (review/E5-pair-assignment.md; about
+#   92-95% accurate on known cases with similar evidence).
 # Rows are identified by their values, not row position:
-e5_to_btl50 <- with(i1, lakeid == "myv" & trans == "hag" & dist == 5 &
-                        setdate == as.Date("2012-06-05") &
-                        coldate == as.Date("2012-06-19") &
-                        bgch == 4 & smch == 291) %in% TRUE   # line 863
+e5_hag5_a <- with(i1, lakeid == "myv" & trans == "hag" & dist == 5 &
+                      setdate == as.Date("2012-06-05") &
+                      coldate == as.Date("2012-06-19") &
+                      bgch == 4 & smch == 291) %in% TRUE    # line 863
+e5_hag5_b <- with(i1, lakeid == "myv" & trans == "hag" & dist == 5 &
+                      setdate == as.Date("2012-06-05") &
+                      coldate == as.Date("2012-06-19") &
+                      bgch == 7 & smch == 468) %in% TRUE    # line 864
 e5_to_kal5 <- with(i1, lakeid == "myv" & trans == "non" & dist == 50 &
                        setdate == as.Date("2012-07-17") &
                        coldate == as.Date("2012-07-31") &
                        bgch == 0 & smch == 601) %in% TRUE    # line 944
-stopifnot(sum(e5_to_btl50) == 1, sum(e5_to_kal5) == 1)
+stopifnot(sum(e5_hag5_a) == 1, sum(e5_hag5_b) == 1, sum(e5_to_kal5) == 1,
+          all(i1$fract_bgch[e5_hag5_a | e5_hag5_b] == 1),
+          all(i1$fract_smch[e5_hag5_a | e5_hag5_b] == 1))
 # At kal 5, 50, and 150 m, one infall sample starts before the previous one
 # was collected, in 2008 (set 06-23, previous collected 06-26) and 2011 (set
 # 07-19, previous collected 07-20). Pitfall traps at these plots were serviced
@@ -228,12 +244,11 @@ i1 <- i1 |>
     mutate(setdate = case_when(e7_2008 ~ as.Date("2008-06-26"),
                                e7_2011 ~ as.Date("2011-07-20"),
                                .default = setdate)) |>
-    mutate(trans = case_when(e5_to_btl50 ~ "btl", e5_to_kal5 ~ "kal",
-                             .default = trans),
-           dist = case_when(e5_to_btl50 ~ 50, e5_to_kal5 ~ 5,
-                            .default = dist),
-           setdate = if_else(e5_to_btl50, as.Date("2012-06-19"), setdate),
-           coldate = if_else(e5_to_btl50, as.Date("2012-07-03"), coldate)) |>
+    mutate(bgch = if_else(e5_hag5_b, bgch + i1$bgch[e5_hag5_a], bgch),
+           smch = if_else(e5_hag5_b, smch + i1$smch[e5_hag5_a], smch),
+           trans = if_else(e5_to_kal5, "kal", trans),
+           dist = if_else(e5_to_kal5, 5, dist)) |>
+    filter(!e5_hag5_a) |>
     select(lakeid, dist, trans, setdate, coldate, daysout,
            contains("bgch"), contains("smch"))
 

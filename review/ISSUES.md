@@ -29,9 +29,11 @@ root. Each script's output is saved next to it:
 | `18-check-e5-fix.R` | `18-check-e5-fix-output.txt` | E5: checks the pair 1–2 reassignment in `00-clean-data-round1.R` |
 | `19-check-e7-fix.R` | `19-check-e7-fix-output.txt` | E7: checks the Kálfaströnd set-date corrections; remaining overlaps |
 | `20-e4-infall-dates.R` | `20-e4-infall-dates-output.txt` | E4: pitfall versus infall service dates (all years and 2012) |
-| `21-check-e4-july-fix.R` | `21-check-e4-july-fix-output.txt` | E4: checks the July, 44-day, and June date corrections; remaining 2012 overlaps and trap-days |
+| `21-check-e4-july-fix.R` | `21-check-e4-july-fix-output.txt` | E4 date corrections and E5 hag 5 m merge; remaining 2012 overlaps and trap-days |
 | `22-date-agreement-corrected.R` | `22-date-agreement-corrected-output.txt` | E4: pitfall versus infall service-date agreement after all corrections |
 | `23-compare-myv-arth.R` | `23-compare-myv-arth-output.txt` | Regenerated `myv_arth.csv` versus the previous version |
+| `23-compare-myv-arth.R` | `23-compare-myv-arth-output-2.txt` | Second run: `myv_arth.csv` after the collaborator-based E4 and E5 fixes versus commit `af5baac` |
+| `24-jamie-2012-files.R` | `24-jamie-2012-files-output.txt` | E4, E5: our 2012 rows versus the collaborator's 2012 entry files |
 
 Status key: **Open**, **Resolved**, **Partly resolved**.
 
@@ -150,7 +152,7 @@ the same for midges.
 - `data/myv_arth.csv` has been regenerated with both fixes (see "Regenerated
   data" below).
 
-### E4. Overlapping pitfall deployments in 2012 — Resolved
+### E4. Overlapping pitfall deployments in 2012 — Partly resolved (dates corrected; 07/03 double counts open)
 
 31 samples in 2012 have a `setdate` earlier than the previous sample's
 `coldate` at the same plot (02). This is why 2012 has 85 sampling days inside
@@ -162,59 +164,63 @@ groups, all from `pitfalls-08-17.csv`. Counts differ within every group, so
 the samples are distinct catches, not duplicate entries (06). No 2012 sample equals the sum of two or more other samples from its plot, or the average of two, on any count column (08).
 
 Infall dates at the same plots (20). In other years, 95% of pitfall service
-dates match an infall service date exactly at the same plot; in 2012, 72% do.
-2012 infall samples follow an unbroken two-week schedule (05/22 or 05/23, then
-06/05, 06/19, 07/03, 07/17, 07/31, and 08/09) with no overlaps. What this
-implies for each pattern:
+dates match an infall service date exactly at the same plot; in 2012, 72% did
+before correction. 2012 infall samples follow an unbroken two-week schedule
+(05/22 or 05/23, then 06/05, 06/19, 07/03, 07/17, 07/31, and 08/09) with no
+overlaps.
 
-- July pairs (07/17–07/31 and 07/17–08/09): infall has 07/17–07/31 and
-  07/31–08/09 at every plot, so the second pitfall set date is most likely
-  07/31 (9 days, not 23). This also explains the lower counts in those samples.
-- 06/26–08/09 at Nóntangi 150 m and Vindbelgur: these plots have no other
-  sample ending 08/09, and no infall service happened on 06/26, so this is
-  probably the 07/31–08/09 sample. That is less certain, because 06/26 is not a
-  simple typo for 07/31.
-- June (06/05–06/22 or 06/23, then 06/19–07/03): infall was serviced on 06/19
-  at all five sites and on neither 06/22 nor 06/23. This points to the
-  06/22 and 06/23 collection dates being wrong, not the 06/19 set dates. It is
-  the reverse of question 1 in `E4-2012-overlaps.md`. Against this, the
-  06/22 (Fellshóll, Haganes, and Kálfaströnd) versus 06/23 (Nóntangi and
-  Vindbelgur) split looks like a real two-day field visit. Also, the 2012
-  pitfall start (05/19) doesn't match the infall start (05/22 or 05/23), so
-  the two trap types weren't always serviced together that year.
-- No pitfall sample covers 07/03–07/17 at any plot, although infall was
-  serviced on both dates.
+Original entry file (24). A collaborator supplied the 2012 entry files
+(`pitRaw2012.csv` and `2012 Myvatn Transect Data.xlsx`, on Box in
+`_trans_trends/jamie-data-raw`; not copied into this repo). Every 2012 pitfall
+row in `pitfalls-08-17.csv` matches a row there on six taxa, or the average of
+two rows. The dates there differ from ours:
 
-Status: the collaborator can't help, because the dataset predates him, so the
-remaining patterns must be decided from the data. Corrections applied in
-`00-clean-data-round1.R` (21):
+- Our 05/19–06/05 samples are entered as 06/05–06/19; the 05/19 set date was
+  inferred during earlier curation (its own `comments 2` says so).
+- Our 06/05–06/22 or 06/23 samples are entered as "set 06/22 or 06/23,
+  collected 06/05". The 06/22 (Fellshóll, Haganes, Kálfaströnd) versus 06/23
+  (Nóntangi, Vindbelgur) split matches the 2012 infall set dates, 05/22 and
+  05/23, at the same sites, so these are May set dates entered as June.
+- All 13 samples collected 08/09 are entered as set 06/26; earlier curation
+  changed nine of them to 07/17.
+- Samples collected 07/31 have no set date there; 07/17 was filled in.
+- Our 06/19–07/03 values are averages of two counts collected 07/03 (three
+  btl plots have one count). See "Still open" below.
 
-- The nine 2012 samples recorded 07/17–08/09 now start 07/31. That includes
-  Nóntangi 50 m, which has no overlapping 07/17–07/31 sample but whose infall
-  trap was serviced on 07/31.
-- The four 06/26–08/09 samples (Nóntangi 150 m and Vindbelgur 5, 50, and
-  150 m) now start 07/31. Those plots go from 107 to 72 pitfall trap-days in
-  2012, in line with 54–72 elsewhere. This is a guess about which sample it
-  is, not a typo fix, since 06/26 doesn't resemble 07/31.
+The collaborator confirmed the May reading (set 05/22 or 05/23, collected
+06/05) and agreed that all samples collected 08/09, including Nóntangi 150 m
+and Vindbelgur, should be set 07/31. A July set date by month correction
+(07/26) would overlap the 07/17–07/31 samples at those plots.
 
-- At 15 plots, a June sample recorded 06/05–06/22 (Fellshóll, Haganes, and
-  Kálfaströnd) or 06/05–06/23 (Nóntangi and Vindbelgur) overlaps the next
-  sample, recorded 06/19–07/03. The pitfall collection dates are kept, and the
-  next sample now starts 06/22 or 06/23. Btl 5 m has no 06/05 sample but gets
-  the same 06/22 set date as the other Fellshóll plots (51 trap-days in 2012,
-  down from 54). This assumes pitfalls were serviced on a different day from
-  infalls, which were serviced on 06/19 at every plot. That also happened in
-  2011, 2014, and 2015, when pitfalls at 13–16 plots were serviced 1, 4, and
-  17 days from the nearest infall service date (22). The alternative (moving
-  the collection dates to 06/19) gives the same trap-days except at btl 5 m.
+Status: corrections applied in `00-clean-data-round1.R` (21). These replace
+the earlier June fix (moving the 06/19 set dates to 06/22 or 06/23), which was
+wrong.
 
-No 2012 pitfall overlaps remain (21). After all corrections, 92.7% of pitfall
-service dates fall on an infall service date (70.4% in 2012, 95.2% in other
-years; 22). The 2012 mismatches are the June service dates above and the first
-set date (05/19 for pitfalls, 05/22 or 05/23 for infalls), which overlaps
-nothing and is left as recorded. `E4-2012-overlaps.md` is kept as a record but won't be sent.
+- 15 samples entered "06/22 or 06/23 to 06/05" become 05/22 (btl, hag, kal)
+  or 05/23 (non, vin) to 06/05. Btl 5 m's sample from this batch, which had no
+  set date and was dropped, becomes 05/22–06/05.
+- 16 samples recorded 05/19–06/05 become 06/05–06/19.
+- All 13 samples collected 08/09 start 07/31.
 
-### E5. Conflicting duplicate samples within `infalls-08-17.csv` — Resolved
+2012 pitfall samples now run 05/22 or 05/23 to 06/05, 06/05–06/19,
+06/19–07/03, 07/17–07/31, and 07/31–08/09, with no overlaps. Every 2012
+pitfall service date now falls on an infall service date (22). Analysed plots
+have 64–65 pitfall trap-days in 2012 (56 at Kálfaströnd; 50–51 where a sample
+is missing or blank).
+
+Still open: the two 07/03 counts. Each plot has one count in the main block of
+`pitRaw2012.csv` (rows 56–107) and a second full set at the end (rows
+112–130). Average catch per plot falls through the season: 54 (06/05–06/19),
+33 (first 07/03 count), 20 (second), 20 (07/31), and 11 (08/09). Within plot
+and taxon, the second count resembles the 07/31 samples (Spearman ρ 0.68)
+more than the first 07/03 count (0.53) (24). So the second set may be the
+missing 07/03–07/17 samples with a wrong collection date. The collaborator
+considers this plausible, since the traps had to be emptied for counting.
+Splitting them requires the original counts, which are only in the
+collaborator's file. `E4-2012-overlaps.md` is kept as a record but won't be
+sent.
+
+### E5. Conflicting duplicate samples within `infalls-08-17.csv` — Resolved (pair 2 by prediction)
 
 Four Mývatn infall samples appear twice within `infalls-08-17.csv` with
 different values (05, 07). The current cleaning keeps both copies, so their
@@ -225,24 +231,22 @@ Details, analyses, limitations, and references are in
 
 - **Pairs 3–4** (non 150 m and vin 5 m, 2008): one copy of each is all NA (a
   "missing data" placeholder and a possibly fallen trap). Drop those rows.
-- **Pairs 1–2** (hag 5 m and non 50 m, 2012): curation notes say one copy of
-  each is probably a mislabelled sample from btl 50 m 2012/06/19–07/03 and
-  kal 5 m 2012/07/17–07/31, which are both missing. Field sheets aren't
-  available. Prediction from other distances, neighbouring samples, and
-  season gives these assignments:
-  - **Pair 2:** line 942 = non 50 m and line 944 = kal 5 m, at 92–95%
-    accuracy on known test pairs at that evidence strength. The choice
-    matters (0.5–0.7 log units).
-  - **Pair 1:** line 864 = hag 5 m, at 81–87%. The premise is doubtful,
-    because neither row looks like hag 5 m in early June, but the choice
-    changes rates by under 0.05 log units.
-- **Decision: both pairs assigned** as predicted. `00-clean-data-round1.R`
-  relabels line 863 as btl 50 m
-  2012/06/19–07/03 and line 944 as kal 5 m 2012/07/17–07/31, identifying
-  rows by their values. Pairs 3–4's NA copies are dropped by the E3
-  NA-count filter. The rebuilt 2012 midge rates match the expected values:
-  hag 5 m 155.5, btl 50 m 46.9, non 50 m 40.6, and kal 5 m 77.8 midges/day.
-  No samples are duplicated or overlapping at these plots (18).
+- **Pair 1** (hag 5 m 2012/06/05–06/19, lines 863–864): the collaborator's
+  entry and processing sheets label these "SUBSAMPLE 1" and "SUBSAMPLE 2",
+  both with "Total in sample" 770, which equals their summed midges (24); the
+  collaborator agrees. `00-clean-data-round1.R` sums them into one sample
+  (11 large and 759 small midges). This replaces the earlier assignment of
+  line 863 to btl 50 m 2012/06/19–07/03, which stays missing. The entry
+  sheet's 06/19–07/03 "BTL-1 50 m" sample belongs to a second Fellshóll
+  transect (BTL-2) that isn't in this dataset: that day's "BTL-1" block
+  includes an 80 m trap, which only BTL-2 has.
+- **Pair 2** (non 50 m 2012/07/17–07/31, lines 942/944): both copies are
+  labelled non 50 m in every collaborator sheet, and no kal 5 m sample exists
+  for that period. Line 944 stays assigned to kal 5 m, as predicted from other
+  distances, neighbouring samples, and season (92–95% accuracy on known test
+  pairs at that evidence strength; the choice matters by 0.5–0.7 log units).
+  Analyses are in `E5-pair-assignment.md`.
+- 2012 midge totals change only at hag 5 m and btl 50 m (21, 23 second run).
 
 The infall `full_join` on all columns (lines 149–151) has the same weakness
 as the old pitfall join. It currently creates no cross-file duplicates,
@@ -347,6 +351,10 @@ version (23):
   06/08–06/22 and 18 of 24 from 06/22–07/05 have no midge count, so the 2014
   rate now comes from the remaining samples only. That gives correct trap-days
   but leaves 2014 with little early-season coverage, which matters for S4.
+- Second regeneration, after the collaborator-based E4 and E5 fixes (23,
+  second run): only 2012 changes. Pitfall counts at analysed plots rise
+  1–8% (btl 5 m's 05/22–06/05 sample is restored), and pitfall trap-days
+  change at 15 plots. Midge totals change only at hag 5 m and btl 50 m.
 - `02-clean-data.R` and the model fit (`rds_files/`) have not been rerun
   against the new file, so every model result in this document still uses the
   old data.
