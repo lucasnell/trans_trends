@@ -54,6 +54,11 @@ compare_overlap <- function(a, b, key = sample_key) {
 # load data
 pit1 <- read_csv("data/raw/pitfalls-08-17.csv")
 pit2 <- read_csv("data/raw/pitfalls-11-19.csv")
+# Note: for 2013-2017, the `comments` column of pitfalls-08-17.csv is
+# misaligned (each comment sits about 72 rows from the sample it describes);
+# the comments in pitfalls-11-19.csv are on the right samples. Counts agree
+# between the files, and comments aren't used here, so this isn't fixed
+# (review/28-pitfall-comment-alignment-output.txt).
 
 #find columns that don't match
 colnames(pit2)[which(!colnames(pit2) %in% colnames(pit1))]
@@ -196,6 +201,17 @@ stopifnot(nrow(e4_avg) == 16, nrow(distinct(e4_jul, trans, dist, second)) == nro
 pit <- pit |>
     anti_join(e4_avg, by = c("lakeid", "dist", "trans", "setdate", "coldate")) |>
     bind_rows(select(e4_jul, lakeid, dist, trans, setdate, coldate, all_of(e4_cols)))
+
+# Seven lost or missing pitfall samples (2013-2016; comments in
+# pitfalls-11-19.csv say "Sample missing", "Pitfall lost", "pitfall out of
+# ground", "cup pulled out of ground?", "cup dropped") have lyco_total = 0 while
+# every other analysed taxon is NA. Their wolf-spider zeros are set to NA so
+# the samples drop out for every taxon (review/27-data-flags-output.txt):
+e8_lost <- with(pit, lakeid == "myv" & !is.na(setdate) & !is.na(lyco_total) &
+                    is.na(liny) & is.na(gnap) & is.na(opil) & is.na(stap) &
+                    is.na(cara)) %in% TRUE
+stopifnot(sum(e8_lost) == 7, all(pit$lyco_total[e8_lost] == 0))
+pit <- pit |> mutate(lyco_total = if_else(e8_lost, NA_real_, lyco_total))
 
 
 

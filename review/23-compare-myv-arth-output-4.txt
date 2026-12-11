@@ -1,0 +1,74 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Rows: old 1344 | new 1344 
+Columns identical: TRUE 
+Duplicate keys in new: 0 
+Rows only in old: 0 | only in new: 0 
+
+Changed values by column (rows of trans x dist x year x taxon):
+# A tibble: 10 × 3
+   column          rows_changed years           
+   <chr>                  <int> <chr>           
+ 1 midges                     0 ""              
+ 2 small_midges               0 ""              
+ 3 big_midges                 0 ""              
+ 4 count                      0 ""              
+ 5 first_day                  1 "2015"          
+ 6 last_day                   0 ""              
+ 7 season_days                6 "2013 2015 2016"
+ 8 midge_first_day            0 ""              
+ 9 midge_last_day             0 ""              
+10 midge_days                 0 ""              
+
+Site-years changed (any column):
+# A tibble: 3 × 2
+   year     n
+  <dbl> <int>
+1  2013     1
+2  2015     4
+3  2016     1
+
+Analysed-site rows (5 sites, 5/50/150 m) changed by year:
+# A tibble: 3 × 2
+   year     n
+  <dbl> <int>
+1  2013     1
+2  2015     4
+3  2016     1
+
+Ratio new/old by taxon and year, analysed sites (sum over site rows; count and season_days):
+# A tibble: 3 × 3
+   year count_lyco days_lyco
+  <dbl>      <dbl>     <dbl>
+1  2013          1      0.99
+2  2015          1      0.95
+3  2016          1      0.97
+
+Midges: ratio new/old by year, analysed sites (one row per site-year):
+# A tibble: 12 × 3
+    year midges midge_days
+   <dbl>  <dbl>      <dbl>
+ 1  2008      1          1
+ 2  2009      1          1
+ 3  2010      1          1
+ 4  2011      1          1
+ 5  2012      1          1
+ 6  2013      1          1
+ 7  2014      1          1
+ 8  2015      1          1
+ 9  2016      1          1
+10  2017      1          1
+11  2018      1          1
+12  2019      1          1
+
+2014 infall samples with no midge count (all sites), by dates:
+# A tibble: 5 × 4
+  setdate    coldate    no_count_FALSE no_count_TRUE
+  <date>     <date>              <int>         <int>
+1 2014-05-31 2014-06-08             24             0
+2 2014-06-08 2014-06-22              0            24
+3 2014-06-22 2014-07-05              6            18
+4 2014-07-05 2014-07-19             24             0
+5 2014-07-19 2014-08-03             23             1
+
+2017 pitfall samples (analysed sites) by file:
+in 08-17 file: 59 | in 11-19 file: 74 | in both: 59 

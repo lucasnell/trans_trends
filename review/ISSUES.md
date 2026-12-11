@@ -34,7 +34,12 @@ root. Each script's output is saved next to it:
 | `23-compare-myv-arth.R` | `23-compare-myv-arth-output.txt` | Regenerated `myv_arth.csv` versus the previous version |
 | `23-compare-myv-arth.R` | `23-compare-myv-arth-output-2.txt` | Second run: `myv_arth.csv` after the collaborator-based E4 and E5 fixes versus commit `af5baac` |
 | `23-compare-myv-arth.R` | `23-compare-myv-arth-output-3.txt` | Third run: after splitting the 2012 07/03 pitfall counts, versus commit `70fda39` |
+| `23-compare-myv-arth.R` | `23-compare-myv-arth-output-4.txt` | Fourth run: after the E8 fix, versus commit `7be82ed` |
 | `24-jamie-2012-files.R` | `24-jamie-2012-files-output.txt` | E4, E5: our 2012 rows versus the collaborator's 2012 entry files (`data/raw/curated-2012/`) |
+| `25-midge-2014-gap.R` | `25-midge-2014-gap-output.txt` | S4: 2014 samples without midge counts; effect of the same gap in other years |
+| `26-compare-window-traps.R` | `26-compare-window-traps-output.txt` (not tracked) | S4: our midge rates versus the window-trap series; needs `data/external/` file from figshare |
+| `27-data-flags.R` | `27-data-flags-output.txt` | E8 and remaining data flags: comments, compromised samples, missing counts, sampling effort |
+| `28-pitfall-comment-alignment.R` | `28-pitfall-comment-alignment-output.txt` | E9: comment alignment between the two pitfall files |
 
 Status key: **Open**, **Resolved**, **Partly resolved**.
 
@@ -226,7 +231,7 @@ infall service date (21, 22). Most analysed plots now have 78–79 pitfall
 trap-days in 2012 (70 at Kálfaströnd; 64–65 where a sample is missing or
 blank). `E4-2012-overlaps.md` is kept as a record but won't be sent.
 
-### E5. Conflicting duplicate samples within `infalls-08-17.csv` — Resolved (pair 2 by prediction)
+### E5. Conflicting duplicate samples within `infalls-08-17.csv` — Resolved (pair 2 by prediction; final)
 
 Four Mývatn infall samples appear twice within `infalls-08-17.csv` with
 different values (05, 07). The current cleaning keeps both copies, so their
@@ -248,7 +253,7 @@ Details, analyses, limitations, and references are in
   includes an 80 m trap, which only BTL-2 has.
 - **Pair 2** (non 50 m 2012/07/17–07/31, lines 942/944): both copies are
   labelled non 50 m in every collaborator sheet, and no kal 5 m sample exists
-  for that period. Line 944 stays assigned to kal 5 m, as predicted from other
+  for that period. No other record exists, so the prediction is final. Line 944 stays assigned to kal 5 m, as predicted from other
   distances, neighbouring samples, and season (92–95% accuracy on known test
   pairs at that evidence strength; the choice matters by 0.5–0.7 log units).
   Analyses are in `E5-pair-assignment.md`.
@@ -337,6 +342,67 @@ comment.
   samples are now consecutive, and midge-trap-days are 72 (2008, was 75) and
   77 (2011, was 78) (19).
 
+### E8. Lost pitfall samples counted as zero wolf spiders — Resolved
+
+Seven pitfall samples at analysed plots have `lyco_total` = 0 while every
+other analysed taxon is NA, and their comments say the sample was missing or
+the trap was lost, pulled out, or dropped (27). The E3 filter drops them for
+the other taxa but keeps them for wolf spiders, adding 102 trap-days with no
+catch:
+
+| Plot | Dates | Days | Comment |
+|---|---|---|---|
+| vin 150 m | 2013/07/03–07/17 | 14 | Sample missing, not counted |
+| kal 150 m | 2015/06/06–06/11 | 5 | cup dropped |
+| hag 5 m | 2015/06/27–07/13 | 16 | Missing (both infall and pitfall out of place) |
+| hag 150 m | 2015/06/27–07/13 | 16 | cup pulled out of ground? |
+| hag 50 m | 2015/07/13–07/30 | 17 | pitfall out of ground |
+| hag 150 m | 2016/06/30–07/19 | 19 | Pitfall lost to sheep, wind, or unknown force |
+| hag 150 m | 2016/07/19–08/03 | 15 | Pitfall lost to sheep, wind, or unknown force |
+
+- **Status:** `00-clean-data-round1.R` sets `lyco_total` to NA for pitfall
+  rows with a wolf-spider count and every other analysed taxon NA, and stops
+  unless there are exactly seven, all zero. No such rows remain (27). Wolf
+  spider counts are unchanged; trap-days fall at the six affected plot-years,
+  e.g. hag 150 m 2016 from 72 to 38 (23, fourth run).
+
+### E9. Comments in `pitfalls-08-17.csv` are misaligned for 2013–2017 — Won't fix (no effect on counts)
+
+For samples in both pitfall files, the `comments` text in
+`pitfalls-08-17.csv` usually sits 72 rows away from where the same text sits
+in `pitfalls-11-19.csv` (109 of 109 mismatched comments found elsewhere; 2013–2017)
+(28). The 11-19 file is the aligned one: its "lost" and "missing" comments sit
+on rows without counts, while 08-17's sit on rows with counts. Counts agree
+between the files on every shared sample (05), so only the comments are
+shifted. The cleaning script doesn't use comments; anyone reading comments for
+2013–2017 should use `pitfalls-11-19.csv`.
+
+- **Status:** recorded in a comment in `00-clean-data-round1.R`; not fixed,
+  since the cleaning doesn't use comments.
+
+### Recounted pitfall samples (2013–2014) — Accepted as is
+
+For three analysed samples (hag 50 m and vin 150 m 2013/06/05–06/18, kal 50 m
+2014/07/09–07/19), `pitfalls-11-19.csv` notes a large discrepancy (22–34
+animals) between old and new counts, with the new counts used (27). The new
+counts are assumed accurate.
+
+### Pending questions for collaborators
+
+1. 2014 mid-June infall samples: why they have no midge counts, and whether
+   emergence was low then (S4).
+2. 2008 infall counts: all fractions were set to 1, though an earlier curator
+   noted some counts were "clearly" from subsamples. Were they already scaled
+   to the whole sample?
+3. 2012 pitfalls: 27 samples are noted "Possible subsample. No split
+   recorded", including all 15 collected 07/31. Were any split?
+4. Pitfall effort in 2008, 2010, and 2011 (median 3, 3, and 2 samples per
+   plot, versus 4–6 later): were more samples taken? 2011 has rows with only a
+   collection date (07/20, 08/02) and no counts.
+5. 15 pitfall and 5 infall samples with damage notes ("pit lid off",
+   "pitfall out of ground", "sample spilled", "trap tipped") still have
+   counts: should any be excluded? (27)
+
 ### Regenerated data
 
 `00-clean-data-round1.R` now writes `data/myv_arth.csv`, which was
@@ -365,6 +431,8 @@ version (23):
   third run): only 2012 pitfalls change. At analysed plots, counts rise
   7–26% by taxon and trap-days 20%, so 2012 catch per trap-day changes by
   −11% to +5%.
+- Fourth regeneration, after E8 (23, fourth run): only wolf-spider trap-days
+  change, at six plot-years in 2013, 2015, and 2016.
 - `02-clean-data.R` and the model fit (`rds_files/`) have not been rerun
   against the new file, so every model result in this document still uses the
   old data.
@@ -483,6 +551,31 @@ model. (02)
 
 Options: restrict to a common window, or model individual samples with
 day-of-year as a covariate.
+
+**2014 midges (missing mid-season samples).** In 2014, all 15 analysed plots
+lack midge counts for 06/08–06/22, and 12 also lack them for 06/22–07/05. The
+traps were out (the rows have dates) but the samples have no counts. Since
+E3, these samples are dropped from both midges and days, so the 2014 midge
+rate comes from late May–early June and July only (25).
+
+- Size of the possible bias: in other years, dropping samples whose midpoint
+  falls in the same window changes a plot-year's midge rate by a factor with
+  median 1.13 (middle half 0.82–1.36). It is usually above 1 because
+  mid-June rates are often below the season average, but in 2015 and 2018 the
+  window held most of the season's midges (year medians 0.04 and 0.69) (25).
+- Check against the window-trap series (Einarsson et al. 2026, *Aquatic
+  Ecology* 60:58; data from https://doi.org/10.6084/m9.figshare.30471884,
+  kept untracked in `data/external/`). Across 2008–2019, log small midges per
+  day at our plots correlates 0.72–0.74 with log *Tanytarsus gracilentus*
+  window-trap counts, and log large midges per day 0.34–0.70 with
+  *Chironomus islandicus*. 2014 is the largest window-trap year and our
+  highest small-midge rate. Predicted from the window traps using the other
+  years, our 2014 rate is 0.70–0.73 times the prediction, well inside the
+  other years' scatter (residual SD about 0.95 log units) (26). So 2014 is
+  not grossly off, but this check can't detect a 20–40% bias.
+- Status: waiting on collaborators (why the 2014 mid-June samples have no
+  counts, and whether emergence was low then) before choosing a fix or
+  running a sensitivity check.
 
 ### S5. Effect sizes are reported as posterior medians without intervals — Open
 

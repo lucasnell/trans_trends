@@ -1,0 +1,544 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+==== Pitfall comments (analysed plots), by comment and years ====
+[comments 2] n=42 (2008): No comments/notes section in original data
+[comments 2] n=17 (2012): Possible subsample. No split recorded.
+[comments 2] n=13 (2012): These values are averages of two separate counts for the same pitfall. Possibly a subsample, but there was ...
+[comments 2] n=12 (2012): set date was recorded as 2017-06-19. Since the samples were collected again on 06-22, this was assumed to m...
+[comments] n=9 (2013): not archived, not sure if other araneae acari and coleoptera were counted
+[comments] n=3 (2018): Much fungus on sample.
+[comments] n=3 (2014): lots of collembola
+[comments 2] n=3 (2012): Possible subsample. No split recorded. Duplicate?
+[comments 2] n=3 (2012): Possible subsample. No split recorded. Duplicate? set date was recorded as 2017-06-19. Since the samples we...
+[comments] n=2 (2013): 1 elaterid
+[comments] n=2 (2016): 4 coccoidea
+[comments] n=2 (2016): Pitfall lost to either sheep, or wind, or unknown force
+[comments] n=2 (2018): destroyed pit
+[comments] n=2 (2013): not sure if other araneae acari and coleoptera were counted
+[comments] n=2 (2015): pit lid off
+[comments] n=2 (2010 2019): sample spilled in field
+[comments] n=1 (2015): 1 Auchenorrhyncha
+[comments] n=1 (2015): 1 Auchenorrhyncha; 2 stenorrhyncha; 1 curculionidae
+[comments] n=1 (2009): 1 apocrita, 37 saldids, 1 cicadellid, 18 orthroziids
+[comments] n=1 (2013): 1 araneid spider
+[comments] n=1 (2015): 1 caterpillar; PH 1F, PS 1M; PP 11M
+[comments] n=1 (2017): 1 earthworm
+[comments] n=1 (2016): 1 hemiptra, piece of vegetation had all of the "other mites" on it
+[comments] n=1 (2015): 1 hymenoptera
+[comments] n=1 (2017): 1 hymenopteran, 1 aphid
+[comments] n=1 (2009): 1 lep and a few mites
+[comments] n=1 (2013): 1 lep larvae
+[comments] n=1 (2009): 1 lep, 1 annelid, weevil
+[comments] n=1 (2009): 1 sciarid, 1 cicadellid, some collembola
+[comments] n=1 (2009): 1 tingid, 2 brachy, 9 cicadellids
+[comments] n=1 (2014): 1 trom, 2 acar, 3 liny, 6 crypto, 2 coll, 1 curculionid removed for vouchers
+[comments] n=1 (2018): 1 wasp, 2 sawflies
+[comments] n=1 (2009): 1 worm
+[comments] n=1 (2014): 10 hemiptera
+[comments] n=1 (2009): 112 saldids, 1 lep
+[comments] n=1 (2015): 2 caterpillars
+[comments] n=1 (2013): 2 coleoptera = elateridae
+[comments] n=1 (2009): 2 tingids, several hymenoptera, 1 brachy
+[comments] n=1 (2018): 3 bees, 3 slugs, 1 wasp
+[comments] n=1 (2015): 3 caterpillars; PH 3F, PS 3F, 8M; PP 13M
+[comments] n=1 (2016): 3 unknown arthropods saved in separate vial
+[comments] n=1 (2009): 34 saldids
+[comments] n=1 (2013): 39 scale insects
+[comments] n=1 (2014): 4 gnaph removed for vouchers
+[comments] n=1 (2014): 5 opils, 7 thoms, 2 gnaphs, 5 troms, 2 staph, and 1 acari removed for vouchers
+[comments] n=1 (2016): 5 unknown devil spiders
+[comments] n=1 (2018): 50-100 large hemipterans
+[comments] n=1 (2013): 51 round black spider mites
+[comments] n=1 (2013): 51 saldidae
+[comments] n=1 (2009): 54 saldids
+[comments] n=1 (2014): 6 acari, 2 crypto, 3 coll removed for vouchers
+[comments] n=1 (2009): 6 brachy, 1 cicadellid
+[comments] n=1 (2009): 7 cicadellids, 2 brachy
+[comments] n=1 (2014): 8 staph, 4 trom, 2 acari, 5 liny, 1 crypto removed for vouchers
+[comments] n=1 (2010): David:near shore all spiders, away from shore all beetles ??? NON
+[comments] n=1 (2015): Lyco 3jF, Thom 1M
+[comments] n=1 (2015): Missing (both infall and pitfall out of place; human interference?)
+[comments] n=1 (2015): PP 26M; PS 1M; PH 1F
+[comments] n=1 (2018): Sample lost.
+[comments] n=1 (2018): Sample mislabeled and counted as an infall.
+[comments] n=1 (2013): Sample missing, not counted
+[comments] n=1 (2012): Sample spilled in tranfer
+[comments] n=1 (2018): a few large hemipterans
+[comments] n=1 (2014): all hag tops off
+[comments] n=1 (2014): baby lycos
+[comments] n=1 (2015): caterpillar; lyco PP 4M
+[comments] n=1 (2013): coleoptera = elateridae
+[comments] n=1 (2014): coleoptera is Byrrhus fascia
+[comments] n=1 (2009): coleoptera removed
+[comments] n=1 (2009): coleoptera removed, 1 worm
+[comments] n=1 (2019): cup destroyed
+[comments] n=1 (2015): cup dropped
+[comments] n=1 (2015): cup pulled out of ground?
+[comments] n=1 (2017): egg sacs not a typo. Checked with AW (the Ider). Still confused as to how possible.
+[comments] n=1 (2019): egsa attached to female palustris
+[comments] n=1 (2018): huge worm!
+[comments] n=1 (2009): immature lycosids
+[comments] n=1 (2015): liny 1M, 2F, 1jF; gnap 1jM
+[comments] n=1 (2015): liny 3F, 1M; gnap 1F
+[comments] n=1 (2015): liny 4F, 1M
+[comments] n=1 (2015): liny 4M, 1j
+[comments] n=1 (2015): liny 4jF
+[comments] n=1 (2015): liny 6M, 4F, 2J; gnap 1j, Thom 2M, 2F, 1j
+[comments] n=1 (2019): little sample spilled possibly lost acari and collembola only
+[comments] n=1 (2014): lots of "sludge" potentially more mites
+[comments] n=1 (2014): lots of collembola; 8 carab, 1 acari, 1 crypto, 3 coll, 2 hemip removed for vouchers
+[comments] n=1 (2014): lots of diptera larvae
+[comments] n=1 (2014): lots of hemiptera
+[comments] n=1 (2015): lyco 1F, 2M; liny 1jF, 2F, 4M
+[comments] n=1 (2015): lyco 1jM, 2jF; liny 12M, 2F
+[comments] n=1 (2015): lyco 3jF; gnap 1jF; thom 1M, 1jM, 1jF
+[comments] n=1 (2015): lyco 4jM, 4jF, 2unident.j; liny 1M, 1F
+[comments] n=1 (2015): lyco PP 12M, 1F; AA 3M
+[comments] n=1 (2015): lyco PP 1M; PS 1M; PH 3M, 1F
+[comments] n=1 (2015): lyco PP 27M, 4F; PH 2M; PS 6M
+[comments] n=1 (2015): lyco PP 32M, 5F; PS 10
+[comments] n=1 (2015): lyco PP 4M, 9F; PS 3M; PH 1M
+[comments] n=1 (2015): lyco PP 94M, 18F; PS 37M, 9F
+[comments] n=1 (2015): lyco PS 1F
+[comments] n=1 (2015): lyco PS 1M, 1F; PH 2F; PP 3M
+[comments] n=1 (2015): lyco PS 8M; PP 5M; PH 1M
+[comments] n=1 (2018): lyco_juv are hatchlings
+[comments] n=1 (2009): lycosids immature primarily, 1 lep
+[comments] n=1 (2013): many cicadellidae
+[comments] n=1 (2015): many midges in this sample; liny1M, 1j, 4jM, 1jF
+[comments] n=1 (2018): many scale insects
+[comments] n=1 (2018): many slugs
+[comments] n=1 (2010): missing data??
+[comments] n=1 (2009): mostly big red mites
+[comments] n=1 (2009): no sample, cup was out of ground and empty
+[comments] n=1 (2018): not a lot of arthropods
+[comments] n=1 (2010): one oligochete
+[comments] n=1 (2015): pit lid half off
+[comments] n=1 (2018): pitfall destroyed
+[comments] n=1 (2018): pitfall lid and rock missing, no sample
+[comments] n=1 (2017): pitfall lid fell off
+[comments] n=1 (2017): pitfall lid found off
+[comments] n=1 (2010): pitfall missing entirely including lid and cup (new cup set in field)
+[comments] n=1 (2015): pitfall out of ground
+[comments] n=1 (2010): pitfall was dry
+[comments] n=1 (2014): rock inside, very dirty
+[comments] n=1 (2014): rock inside; 2 thom, 7 trom, 2 acar, 3 coll, 4 hemip removed for vouchers
+[comments] n=1 (2017): sample lost
+[comments] n=1 (2015): sample spilled after counting, but mostly recovered
+[comments] n=1 (2009): several hemiptera and hymenoptera
+[comments] n=1 (2014): slugs
+[comments] n=1 (2015): spilled a little of sample, but don't think anything was lost
+[comments] n=1 (2009): tons of red mites
+[comments] n=1 (2009): top was open on pit in field, some dirt inside
+[comments 2] n=1 (2013): There is a very large (-22) discrepancy between the old and new counts
+[comments 2] n=1 (2013): There is a very large (-27) discrepancy between the old and new counts
+[comments 2] n=1 (2014): There is a very large (34) discrepancy between the old and new counts
+[comments 2] n=1 (2012): collect date was written 06-05
+
+==== Infall comments (analysed plots) ====
+[comments2] n=109 (2008): There was no subsample value given, but clearly some of these midge counts were calculated by a subsample. ...
+[comments] n=7 (2016 2017): 1 other diptera
+[comments] n=4 (2017 2018 2019): 11 others
+[comments] n=4 (2016 2017): 2 other diptera
+[comments] n=4 (2019): 6 others
+[comments] n=4 (2017 2019): 8 others
+[comments] n=3 (2016): 1 large black fly
+[comments] n=3 (2016): 1 opilionid
+[comments] n=3 (2015): 1 other
+[comments] n=3 (2019): 18 others
+[comments] n=3 (2017 2019): 30 others
+[comments] n=3 (2019): 9 others
+[comments] n=3 (2012): KAL was taken down on the 31st, no samples on these dates
+[comments] n=3 (2008): Missing data??
+[comments] n=3 (2010 2011 2012): others are mostly bracycera in this sampling session
+[comments] n=3 (2010 2011 2012): sample missing??
+[comments] n=2 (2018 2019): 10 others
+[comments] n=2 (2017): 103 others
+[comments] n=2 (2017 2019): 12 others
+[comments] n=2 (2019): 13 others
+[comments] n=2 (2019): 14 others
+[comments] n=2 (2018 2019): 2 others
+[comments] n=2 (2019): 24 others
+[comments] n=2 (2017 2019): 25 others
+[comments] n=2 (2017): 3 diptera
+[comments] n=2 (2019): 3 others
+[comments] n=2 (2019): 35 others
+[comments] n=2 (2019): 36 others
+[comments] n=2 (2017 2019): 44 others
+[comments] n=2 (2009): brach
+[comments] n=2 (2010): ibid
+[comments] n=2 (2017 2018): infall destroyed
+[comments] n=2 (2014 2018): sample lost in field
+[comments] n=2 (2010 2011): spilled in field
+[comments] n=1 (2016): *Eaten by sheep, infall destroyed by sheep suspects
+[comments] n=1 (2016): 1 bee
+[comments] n=1 (2018): 1 bee, 5 other flies, 4 harvestmen
+[comments] n=1 (2008): 1 bibionid, 2 muscomorpha
+[comments] n=1 (2009): 1 brach, 1 lep
+[comments] n=1 (2016): 1 dead bird, left in field
+[comments] n=1 (2017): 1 harvestman 15 diptera
+[comments] n=1 (2015): 1 horsefly
+[comments] n=1 (2015): 1 lepidoptera, 1 big diptera
+[comments] n=1 (2008): 1 marchfly and 1 unknown other
+[comments] n=1 (2008): 1 muskimorf, 6 marchflies
+[comments] n=1 (2015): 1 opilionid, 1 other diptera, 2 earwigs
+[comments] n=1 (2015): 1 opilionid, 1 other dipteran
+[comments] n=1 (2016): 1 opilionid, 22 other flies
+[comments] n=1 (2015): 1 opilionid, 3 other diptera
+[comments] n=1 (2016): 1 opilionid, 7 snake flies
+[comments] n=1 (2015): 1 other dipteran; 6 possible snake flies
+[comments] n=1 (2018): 1 staph, 1 opiliones, 6 other flies
+[comments] n=1 (2016): 1 trichoptera
+[comments] n=1 (2016): 1 trichoptera, 2 other diptera
+[comments] n=1 (2018): 10 diptera 1 lepidoptera
+[comments] n=1 (2018): 10 harvestmen, 20 bibionids
+[comments] n=1 (2016): 10 large flies
+[comments] n=1 (2019): 107 others
+[comments] n=1 (2016): 11 opilionids, 3 large flies
+[comments] n=1 (2019): 112 others
+[comments] n=1 (2018): 12 dip, 5 snakeflies, 23 arachnids
+[comments] n=1 (2017): 12 other diptera
+[comments] n=1 (2018): 12 other flies, 1 spider
+[comments] n=1 (2016): 122 large flies, 4 opilionids
+[comments] n=1 (2008): 13 bibionids, 7 muscomorpha
+[comments] n=1 (2017): 13 diptera
+[comments] n=1 (2008): 13 marchflies, 11 others
+[comments] n=1 (2018): 13 other flies
+[comments] n=1 (2016): 130 large flies
+[comments] n=1 (2017): 132 dipterans
+[comments] n=1 (2017): 133 diptera
+[comments] n=1 (2019): 139 others
+[comments] n=1 (2018): 14 other diptera, 11 harvestmen, liquid was all green
+[comments] n=1 (2017): 14 others in a half
+[comments] n=1 (2017): 15 diptera in a 1/16th
+[comments] n=1 (2016): 15 opilionids, 5 other flies, 1 spider
+[comments] n=1 (2018): 15 other flies
+[comments] n=1 (2019): 15 others
+[comments] n=1 (2016): 15 snake flies, 1 staph beetle
+[comments] n=1 (2016): 16 large black flies
+[comments] n=1 (2018): 16 other flies
+[comments] n=1 (2019): 167 others (1 harvestmen)
+[comments] n=1 (2008): 17 bibionids
+[comments] n=1 (2008): 18 bibionids
+[comments] n=1 (2017): 18 diptera; 1 moth
+[comments] n=1 (2008): 18 marchflies, 11 harvestmen, 8 others
+[comments] n=1 (2017): 19 diptera
+[comments] n=1 (2019): 19 others
+[comments] n=1 (2016): 2 bee-mimics
+[comments] n=1 (2017): 2 collembola, 37 diptera
+[comments] n=1 (2017): 2 dipterans
+[comments] n=1 (2018): 2 harvestmen
+[comments] n=1 (2016): 2 large flies, 1 moth, 1 opilionid, 1 wasp
+[comments] n=1 (2016): 2 opilionids, 11 large black flies
+[comments] n=1 (2016): 2 opilionids, 5 large flies
+[comments] n=1 (2016): 2 opilionids, 8 other flies
+[comments] n=1 (2015): 2 other diptera; 10 possible snake flies
+[comments] n=1 (2016): 2 other diptera; 14 snake flies
+[comments] n=1 (2018): 2 other flies
+[comments] n=1 (2015): 2 other spiders
+[comments] n=1 (2019): 2 others; infall cup at bottom of rebar
+[comments] n=1 (2016): 2 spiders, 2 snake flies, 1 trichoptera
+[comments] n=1 (2008): 2 spiders, 30 marchflies
+[comments] n=1 (2008): 20 hemiptera, 3 harvestmen, 5 spiders
+[comments] n=1 (2019): 20 others
+[comments] n=1 (2019): 203 others
+[comments] n=1 (2018): 21 other diptera
+[comments] n=1 (2017): 211 diptera and moths
+[comments] n=1 (2018): 211 unknown flies (striped abodmen, short antennaae), 2 spiders 3 other flies
+[comments] n=1 (2017): 22 other diptera
+[comments] n=1 (2017): 22 others
+[comments] n=1 (2019): 22 others; infall propylene nearly empty
+[comments] n=1 (2016): 23 opilionids, 1 moth
+[comments] n=1 (2018): 23 other flies
+[comments] n=1 (2019): 23 others
+[comments] n=1 (2017): 24 dipterans in 0.5
+[comments] n=1 (2017): 24 other diptera, 4 opiliones,2 unknown huge things
+[comments] n=1 (2016): 25 large black flies, 1 collembola, some berries
+[comments] n=1 (2016): 26 opilionids, 6 other flies
+[comments] n=1 (2017): 27 dipterans
+[comments] n=1 (2019): 28 others
+[comments] n=1 (2017): 29 others
+[comments] n=1 (2018): 3 bibionids
+[comments] n=1 (2017): 3 dipterans
+[comments] n=1 (2018): 3 harvestmen
+[comments] n=1 (2016): 3 large flies
+[comments] n=1 (2018): 3 moths, 6 other flies
+[comments] n=1 (2018): 3 opiliones
+[comments] n=1 (2016): 3 opilionids, 3 large flies
+[comments] n=1 (2015): 3 other diptera, 1 opilionid
+[comments] n=1 (2017): 3 other dipterans
+[comments] n=1 (2018): 3 other flies
+[comments] n=1 (2016): 3 snake flies, 8 opilionids, lots of large flies
+[comments] n=1 (2016): 3 spiders,1 opilionidae, 2 other diptera
+[comments] n=1 (2008): 30 bibionids
+[comments] n=1 (2017): 30 dipterans
+[comments] n=1 (2017): 324 other diptera
+[comments] n=1 (2019): 33 others
+[comments] n=1 (2015): 33 possible snake flies
+[comments] n=1 (2016): 36 other flies
+[comments] n=1 (2019): 37 others (1 moth 2 harvestmen)
+[comments] n=1 (2017): 376 diptera, harvestman, moths
+[comments] n=1 (2017): 4 arachnids, 20 diptera
+[comments] n=1 (2015): 4 beetles
+[comments] n=1 (2008): 4 marchflies, 12 others
+[comments] n=1 (2008): 4 muscomorph
+[comments] n=1 (2017): 4 other diptera (1/1)
+[comments] n=1 (2017): 4 others
+[comments] n=1 (2017): 40 dipterans
+[comments] n=1 (2019): 40 others
+[comments] n=1 (2019): 43 others
+[comments] n=1 (2019): 44 others (1 harvestmen)
+[comments] n=1 (2019): 45 others
+[comments] n=1 (2019): 46 others
+[comments] n=1 (2009): 5 bibio, 1 syrph
+[comments] n=1 (2018): 5 bibionids, 3 harvestmen, 4 other flies
+[comments] n=1 (2009): 5 brach, 1 lep
+[comments] n=1 (2008): 5 marchflies, 2 others
+[comments] n=1 (2018): 5 opiliones, 4 araneae, 10 snakeflies, 22 diptera
+[comments] n=1 (2016): 5 opilionids, 17 large flies
+[comments] n=1 (2017): 5 other diptera
+[comments] n=1 (2015): 5 other diptera, 10 possible snake flies, 1 hymenoptera
+[comments] n=1 (2018): 5 other flies
+[comments] n=1 (2017): 5 others in a half
+[comments] n=1 (2015): 5 possible snake flies
+[comments] n=1 (2017): 50 others in a half
+[comments] n=1 (2017): 51 diptera others, 1 opilione
+[comments] n=1 (2017): 51 dipterans
+[comments] n=1 (2017): 59 other diptera, 1 lepidoptera
+[comments] n=1 (2016): 6 big black flies, 1 moth
+[comments] n=1 (2017): 6 diptera , 1 unknown
+[comments] n=1 (2016): 6 opilionids, 5 big black flies, 2 spiders
+[comments] n=1 (2019): 61 others
+[comments] n=1 (2008): 7 bibionids, 8 muscmorpha
+[comments] n=1 (2017): 70 dipterans
+[comments] n=1 (2016): 72 large black flies, 1 opilionid
+[comments] n=1 (2017): 74 other diptera
+[comments] n=1 (2017): 78 others
+[comments] n=1 (2019): 79 others
+[comments] n=1 (2016): 8 large flies, 3 opilionids, 1 lepidoptera larvae
+[comments] n=1 (2018): 8 other flies, 1 moth in 1/4
+[comments] n=1 (2017): 823 other diptera
+[comments] n=1 (2017): 85 others
+[comments] n=1 (2019): 89 others
+[comments] n=1 (2016): 9 large flies, 2 opilionids
+[comments] n=1 (2018): 9 other flies
+[comments] n=1 (2019): 9 others; infall cup at bottom of rebar
+[comments] n=1 (2015): 9 possible snake flies
+[comments] n=1 (2019): 94 others
+[comments] n=1 (2017): 97 other diptera
+[comments] n=1 (2017): 99 others
+[comments] n=1 (2016): Infall was found upside down
+[comments] n=1 (2010): KAL infalls were sampled on the 27th of July so that they could be reset for Kyle to calibrate his mesh inf...
+[comments] n=1 (2016): Sample accidentally counted as a pitfall, all flies thrown away…
+[comments] n=1 (2016): Trap lost
+[comments] n=1 (2016): Trap lost to evil sheep
+[comments] n=1 (2018): around 30 other diptera
+[comments] n=1 (2014): counts are only subsample (not mulitplied up yet)
+[comments] n=1 (2019): cup broken
+[comments] n=1 (2019): cup destroyed- no sample collected. replaced.
+[comments] n=1 (2015): cup dropped
+[comments] n=1 (2014): data sheet has 0.2 fraction counted, probably mistake so changed to 0.1
+[comments] n=1 (2015): dropped sample cup
+[comments] n=1 (2018): large bird droppings?
+[comments] n=1 (2015): lost due to wind storm
+[comments] n=1 (2018): lots of large flies and harvestmen
+[comments] n=1 (2016): lots of snake flies
+[comments] n=1 (2016): lots of spiders
+[comments] n=1 (2008): may have fallen (rubber band failure)??
+[comments] n=1 (2013): mislabled as pitfall in field, recovered
+[comments] n=1 (2015): missing
+[comments] n=1 (2010): missing?
+[comments] n=1 (2008): other = muskimorf
+[comments] n=1 (2008): picked sample off the ground
+[comments] n=1 (2018): sample mistaken for a pitfall. Not counted.
+[comments] n=1 (2015): sample not archived
+[comments] n=1 (2013): sample was split for counting and apprx 33% of big chir lost. Estimate 0f 204 added to 617 to obtain 821
+[comments] n=1 (2014): sample was split up to be dried, added back together here with weight of paper label subtracted
+[comments] n=1 (2016): small spill in car, was able to catch the sample, possible that some got lost
+[comments] n=1 (2014): super dirty
+[comments] n=1 (2008): trapped tipped, logs of grass in sample, may have missed some Tanytarsus
+[comments] n=1 (2015): used midge spitter device to split the sample three times
+[comments] n=1 (2015): used midge splitter devicee to split the sample twice
+[comments] n=1 (2008): ~100 Tany/Chiron stuck on cheesecloth
+[comments2] n=1 (2012): .There are two entries with the same transect, distance, and dates. One may be BTL 50 from the next samplin...
+[comments2] n=1 (2012): Distance was 20? This transect was missing a 5 so I changed it to 5.
+[comments2] n=1 (2008): I have changed this collect date from 2008-06-11. There was missing data as the comment in the original dat...
+[comments2] n=1 (2010): Not sure what "missing" refers to. Possibly the archived sample?
+[comments2] n=1 (2012): One of these is possibly kal 5. No way to tell
+[comments2] n=1 (2011): Refers to archived sample?
+[comments2] n=1 (2012): Simuliid was blank.There are two entries with the same transect, distance, and dates. One may be BTL 50 fro...
+[comments2] n=1 (2008): There are two entries for this date. One has the comment "may have fallen (rubber band failure??)" There wa...
+[comments2] n=1 (2013): There are two entries with the 2013-06-05 set date. Both of the collect dates have full transects.
+[comments2] n=1 (2008): There is a comment with this entry that the data are missing, However, there is an entry for the same site/...
+[comments2] n=1 (2008): There is a second entry for this date transect distance combination. The other has values entered. I change...
+[comments2] n=1 (2012): comment indicates sample missing. There were numbers recorded. Possibly the sample was not archived?
+[comments2] n=1 (2012): row was highlighted indicating the sample was lost?
+
+==== Non-integer pitfall counts in analysed taxa (after cleaning fixes) ====
+# A tibble: 0 × 2
+# ℹ 2 variables: year <dbl>, values <int>
+
+==== Pitfall samples with NA in an analysed taxon (dropped by E3 filter) ====
+# A tibble: 30 × 6
+    year trans  dist setdate    coldate   
+   <dbl> <chr> <dbl> <date>     <date>    
+ 1  2010 kal       5 2010-06-03 2010-06-18
+ 2  2010 kal     150 2010-06-03 2010-06-18
+ 3  2011 btl       5 NA         2011-07-20
+ 4  2011 btl      50 NA         2011-07-20
+ 5  2011 btl     150 NA         2011-07-20
+ 6  2011 hag       5 NA         2011-08-02
+ 7  2011 hag      50 NA         2011-08-02
+ 8  2011 hag     150 NA         2011-08-02
+ 9  2011 kal       5 NA         2011-07-20
+10  2011 kal      50 NA         2011-07-20
+11  2011 non      50 NA         2011-08-02
+12  2011 vin       5 NA         2011-08-02
+13  2011 vin      50 NA         2011-08-02
+14  2012 hag       5 2012-06-05 2012-06-19
+15  2013 vin     150 2013-07-03 2013-07-17
+16  2015 hag       5 2015-06-27 2015-07-13
+17  2015 hag      50 2015-07-13 2015-07-30
+18  2015 hag     150 2015-06-27 2015-07-13
+19  2015 kal     150 2015-06-06 2015-06-11
+20  2016 hag     150 2016-06-30 2016-07-19
+21  2016 hag     150 2016-07-19 2016-08-03
+22  2017 hag       5 2017-07-12 2017-07-29
+23  2018 btl      50 2018-06-14 2018-07-06
+24  2018 hag       5 2018-06-14 2018-07-06
+25  2018 hag       5 2018-07-06 2018-07-27
+26  2018 hag       5 2018-07-27 2018-08-16
+27  2018 hag     150 2018-07-06 2018-07-27
+28  2018 hag     150 2018-07-27 2018-08-16
+29  2019 hag       5 2019-06-18 2019-06-29
+30  2019 kal      50 2019-07-21 2019-08-08
+   taxa                                               
+   <chr>                                              
+ 1 lyco_total,sheet,gnap,opil,stap,cara               
+ 2 lyco_total,sheet,gnap,opil,stap,cara               
+ 3 sheet,gnap,opil,stap,cara                          
+ 4 sheet,gnap,opil,stap,cara                          
+ 5 sheet,gnap,opil,stap,cara                          
+ 6 sheet,gnap,opil,stap,cara                          
+ 7 sheet,gnap,opil,stap,cara                          
+ 8 sheet,gnap,opil,stap,cara                          
+ 9 sheet,gnap,opil,stap,cara                          
+10 sheet,gnap,opil,stap,cara                          
+11 sheet,gnap,opil,stap,cara                          
+12 sheet,gnap,opil,stap,cara                          
+13 sheet,gnap,opil,stap,cara,sheet,gnap,opil,stap,cara
+14 lyco_total,sheet,gnap,opil,stap,cara               
+15 lyco_total,sheet,gnap,opil,stap,cara               
+16 lyco_total,sheet,gnap,opil,stap,cara               
+17 lyco_total,sheet,gnap,opil,stap,cara               
+18 lyco_total,sheet,gnap,opil,stap,cara               
+19 lyco_total,sheet,gnap,opil,stap,cara               
+20 lyco_total,sheet,gnap,opil,stap,cara               
+21 lyco_total,sheet,gnap,opil,stap,cara               
+22 lyco_total,sheet,gnap,opil,stap,cara               
+23 lyco_total,sheet,gnap,opil,stap,cara               
+24 lyco_total,sheet,gnap,opil,stap,cara               
+25 lyco_total,sheet,gnap,opil,stap,cara               
+26 lyco_total,sheet,gnap,opil,stap,cara               
+27 lyco_total,sheet,gnap,opil,stap,cara               
+28 lyco_total,sheet,gnap,opil,stap,cara               
+29 lyco_total,sheet,gnap,opil,stap,cara               
+30 lyco_total,sheet,gnap,opil,stap,cara               
+
+==== Infall samples with no midge count (dropped), by year ====
+# A tibble: 12 × 3
+    year samples no_count
+   <dbl>   <int>    <int>
+ 1  2008     111        2
+ 2  2009     120        0
+ 3  2010     135        2
+ 4  2011      75        0
+ 5  2012      89        4
+ 6  2013      75        0
+ 7  2014      75       28
+ 8  2015      60        5
+ 9  2016      75        5
+10  2017      75        3
+11  2018      60        3
+12  2019      59        2
+
+==== Plot-years: number of pitfall vs infall samples and days ====
+# A tibble: 12 × 5
+    year plots_pit plots_inf pit_samples inf_samples
+   <dbl>     <int>     <int>       <int>       <int>
+ 1  2008        15        15          42         111
+ 2  2009        15        15          75         120
+ 3  2010        15        15          45         135
+ 4  2011        15        15          30          75
+ 5  2012        15        15          84          89
+ 6  2013        15        15          75          75
+ 7  2014        15        15          75          75
+ 8  2015        15        15          75          60
+ 9  2016        15        15          75          75
+10  2017        15        15          74          75
+11  2018        15        15          59          60
+12  2019        15        15          57          59
+
+==== Samples flagged as compromised but kept (counts present) ====
+# A tibble: 18 × 7
+   type     year trans  dist setdate    coldate   
+   <chr>   <dbl> <chr> <dbl> <date>     <date>    
+ 1 infall   2008 btl     150 2008-05-29 2008-06-09
+ 2 infall   2008 vin       5 2008-05-30 2008-06-09
+ 3 infall   2008 vin       5 2008-05-30 2008-06-09
+ 4 infall   2011 hag      50 2011-07-05 2011-07-19
+ 5 infall   2016 vin      50 2016-06-05 2016-06-17
+ 6 pitfall  2009 hag       5 2009-06-23 2009-07-05
+ 7 pitfall  2009 btl     150 2009-07-16 2009-07-22
+ 8 pitfall  2010 hag      50 2010-06-03 2010-06-18
+ 9 pitfall  2010 btl     150 2010-07-07 2010-07-25
+10 pitfall  2014 hag       5 2014-07-09 2014-07-19
+11 pitfall  2015 non       5 2015-06-27 2015-07-13
+12 pitfall  2015 hag       5 2015-07-13 2015-07-30
+13 pitfall  2015 hag     150 2015-07-13 2015-07-30
+14 pitfall  2015 kal     150 2015-07-13 2015-07-30
+15 pitfall  2015 non     150 2015-07-13 2015-07-30
+16 pitfall  2017 hag       5 2017-06-14 2017-06-29
+17 pitfall  2017 hag     150 2017-06-14 2017-06-29
+18 pitfall  2019 vin      50 2019-06-29 2019-07-21
+   text                                                                     
+   <chr>                                                                    
+ 1 "trapped tipped, logs of grass in sample, may have missed some Tanyt..." 
+ 2 "There are two entries for this date. One has the comment \"may have ..."
+ 3 "may have fallen (rubber band failure)??"                                
+ 4 "spilled in field"                                                       
+ 5 "small spill in car, was able to catch the sample, possible that som..." 
+ 6 "no sample, cup was out of ground and empty"                             
+ 7 "top was open on pit in field, some dirt inside"                         
+ 8 "pitfall was dry"                                                        
+ 9 "sample spilled in field"                                                
+10 "all hag tops off"                                                       
+11 "sample spilled after counting, but mostly recovered"                    
+12 "pit lid off"                                                            
+13 "pit lid off"                                                            
+14 "spilled a little of sample, but don't think anything was lost"          
+15 "pit lid half off"                                                       
+16 "pitfall lid fell off"                                                   
+17 "pitfall lid found off"                                                  
+18 "little sample spilled possibly lost acari and collembola only"          
+
+==== Pitfall sampling per plot-year: samples and days (analysed plots) ====
+# A tibble: 12 × 4
+    year samples_per_plot days_median first
+   <dbl>            <int>       <dbl> <chr>
+ 1  2008                3          46 06/07
+ 2  2009                5          60 05/23
+ 3  2010                3          52 06/03
+ 4  2011                2          28 06/04
+ 5  2012                6          78 05/22
+ 6  2013                5          70 06/05
+ 7  2014                5          60 05/31
+ 8  2015                5          71 06/06
+ 9  2016                5          72 06/05
+10  2017                5          75 06/04
+11  2018                4          74 06/03
+12  2019                4          65 06/04
+
+==== Pitfall samples with a wolf-spider count but every other analysed taxon NA ====
+(the E3 filter keeps these for lyco only; comments from the aligned file)
+# A tibble: 0 × 8
+# ℹ 8 variables: year <dbl>, trans <chr>, dist <dbl>, setdate <date>, coldate <date>, lyco_total <dbl>, days <dbl>, comment <chr>

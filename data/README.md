@@ -6,6 +6,8 @@ Folder contents:
 
 ```
 .
+├── external                (not tracked; see below)
+│   └── Einarsson_Myvatn_midge_time_series.xlsx
 ├── gadm41_ISL_0.geojson
 ├── myv_arth.csv
 ├── Myvatn_WSGUTM28.geojson
@@ -28,6 +30,11 @@ Folder contents:
 
 File descriptions:
 
+- `external/Einarsson_Myvatn_midge_time_series.xlsx`: annual window-trap
+  midge counts at Mývatn (Einarsson et al. 2026, *Aquatic Ecology* 60:58).
+  Not tracked in git: download it from
+  https://doi.org/10.6084/m9.figshare.30471884 and save it here under this
+  name. Used only by `review/26-compare-window-traps.R`.
 - `gadm41_ISL_0.geojson`: outline of Iceland
 - `myv_arth.csv`: cleaned dataset; see below for column descriptions
 - `Myvatn_WSGUTM28.geojson`: outline of Lake Myvatn, Iceland

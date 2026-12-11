@@ -1,0 +1,97 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Samples in both files: 558 
+# A tibble: 5 × 4
+  year  `both empty` `different text` `only one has a comment`
+  <chr>        <int>            <int>                    <int>
+1 2013            67                6                       46
+2 2014            36               12                       56
+3 2015            47                7                       66
+4 2016            99                0                       21
+5 2017            82                0                       13
+
+For comments in pitfalls-08-17.csv that differ from pitfalls-11-19.csv on the same sample: where is the same text in pitfalls-11-19.csv?
+Mismatched 08-17 comments: 109 | found elsewhere in 11-19: 109 
+# A tibble: 15 × 3
+   year  row_offset     n
+   <chr>      <dbl> <int>
+ 1 2013           4     1
+ 2 2013          72    19
+ 3 2014         -21     1
+ 4 2014           6     1
+ 5 2014          61     1
+ 6 2014          72    54
+ 7 2015          54     1
+ 8 2015          67     1
+ 9 2015          70     1
+10 2015          71     1
+11 2015          72    17
+12 2016          48     1
+13 2016          71     1
+14 2016          72     6
+15 2017          72     3
+
+Examples (08-17 sample  ->  sample carrying the same comment in 11-19):
+# A tibble: 15 × 3
+   sample_0817                    sample_1119                   
+   <chr>                          <chr>                         
+ 1 hag 500 2013-06-05 2013-06-18  kal 5 2013-07-17 2013-07-31   
+ 2 vin 150 2013-06-05 2013-06-18  hel1 5 2013-07-18 2013-08-01  
+ 3 hel2 50 2013-06-05 2013-06-21  hel2 150 2013-07-18 2013-08-01
+ 4 hel2 150 2013-06-21 2013-07-03 btl 150 2013-06-18 2013-07-03 
+ 5 kal 5 2013-07-03 2013-07-17    kal 50 2014-05-31 2014-06-08  
+ 6 kal 50 2013-07-03 2013-07-17   kal 150 2014-05-31 2014-06-08 
+ 7 kal 150 2013-07-03 2013-07-17  non 5 2014-05-31 2014-06-08   
+ 8 hel1 150 2013-07-03 2013-07-18 hag 5 2014-06-08 2014-06-22   
+ 9 hel2 500 2013-07-03 2013-07-18 kal 5 2014-06-08 2014-06-22   
+10 non 5 2013-07-17 2013-07-31    hel1 150 2014-06-14 2014-06-29
+11 hel2 500 2013-07-18 2013-08-01 kal 5 2014-06-22 2014-07-05   
+12 btl 5 2013-07-31 2013-08-14    kal 50 2014-06-22 2014-07-05  
+13 btl 150 2013-07-31 2013-08-14  non 5 2014-06-22 2014-07-05   
+14 non 5 2013-07-31 2013-08-14    hel1 150 2014-06-29 2014-07-15
+15 vin 50 2013-07-31 2013-08-14   hel2 150 2014-06-29 2014-07-15
+   comment                                             
+   <chr>                                               
+ 1 "1 araneid spider"                                  
+ 2 "some spilled in field"                             
+ 3 "round, shiny, greenish beetle, butyridae?"         
+ 4 "1 elaterid"                                        
+ 5 "lots of collembola"                                
+ 6 "4 gnaph removed for vouchers"                      
+ 7 "6 acari, 2 crypto, 3 coll removed for vouchers"    
+ 8 "lots of \"sludge\" potentially more mites"         
+ 9 "5 opils, 7 thoms, 2 gnaphs, 5 troms, 2 staph, a..."
+10 "spilled sample while transferring back to vial ..."
+11 "8 staph, 4 trom, 2 acari, 5 liny, 1 crypto remo..."
+12 "slugs"                                             
+13 "lots of collembola; 8 carab, 1 acari, 1 crypto,..."
+14 "1 thom, 4 gnaph, 4 trom, 1 acari, 2 liny, 2 car..."
+15 "snail!"                                            
+
+Comments saying the sample was lost or missing, 2013-2017, and whether that row has counts:
+# A tibble: 11 × 7
+   file  trans dist  setdate    coldate    has_counts
+   <chr> <chr> <chr> <chr>      <chr>      <lgl>     
+ 1 08-17 hag   5     2014-07-19 2014-08-03 TRUE      
+ 2 11-19 hag   5     2015-06-27 2015-07-13 FALSE     
+ 3 08-17 hag   150   2015-07-30 2015-08-16 TRUE      
+ 4 08-17 hag   150   2016-06-05 2016-06-17 TRUE      
+ 5 11-19 hag   150   2016-06-30 2016-07-19 FALSE     
+ 6 11-19 hag   150   2016-07-19 2016-08-03 FALSE     
+ 7 08-17 btl   150   2017-06-04 2017-06-14 TRUE      
+ 8 11-19 hag   5     2017-07-12 2017-07-29 FALSE     
+ 9 08-17 kal   150   2015-06-06 2015-06-11 FALSE     
+10 11-19 kal   150   2015-07-13 2015-07-30 TRUE      
+11 08-17 non   5     2013-07-17 2013-07-31 TRUE      
+   comment                                      
+   <chr>                                        
+ 1 Missing (both infall and pitfall out of pl...
+ 2 Missing (both infall and pitfall out of pl...
+ 3 Pitfall lost to either sheep, or wind, or ...
+ 4 Pitfall lost to either sheep, or wind, or ...
+ 5 Pitfall lost to either sheep, or wind, or ...
+ 6 Pitfall lost to either sheep, or wind, or ...
+ 7 sample lost                                  
+ 8 sample lost                                  
+ 9 spilled a little of sample, but don't thin...
+10 spilled a little of sample, but don't thin...
+11 spilled sample while transferring back to ...
