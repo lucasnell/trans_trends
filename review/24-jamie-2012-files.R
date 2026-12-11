@@ -1,13 +1,14 @@
 # Check the 2012 pitfall and infall rows in our raw data against a
 # collaborator's 2012 files (pitRaw2012.csv and "2012 Myvatn Transect
-# Data.xlsx", both read-only from Box). Run from project root:
+# Data.xlsx", copied unchanged from Box into data/raw/curated-2012/). Run from
+# project root:
 #   Rscript review/24-jamie-2012-files.R > review/24-jamie-2012-files-output.txt 2>&1
 
 suppressPackageStartupMessages({
     library(tidyverse)
     library(readxl)
 })
-box <- "/Users/lucasnell/Library/CloudStorage/Box-Box/_trans_trends/jamie-data-raw"
+box <- "data/raw/curated-2012"
 xl <- file.path(box, "2012 Myvatn Transect Data.xlsx")
 xdate <- \(x) as.Date(suppressWarnings(as.numeric(x)), origin = "1899-12-30")
 

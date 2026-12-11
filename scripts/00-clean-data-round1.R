@@ -136,6 +136,67 @@ pit <- pit |>
             e4_jun ~ as.Date("2012-06-19"),
             .default = coldate))
 
+# 4. The 2012 06-19 to 07-03 values in pitfalls-08-17.csv are averages of two
+#    counts collected "07-03": one in the main block of pitRaw2012.csv (rows
+#    56-107) and one in a second full set at its end (rows 112-130). The
+#    second set is taken to be the missing 07-03 to 07-17 samples with a
+#    mis-entered collection date: its catch falls between the first 07-03
+#    count and the 07-31 samples, and it resembles the 07-31 samples more than
+#    the first 07-03 count (review/24-jamie-2012-files-output.txt). The
+#    collaborator considers this plausible. Each average is replaced by its
+#    two counts. Blank rows (no animals entered) are treated as missing.
+read_pitraw2012 <- function(file) {
+    # CR line endings, padded header names, and a duplicated "Thomisidae"
+    # header whose second copy is added to Mites to give acar_total:
+    txt <- read_lines(file) |> str_split("\r") |> unlist()
+    txt <- txt[txt != ""]
+    h <- str_trim(str_split_1(txt[1], ","))
+    d <- read_csv(I(paste(txt[-1], collapse = "\n")), col_names = FALSE,
+                  col_types = cols(.default = "c"))
+    stopifnot(ncol(d) == length(h), h[c(7, 8, 10, 11, 13, 14, 15, 34, 35)] ==
+                  c("baby Spiders", "Lycosidae", "Linyphiidae", "Gnaphosidae",
+                    "Harvestmen", "Mites", "Thomisidae", "Staphylinidae",
+                    "Carabidae"))
+    n <- \(i) replace_na(suppressWarnings(as.numeric(d[[i]])), 0)
+    tibble(jrow = seq_len(nrow(d)),
+           coldate = dmy(d[[3]], quiet = TRUE),
+           transect = d[[5]], dist = as.numeric(d[[6]]),
+           aran_other = n(7), liny = n(10), acar_total = n(14) + n(15),
+           lyco_total = n(8), gnap = n(11), opil = n(13), stap = n(34),
+           cara = n(35)) |>
+        mutate(blank = rowSums(pick(aran_other:cara)) == 0)
+}
+e4_jul <- read_pitraw2012("data/raw/curated-2012/pitRaw2012.csv") |>
+    filter(coldate == as.Date("2012-07-03"), !blank) |>
+    mutate(lakeid = "myv",
+           trans = case_when(str_detect(transect, "^BTL-?1$") ~ "btl",
+                             str_detect(transect, "^HAG-?1$") ~ "hag",
+                             transect == "KAL-1" ~ "kal",
+                             transect == "NON" ~ "non",
+                             transect == "VIN" ~ "vin"),
+           second = jrow >= 112,
+           setdate = if_else(second, as.Date("2012-07-03"), as.Date("2012-06-19")),
+           coldate = if_else(second, as.Date("2012-07-17"), as.Date("2012-07-03"))) |>
+    filter(!is.na(trans), dist != 200)
+e4_avg <- filter(pit, lakeid == "myv", dist != 200,
+                 setdate == as.Date("2012-06-19"), coldate == as.Date("2012-07-03"))
+# One count per plot and block, and each plot's two counts average to the
+# value in pitfalls-08-17.csv (or equal it where there is one count):
+e4_cols <- c("aran_other", "liny", "acar_total", "lyco_total", "gnap", "opil",
+             "stap", "cara")
+stopifnot(nrow(e4_avg) == 16, nrow(distinct(e4_jul, trans, dist, second)) == nrow(e4_jul),
+          setequal(paste(e4_avg$trans, e4_avg$dist), paste(e4_jul$trans, e4_jul$dist)),
+          isTRUE(all.equal(
+              e4_jul |> group_by(trans, dist) |>
+                  summarize(across(all_of(e4_cols), mean), .groups = "drop") |>
+                  arrange(trans, dist) |> select(all_of(e4_cols)) |> as.data.frame(),
+              e4_avg |> arrange(trans, dist) |> select(all_of(e4_cols)) |>
+                  mutate(across(everything(), \(x) replace_na(x, 0))) |> as.data.frame(),
+              check.attributes = FALSE)))
+pit <- pit |>
+    anti_join(e4_avg, by = c("lakeid", "dist", "trans", "setdate", "coldate")) |>
+    bind_rows(select(e4_jul, lakeid, dist, trans, setdate, coldate, all_of(e4_cols)))
+
 
 
 # clean piftall data

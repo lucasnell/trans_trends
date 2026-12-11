@@ -29,11 +29,12 @@ root. Each script's output is saved next to it:
 | `18-check-e5-fix.R` | `18-check-e5-fix-output.txt` | E5: checks the pair 1–2 reassignment in `00-clean-data-round1.R` |
 | `19-check-e7-fix.R` | `19-check-e7-fix-output.txt` | E7: checks the Kálfaströnd set-date corrections; remaining overlaps |
 | `20-e4-infall-dates.R` | `20-e4-infall-dates-output.txt` | E4: pitfall versus infall service dates (all years and 2012) |
-| `21-check-e4-july-fix.R` | `21-check-e4-july-fix-output.txt` | E4 date corrections and E5 hag 5 m merge; remaining 2012 overlaps and trap-days |
+| `21-check-e4-july-fix.R` | `21-check-e4-july-fix-output.txt` | E4 date corrections, 07/03 split, and E5 hag 5 m merge; remaining 2012 overlaps and trap-days |
 | `22-date-agreement-corrected.R` | `22-date-agreement-corrected-output.txt` | E4: pitfall versus infall service-date agreement after all corrections |
 | `23-compare-myv-arth.R` | `23-compare-myv-arth-output.txt` | Regenerated `myv_arth.csv` versus the previous version |
 | `23-compare-myv-arth.R` | `23-compare-myv-arth-output-2.txt` | Second run: `myv_arth.csv` after the collaborator-based E4 and E5 fixes versus commit `af5baac` |
-| `24-jamie-2012-files.R` | `24-jamie-2012-files-output.txt` | E4, E5: our 2012 rows versus the collaborator's 2012 entry files |
+| `23-compare-myv-arth.R` | `23-compare-myv-arth-output-3.txt` | Third run: after splitting the 2012 07/03 pitfall counts, versus commit `70fda39` |
+| `24-jamie-2012-files.R` | `24-jamie-2012-files-output.txt` | E4, E5: our 2012 rows versus the collaborator's 2012 entry files (`data/raw/curated-2012/`) |
 
 Status key: **Open**, **Resolved**, **Partly resolved**.
 
@@ -152,7 +153,7 @@ the same for midges.
 - `data/myv_arth.csv` has been regenerated with both fixes (see "Regenerated
   data" below).
 
-### E4. Overlapping pitfall deployments in 2012 — Partly resolved (dates corrected; 07/03 double counts open)
+### E4. Overlapping pitfall deployments in 2012 — Resolved
 
 31 samples in 2012 have a `setdate` earlier than the previous sample's
 `coldate` at the same plot (02). This is why 2012 has 85 sampling days inside
@@ -170,8 +171,8 @@ before correction. 2012 infall samples follow an unbroken two-week schedule
 overlaps.
 
 Original entry file (24). A collaborator supplied the 2012 entry files
-(`pitRaw2012.csv` and `2012 Myvatn Transect Data.xlsx`, on Box in
-`_trans_trends/jamie-data-raw`; not copied into this repo). Every 2012 pitfall
+(`pitRaw2012.csv` and `2012 Myvatn Transect Data.xlsx`), now copied unchanged
+into `data/raw/curated-2012/`. Every 2012 pitfall
 row in `pitfalls-08-17.csv` matches a row there on six taxa, or the average of
 two rows. The dates there differ from ours:
 
@@ -185,7 +186,7 @@ two rows. The dates there differ from ours:
   changed nine of them to 07/17.
 - Samples collected 07/31 have no set date there; 07/17 was filled in.
 - Our 06/19–07/03 values are averages of two counts collected 07/03 (three
-  btl plots have one count). See "Still open" below.
+  btl plots have one count). See "The two 07/03 counts" below.
 
 The collaborator confirmed the May reading (set 05/22 or 05/23, collected
 06/05) and agreed that all samples collected 08/09, including Nóntangi 150 m
@@ -202,23 +203,28 @@ wrong.
 - 16 samples recorded 05/19–06/05 become 06/05–06/19.
 - All 13 samples collected 08/09 start 07/31.
 
-2012 pitfall samples now run 05/22 or 05/23 to 06/05, 06/05–06/19,
-06/19–07/03, 07/17–07/31, and 07/31–08/09, with no overlaps. Every 2012
-pitfall service date now falls on an infall service date (22). Analysed plots
-have 64–65 pitfall trap-days in 2012 (56 at Kálfaströnd; 50–51 where a sample
-is missing or blank).
-
-Still open: the two 07/03 counts. Each plot has one count in the main block of
+The two 07/03 counts. Each plot has one count in the main block of
 `pitRaw2012.csv` (rows 56–107) and a second full set at the end (rows
-112–130). Average catch per plot falls through the season: 54 (06/05–06/19),
-33 (first 07/03 count), 20 (second), 20 (07/31), and 11 (08/09). Within plot
-and taxon, the second count resembles the 07/31 samples (Spearman ρ 0.68)
-more than the first 07/03 count (0.53) (24). So the second set may be the
-missing 07/03–07/17 samples with a wrong collection date. The collaborator
-considers this plausible, since the traps had to be emptied for counting.
-Splitting them requires the original counts, which are only in the
-collaborator's file. `E4-2012-overlaps.md` is kept as a record but won't be
-sent.
+112–130); `pitfalls-08-17.csv` has their average. Average catch per plot falls
+through the season: 54 (06/05–06/19), 33 (first 07/03 count), 20 (second), 20
+(07/31), and 11 (08/09). Within plot and taxon, the second count resembles the
+07/31 samples (Spearman ρ 0.68) more than the first 07/03 count (0.53) (24).
+So the second set is taken to be the missing 07/03–07/17 samples with a wrong
+collection date; the collaborator considers this plausible, since the traps
+had to be emptied for counting. `00-clean-data-round1.R` replaces each average
+with its two counts, read from `data/raw/curated-2012/pitRaw2012.csv`, and
+stops unless the counts average back exactly to `pitfalls-08-17.csv` (they
+do, at all 16 plots). Btl 150 m has only the first count and btl 50 m only the
+second, so each is missing one of the two samples. Columns map by name, except
+`aran_other` = "baby Spiders" and `acar_total` = Mites + the second
+"Thomisidae" column; with this mapping, the averages match on all eight
+pitfall columns the script keeps.
+
+2012 pitfall samples now run 05/22 or 05/23 to 06/05, then 06/05, 06/19,
+07/03, 07/17, 07/31, and 08/09, with no overlaps and every service date on an
+infall service date (21, 22). Most analysed plots now have 78–79 pitfall
+trap-days in 2012 (70 at Kálfaströnd; 64–65 where a sample is missing or
+blank). `E4-2012-overlaps.md` is kept as a record but won't be sent.
 
 ### E5. Conflicting duplicate samples within `infalls-08-17.csv` — Resolved (pair 2 by prediction)
 
@@ -355,6 +361,10 @@ version (23):
   second run): only 2012 changes. Pitfall counts at analysed plots rise
   1–8% (btl 5 m's 05/22–06/05 sample is restored), and pitfall trap-days
   change at 15 plots. Midge totals change only at hag 5 m and btl 50 m.
+- Third regeneration, after splitting the 2012 07/03 pitfall counts (23,
+  third run): only 2012 pitfalls change. At analysed plots, counts rise
+  7–26% by taxon and trap-days 20%, so 2012 catch per trap-day changes by
+  −11% to +5%.
 - `02-clean-data.R` and the model fit (`rds_files/`) have not been rerun
   against the new file, so every model result in this document still uses the
   old data.

@@ -1,11 +1,11 @@
 - The project is out-of-sync -- use `renv::status()` for details.
-Overall: 1009 of 1054 pitfall service dates (95.7%) fall on an infall service date
+Overall: 1010 of 1055 pitfall service dates (95.7%) fall on an infall service date
 
 # A tibble: 4 × 4
 # Groups:   yr [2]
   yr          gap       n   pct
   <chr>       <fct> <int> <dbl>
-1 2012        0       108 100  
+1 2012        0       109 100  
 2 other years 0       901  95.2
 3 other years 1        13   1.4
 4 other years >3       32   3.4
@@ -18,7 +18,7 @@ By year:
  2  2009    96     100  
  3  2010    64     100  
  4  2011    64      79.7
- 5  2012   108     100  
+ 5  2012   109     100  
  6  2013    96     100  
  7  2014   112      85.7
  8  2015    96      83.3
