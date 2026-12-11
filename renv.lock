@@ -465,59 +465,14 @@
     },
     "TransTrendsPkg": {
       "Package": "TransTrendsPkg",
-      "Version": "1.0.5",
+      "Version": "1.0.6",
       "Source": "GitHub",
-      "Type": "Package",
-      "Title": "Fit models for trans_trends",
-      "Authors@R": "c( person(\"Joseph S.\", \"Phillips\", email = \"JosephPhillips@creighton.edu\",  role = \"aut\", comment = c(ORCID = \"0000-0003-2016-1306\")), person(\"Lucas A.\", \"Nell\", email = \"lucnell@gmail.com\",  role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0003-3209-0517\")) )",
-      "Description": "This package fits autoregressive, state-space models with random effects.",
-      "License": "GPL-3",
-      "Encoding": "UTF-8",
-      "LazyData": "true",
-      "ByteCompile": "true",
-      "SystemRequirements": "GNU make",
-      "NeedsCompilation": "yes",
-      "Biarch": "true",
-      "Depends": [
-        "R (>= 3.4.0)"
-      ],
-      "Imports": [
-        "bayesplot",
-        "lme4",
-        "loo",
-        "methods",
-        "Rcpp (>= 0.12.16)",
-        "RcppParallel (>= 5.0.1)",
-        "rstan (>= 2.18.1)",
-        "rstantools (>= 2.6.0)"
-      ],
-      "LinkingTo": [
-        "BH (>= 1.66.0-1)",
-        "Rcpp (>= 0.12.16)",
-        "RcppEigen (>= 0.3.3.4.0)",
-        "RcppParallel (>= 5.0.1)",
-        "rstan (>= 2.18.1)",
-        "StanHeaders (>= 2.18.0)"
-      ],
-      "Suggests": [
-        "parallel",
-        "knitr",
-        "testthat",
-        "rmarkdown"
-      ],
-      "VignetteBuilder": "knitr",
-      "RoxygenNote": "7.3.3",
-      "URL": "https://github.com/lucasnell/trans_trends_pkg",
-      "BugReports": "https://github.com/lucasnell/trans_trends_pkg/issues",
-      "Roxygen": "list(markdown = TRUE)",
-      "Author": "Joseph S. Phillips [aut] (ORCID: <https://orcid.org/0000-0003-2016-1306>), Lucas A. Nell [aut, cre] (ORCID: <https://orcid.org/0000-0003-3209-0517>)",
-      "Maintainer": "Lucas A. Nell <lucnell@gmail.com>",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
-      "RemoteRepo": "trans_trends_pkg",
       "RemoteUsername": "lucasnell",
-      "RemoteRef": "v1.0.5",
-      "RemoteSha": "29e4ffb0125d289f459e24ba0efe74ab45955bc0"
+      "RemoteRepo": "trans_trends_pkg",
+      "RemoteRef": "4a4c114cf9a152babd0f6bd880ef89f786dc87f7",
+      "RemoteSha": "4a4c114cf9a152babd0f6bd880ef89f786dc87f7"
     },
     "abind": {
       "Package": "abind",

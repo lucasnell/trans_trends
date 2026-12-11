@@ -40,6 +40,7 @@ root. Each script's output is saved next to it:
 | `26-compare-window-traps.R` | `26-compare-window-traps-output.txt` (not tracked) | S4: our midge rates versus the window-trap series; needs `data/external/` file from figshare |
 | `27-data-flags.R` | `27-data-flags-output.txt` | E8 and remaining data flags: comments, compromised samples, missing counts, sampling effort |
 | `28-pitfall-comment-alignment.R` | `28-pitfall-comment-alignment-output.txt` | E9: comment alignment between the two pitfall files |
+| `29-check-package-p1-p3.R`, `29b-old-version-reference.R` | `29-check-package-p1-p3-output.txt` | P1–P3: checks of TransTrendsPkg 1.0.6 against 1.0.5 |
 
 Status key: **Open**, **Resolved**, **Partly resolved**.
 
@@ -613,7 +614,7 @@ with a prior-sensitivity check.
 
 ## Package (`trans_trends_pkg`)
 
-### P1. `log_lik` leaves out the offset — Open
+### P1. `log_lik` leaves out the offset — Fixed in package 1.0.6 (package commit `4a4c114`; installed in renv)
 
 In `inst/stan/armm_ss_lnp.stan`, the model uses
 `lognormal(ly_pred + offset, sig_obs)` but `log_lik` uses
@@ -622,7 +623,13 @@ In `inst/stan/armm_ss_lnp.stan`, the model uses
 computed given the per-observation latent rates `y_pred`, which makes
 leave-one-out unreliable even after the offset is fixed.
 
-### P2. Documentation doesn't match the Stan code — Open
+- **Status:** `log_lik` now uses `ly_pred + y_offset`. Stan's `log_lik`
+  matches a by-hand calculation with the offset to within 6e-10 (29). The
+  conditional-on-latent-states caveat remains and is now stated in `?loo` and
+  `?waic`; in the package's example fit, 89 of 100 Pareto k values are above
+  0.64, so LOO shouldn't be used to compare these models.
+
+### P2. Documentation doesn't match the Stan code — Fixed in package 1.0.6 (package commit `4a4c114`; installed in renv)
 
 - The `priors` argument is accepted but never passed to Stan.
 - The docs describe Normal priors on φ (μ = 0, σ = 0.5) and say
@@ -631,14 +638,30 @@ leave-one-out unreliable even after the offset is fixed.
   (ground spiders' φ sits near the bound: median 0.04).
 - The intercept and fixed-effect prior is `Normal(0, 5)` in `armm_ss_lnp.stan`
   and `Normal(0, 1)` in `armm_ss.stan`, also undocumented.
+- **Status:** `?armm` now has a "Priors" section listing the priors actually
+  used by each model, `ar_bound` is documented as ignored (φ is always in
+  [0, 1]), and a non-NULL `priors` argument now stops with an error instead of
+  being silently ignored (29).
 
-### P3. The missing-levels check is backwards — Open (does not affect this fit)
+### P3. The missing-levels check is backwards — Fixed in package 1.0.6 (package commit `4a4c114`; installed in renv; did not affect this fit)
 
 In `check_len_sort_data()`, `length(levels(x)) < length(unique(x))` can never
 be true; it should be `>`. Combined with `form_info_w_rand()` offsetting
 `g_mat` columns by `max()` of the previous column rather than its number of
 levels, an unused factor level would misalign random-effect indices. All
 levels are present in this dataset.
+
+- **Status:** the check now uses `>`, so a factor with an unused level stops
+  with the `droplevels` message, and `g_mat` columns are offset by the
+  cumulative number of levels. With all levels present, `b_groups` is
+  identical to 1.0.5 (29).
+
+Package-wide changes needed to rebuild with the current toolchain (rstan
+2.32): the Stan files use the new array syntax (`array[N] real x;`), and the
+data variable `offset` (now a reserved word in Stan) is renamed `y_offset` in
+the Stan file and in `armm()`. `DESCRIPTION` now requires rstan and
+StanHeaders >= 2.26 and the version is 1.0.6. With the same data and seed,
+1.0.6 gives posterior draws identical to 1.0.5 (29).
 
 ---
 

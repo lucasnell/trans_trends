@@ -1,0 +1,53 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+TransTrendsPkg 1.0.6 from /Users/lucasnell/.claude/jobs/360ef2dd/tmp/lib 
+
+==== P1 ====
+Warning messages:
+1: There were 67 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. 
+2: There were 2 transitions after warmup that exceeded the maximum treedepth. Increase max_treedepth above 10. See
+https://mc-stan.org/misc/warnings.html#maximum-treedepth-exceeded 
+3: There were 2 chains where the estimated Bayesian Fraction of Missing Information was low. See
+https://mc-stan.org/misc/warnings.html#bfmi-low 
+4: Examine the pairs() plot to diagnose sampling problems
+ 
+5: The largest R-hat is 1.21, indicating chains have not mixed.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#r-hat 
+6: Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess 
+7: Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess 
+max |Stan log_lik - manual with offset|: 5.66e-10 
+max |Stan log_lik - manual without offset|: 11000 
+Divergences: 67 | max R-hat: 1.238 
+
+Computed from 600 by 100 log-likelihood matrix.
+
+         Estimate    SE
+elpd_loo   -306.2  54.8
+p_loo       112.9   4.3
+looic       612.4 109.7
+------
+MCSE of elpd_loo is NA.
+MCSE and ESS estimates assume MCMC draws (r_eff in [0.0, 0.2]).
+
+Pareto k diagnostic values:
+                          Count Pct.    Min. ESS
+(-Inf, 0.64]   (good)     11    11.0%   7       
+   (0.64, 1]   (bad)      74    74.0%   <NA>    
+    (1, Inf)   (very bad) 15    15.0%   <NA>    
+See help('pareto-k-diagnostic') for details.
+
+==== P2 ====
+priors = list(...) -> 
+In `armm`, custom priors are not implemented; the `priors` argument must be NULL. See the "Priors" section of ?armm for the priors used. 
+
+==== P3 ====
+factor with an unused level -> 
+Input factors should not contain missing levels. Use the `droplevels` function on the following column to fix this problem: `g1`. 
+b_groups identical to version 1.0.5: TRUE 
+Posterior draws (alpha, phi, sig_obs, sig_proc) identical to 1.0.5: TRUE | max abs difference: 0 
