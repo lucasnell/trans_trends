@@ -41,22 +41,204 @@ root. Each script's output is saved next to it:
 | `27-data-flags.R` | `27-data-flags-output.txt` | E8 and remaining data flags: comments, compromised samples, missing counts, sampling effort |
 | `28-pitfall-comment-alignment.R` | `28-pitfall-comment-alignment-output.txt` | E9: comment alignment between the two pitfall files |
 | `29-check-package-p1-p3.R`, `29b-old-version-reference.R` | `29-check-package-p1-p3-output.txt` | P1–P3: checks of TransTrendsPkg 1.0.6 against 1.0.5 |
+| `30-check-m1-m2.R` | `30-check-m1-m2-output.txt` | M1, M2: `time` construction and the effect-size table |
 
-Status key: **Open**, **Resolved**, **Partly resolved**.
+Status key: **Open**, **Resolved**, **Partly resolved**, **Won't fix**.
+Open items come first: statistical issues, then questions for collaborators.
 
-## Sampler health (no issue)
+## Open: statistical issues
 
-No divergences, no transitions at maximum tree depth, energy diagnostic
-(E-BFMI) 0.34–0.43 per chain, maximum R-hat 1.009, and minimum effective
-sample size 391 (`sig_proc`). The per-taxon slopes rebuilt in
-`05-model-summaries.R` (`re_draws`) match Stan's own `beta` exactly, and
-`rstan::extract(pars = c("sig_proc", "sig_obs", "sig_beta"))` returns them in
-the requested order, so the `set_names()` labels in `extract_effect_info()`
-are correct. (03)
+### S1. `05` reads coefficients as `change = FALSE` effects, but the model uses `change = TRUE` — Open
+
+With `change = TRUE`, the Stan model is
+
+1. μ₁ = x₁ · β (first year of each series)
+2. μₜ = xₜ · β + φ μₜ₋₁ + σ_proc εₜ (later years)
+
+Here μ is the latent log catch rate, x the predictors, β the coefficients, φ
+the taxon's autoregressive parameter, σ_proc the process-error standard
+deviation, and ε a standard-normal deviate. A sustained one-unit change in a
+predictor shifts the long-run level of μ by β / (1 − φ), not β. The
+derivation commented in `05` (log y = β₀ + β₁ T̂) describes the
+`change = FALSE` model.
+
+Posterior medians (03):
+
+| Taxon | φ | `05` total % change | Long-run total % change | `05` 10× midges | Long-run 10× midges |
+|---|---|---|---|---|---|
+| Ground beetles | 0.35 | 58.5 | 103.5 | 1.071 | 1.111 |
+| Rove beetles | 0.35 | 27.7 | 46.0 | 1.044 | 1.069 |
+| Harvestmen | 0.39 | −12.4 | −19.5 | 1.058 | 1.096 |
+| Ground spiders | 0.04 | −23.3 | −24.2 | 1.590 | 1.625 |
+| Sheet weavers | 0.16 | −58.9 | −65.9 | 0.850 | 0.821 |
+| Wolf spiders | 0.48 | −74.2 | −92.7 | 0.985 | 0.972 |
+
+For midges, both values are legitimate but answer different questions: β is
+the effect of a one-year pulse in midges, and β / (1 − φ) is the effect of a
+sustained change. The paper needs to state which one it reports. For a trend,
+the long-run value is the relevant one. The one-year percent changes in `05`
+have the same issue.
+
+### S2. The first year of each series is inconsistent with the model's dynamics — Open
+
+The first year is set to μ₁ = x₁ · β, with no autoregressive term and no
+process error (`armm_ss_lnp.stan` lines 60 and 68). Under `change = TRUE` the
+series then drifts toward x · β / (1 − φ), so a series with no trend still
+changes over its first few years by about x · β · φ / (1 − φ) log units.
+
+Running the model's own recursion with zero trend, taxon-level intercepts,
+and midges and distance at their means gives first-to-last-year changes of
+(03):
+
+| Taxon | Change from start-up drift alone, median [95%] |
+|---|---|
+| Ground beetles | −62.9% [−81.7, −35.0] |
+| Rove beetles | −61.1% [−79.3, −37.0] |
+| Harvestmen | −46.6% [−69.1, −23.8] |
+| Ground spiders | −8.9% [−25.7, −1.4] |
+| Sheet weavers | −4.5% [−20.5, 2.0] |
+| Wolf spiders | −10.9% [−42.6, 25.5] |
+
+Plot and site intercepts change these magnitudes, so they show the size and
+direction of the problem, not the bias in the fitted time coefficients.
+Because time is 0 in the first year, the start-up drift competes with the
+time trend; the large observation error (σ_obs ≈ 0.84) absorbs part of the
+mismatch.
+
+**Fix:** start each series from its long-run distribution (mean
+x₁ · β / (1 − φ), standard deviation σ_proc / √(1 − φ²)), or refit with
+`change = FALSE`. Only a refit shows how much the trends move. With
+`change = FALSE` the first-year mean is correct, but its variance should
+still be the long-run variance.
+
+### S3. No shared year-level variation, so time and midge intervals are probably too narrow — Open
+
+Process errors are independent across the 96 time series (taxon × site ×
+distance), so the 16 plots of a taxon are treated as independent within each
+year. The residuals show they are not (04):
+
+| Residual | R² of year × taxon | Expected if independent | p |
+|---|---|---|---|
+| Process-error deviates (posterior means) | 0.224 | 0.062 | 5 × 10⁻²⁵ |
+| Observation residuals (log scale) | 0.262 | 0.062 | 2 × 10⁻³⁶ |
+
+Averaged over 16 plots, taxon-by-year residuals reach ±1 log unit (for
+example, wolf spiders +1.02 in 2013 and −0.93 in 2017).
+
+58% of the variance in `midges_z` is among years (04). So the midge and time
+effects rest mostly on 12 years, not 192 plot-years, and their intervals are
+probably too narrow.
+
+`armm()` cannot currently fit a taxon × year random intercept: `get_ts_info()`
+requires every random-effect grouping to be constant within a time series.
+Adding one means changing the Stan code.
+
+### S4. The within-season sampling window changed over the years — Open
+
+Median end of pitfall sampling ranges from day-of-year 204 (2009) to 230
+(2017). The correlation between end day-of-year and year is 0.65; for start
+day-of-year it is −0.01 (01). Dividing by sampling days (or using
+`offset(log(season_days))`) assumes catch per day is constant across the
+season.
+
+Rough sensitivity check: least-squares slope of log catch rate on year within
+plots, using all samples versus only samples set on or after day-of-year 160
+and collected on or before day 205. The restricted set keeps 179 of 192
+plot-years. Standard errors ignore autocorrelation; this is not the paper's
+model. (02)
+
+| Taxon | Slope, all samples | Slope, common window |
+|---|---|---|
+| Ground beetles | 0.018 | −0.002 |
+| Rove beetles | −0.010 | 0.002 |
+| Harvestmen | −0.043 | −0.016 |
+| Ground spiders | −0.033 | −0.036 |
+| Sheet weavers | −0.080 | −0.046 |
+| Wolf spiders | −0.178 | −0.182 |
+
+Options: restrict to a common window, or model individual samples with
+day-of-year as a covariate.
+
+**2014 midges (missing mid-season samples).** In 2014, all 15 analysed plots
+lack midge counts for 06/08–06/22, and 12 also lack them for 06/22–07/05. The
+traps were out (the rows have dates) but the samples have no counts. Since
+E3, these samples are dropped from both midges and days, so the 2014 midge
+rate comes from late May–early June and July only (25).
+
+- Size of the possible bias: in other years, dropping samples whose midpoint
+  falls in the same window changes a plot-year's midge rate by a factor with
+  median 1.13 (middle half 0.82–1.36). It is usually above 1 because
+  mid-June rates are often below the season average, but in 2015 and 2018 the
+  window held most of the season's midges (year medians 0.04 and 0.69) (25).
+- Check against the window-trap series (Einarsson et al. 2026, *Aquatic
+  Ecology* 60:58; data from https://doi.org/10.6084/m9.figshare.30471884,
+  kept untracked in `data/external/`). Across 2008–2019, log small midges per
+  day at our plots correlates 0.72–0.74 with log *Tanytarsus gracilentus*
+  window-trap counts, and log large midges per day 0.34–0.70 with
+  *Chironomus islandicus*. 2014 is the largest window-trap year and our
+  highest small-midge rate. Predicted from the window traps using the other
+  years, our 2014 rate is 0.70–0.73 times the prediction, well inside the
+  other years' scatter (residual SD about 0.95 log units) (26). So 2014 is
+  not grossly off, but this check can't detect a 20–40% bias.
+- Status: waiting on collaborators (why the 2014 mid-June samples have no
+  counts, and whether emergence was low then) before choosing a fix or
+  running a sensitivity check.
+
+### S5. Effect sizes are reported as posterior medians without intervals — Partly resolved
+
+`05` prints medians only. The 95% intervals for total percent change (03)
+include zero for rove beetles [−17.6, 92.5], harvestmen [−43.6, 27.1], and
+ground spiders [−52.8, 24.6]. The posterior probability of a positive time
+effect is 0.87 (rove beetles), 0.25 (harvestmen), and 0.14 (ground spiders).
+These shouldn't be presented as findings without their intervals. Sheet
+weavers and wolf spiders (probability 0 of a positive time effect) and ground
+beetles (0.985) are the clear trends. For the midge effect, the probability
+of a positive coefficient is 1.00 for ground spiders, 0.075 for sheet
+weavers, and 0.44–0.73 for the other four taxa.
+
+- **Partly addressed:** `05-model-summaries.R` now writes medians with 95%
+  intervals to `tables/effect-sizes.csv` (M2). The paper still needs to report
+  the intervals.
+
+### S6. Priors drive some among-taxa parameters — Open
+
+Contraction (1 − posterior variance / prior variance; 1 means the data
+determine the value, 0 means the prior does) (03):
+
+| Parameter | Contraction |
+|---|---|
+| Among-taxa SD of intercepts | 0.585 |
+| Among-plot SD of intercepts | 0.978 |
+| Among-site SD of intercepts | 0.945 |
+| Among-taxa SD of midge slopes | 0.935 |
+| Among-taxa SD of time slopes | 0.916 |
+| Among-taxa SD of distance slopes | 0.806 |
+| φ (six taxa) | 0.763–0.981 |
+| σ_proc, σ_obs | 0.916, 0.985 |
+
+The `Gamma(1.5, 3)` prior (mean 0.5) shapes the among-taxa intercept SD. With
+only six taxa, the among-taxa SDs in the `coefs-mean-sd` figure should come
+with a prior-sensitivity check.
+
+## Open: questions for collaborators
+
+1. 2014 mid-June infall samples: why they have no midge counts, and whether
+   emergence was low then (S4).
+2. 2008 infall counts: all fractions were set to 1, though an earlier curator
+   noted some counts were "clearly" from subsamples. Were they already scaled
+   to the whole sample?
+3. 2012 pitfalls: 27 samples are noted "Possible subsample. No split
+   recorded", including all 15 collected 07/31. Were any split?
+4. Pitfall effort in 2008, 2010, and 2011 (median 3, 3, and 2 samples per
+   plot, versus 4–6 later): were more samples taken? 2011 has rows with only a
+   collection date (07/20, 08/02) and no counts.
+5. 15 pitfall and 5 infall samples with damage notes ("pit lid off",
+   "pitfall out of ground", "sample spilled", "trap tipped") still have
+   counts: should any be excluded? (27)
 
 ---
 
-## Code errors
+## Resolved: data and code errors
 
 ### E1. Raw file names in `00-clean-data-round1.R` did not exist — Resolved
 
@@ -388,22 +570,6 @@ For three analysed samples (hag 50 m and vin 150 m 2013/06/05–06/18, kal 50 m
 animals) between old and new counts, with the new counts used (27). The new
 counts are assumed accurate.
 
-### Pending questions for collaborators
-
-1. 2014 mid-June infall samples: why they have no midge counts, and whether
-   emergence was low then (S4).
-2. 2008 infall counts: all fractions were set to 1, though an earlier curator
-   noted some counts were "clearly" from subsamples. Were they already scaled
-   to the whole sample?
-3. 2012 pitfalls: 27 samples are noted "Possible subsample. No split
-   recorded", including all 15 collected 07/31. Were any split?
-4. Pitfall effort in 2008, 2010, and 2011 (median 3, 3, and 2 samples per
-   plot, versus 4–6 later): were more samples taken? 2011 has rows with only a
-   collection date (07/20, 08/02) and no counts.
-5. 15 pitfall and 5 infall samples with damage notes ("pit lid off",
-   "pitfall out of ground", "sample spilled", "trap tipped") still have
-   counts: should any be excluded? (27)
-
 ### Regenerated data
 
 `00-clean-data-round1.R` now writes `data/myv_arth.csv`, which was
@@ -440,179 +606,7 @@ version (23):
 
 ---
 
-## Statistical issues
-
-### S1. `05` reads coefficients as `change = FALSE` effects, but the model uses `change = TRUE` — Open
-
-With `change = TRUE`, the Stan model is
-
-1. μ₁ = x₁ · β (first year of each series)
-2. μₜ = xₜ · β + φ μₜ₋₁ + σ_proc εₜ (later years)
-
-Here μ is the latent log catch rate, x the predictors, β the coefficients, φ
-the taxon's autoregressive parameter, σ_proc the process-error standard
-deviation, and ε a standard-normal deviate. A sustained one-unit change in a
-predictor shifts the long-run level of μ by β / (1 − φ), not β. The
-derivation commented in `05` (log y = β₀ + β₁ T̂) describes the
-`change = FALSE` model.
-
-Posterior medians (03):
-
-| Taxon | φ | `05` total % change | Long-run total % change | `05` 10× midges | Long-run 10× midges |
-|---|---|---|---|---|---|
-| Ground beetles | 0.35 | 58.5 | 103.5 | 1.071 | 1.111 |
-| Rove beetles | 0.35 | 27.7 | 46.0 | 1.044 | 1.069 |
-| Harvestmen | 0.39 | −12.4 | −19.5 | 1.058 | 1.096 |
-| Ground spiders | 0.04 | −23.3 | −24.2 | 1.590 | 1.625 |
-| Sheet weavers | 0.16 | −58.9 | −65.9 | 0.850 | 0.821 |
-| Wolf spiders | 0.48 | −74.2 | −92.7 | 0.985 | 0.972 |
-
-For midges, both values are legitimate but answer different questions: β is
-the effect of a one-year pulse in midges, and β / (1 − φ) is the effect of a
-sustained change. The paper needs to state which one it reports. For a trend,
-the long-run value is the relevant one. The one-year percent changes in `05`
-have the same issue.
-
-### S2. The first year of each series is inconsistent with the model's dynamics — Open
-
-The first year is set to μ₁ = x₁ · β, with no autoregressive term and no
-process error (`armm_ss_lnp.stan` lines 60 and 68). Under `change = TRUE` the
-series then drifts toward x · β / (1 − φ), so a series with no trend still
-changes over its first few years by about x · β · φ / (1 − φ) log units.
-
-Running the model's own recursion with zero trend, taxon-level intercepts,
-and midges and distance at their means gives first-to-last-year changes of
-(03):
-
-| Taxon | Change from start-up drift alone, median [95%] |
-|---|---|
-| Ground beetles | −62.9% [−81.7, −35.0] |
-| Rove beetles | −61.1% [−79.3, −37.0] |
-| Harvestmen | −46.6% [−69.1, −23.8] |
-| Ground spiders | −8.9% [−25.7, −1.4] |
-| Sheet weavers | −4.5% [−20.5, 2.0] |
-| Wolf spiders | −10.9% [−42.6, 25.5] |
-
-Plot and site intercepts change these magnitudes, so they show the size and
-direction of the problem, not the bias in the fitted time coefficients.
-Because time is 0 in the first year, the start-up drift competes with the
-time trend; the large observation error (σ_obs ≈ 0.84) absorbs part of the
-mismatch.
-
-**Fix:** start each series from its long-run distribution (mean
-x₁ · β / (1 − φ), standard deviation σ_proc / √(1 − φ²)), or refit with
-`change = FALSE`. Only a refit shows how much the trends move. With
-`change = FALSE` the first-year mean is correct, but its variance should
-still be the long-run variance.
-
-### S3. No shared year-level variation, so time and midge intervals are probably too narrow — Open
-
-Process errors are independent across the 96 time series (taxon × site ×
-distance), so the 16 plots of a taxon are treated as independent within each
-year. The residuals show they are not (04):
-
-| Residual | R² of year × taxon | Expected if independent | p |
-|---|---|---|---|
-| Process-error deviates (posterior means) | 0.224 | 0.062 | 5 × 10⁻²⁵ |
-| Observation residuals (log scale) | 0.262 | 0.062 | 2 × 10⁻³⁶ |
-
-Averaged over 16 plots, taxon-by-year residuals reach ±1 log unit (for
-example, wolf spiders +1.02 in 2013 and −0.93 in 2017).
-
-58% of the variance in `midges_z` is among years (04). So the midge and time
-effects rest mostly on 12 years, not 192 plot-years, and their intervals are
-probably too narrow.
-
-`armm()` cannot currently fit a taxon × year random intercept: `get_ts_info()`
-requires every random-effect grouping to be constant within a time series.
-Adding one means changing the Stan code.
-
-### S4. The within-season sampling window changed over the years — Open
-
-Median end of pitfall sampling ranges from day-of-year 204 (2009) to 230
-(2017). The correlation between end day-of-year and year is 0.65; for start
-day-of-year it is −0.01 (01). Dividing by sampling days (or using
-`offset(log(season_days))`) assumes catch per day is constant across the
-season.
-
-Rough sensitivity check: least-squares slope of log catch rate on year within
-plots, using all samples versus only samples set on or after day-of-year 160
-and collected on or before day 205. The restricted set keeps 179 of 192
-plot-years. Standard errors ignore autocorrelation; this is not the paper's
-model. (02)
-
-| Taxon | Slope, all samples | Slope, common window |
-|---|---|---|
-| Ground beetles | 0.018 | −0.002 |
-| Rove beetles | −0.010 | 0.002 |
-| Harvestmen | −0.043 | −0.016 |
-| Ground spiders | −0.033 | −0.036 |
-| Sheet weavers | −0.080 | −0.046 |
-| Wolf spiders | −0.178 | −0.182 |
-
-Options: restrict to a common window, or model individual samples with
-day-of-year as a covariate.
-
-**2014 midges (missing mid-season samples).** In 2014, all 15 analysed plots
-lack midge counts for 06/08–06/22, and 12 also lack them for 06/22–07/05. The
-traps were out (the rows have dates) but the samples have no counts. Since
-E3, these samples are dropped from both midges and days, so the 2014 midge
-rate comes from late May–early June and July only (25).
-
-- Size of the possible bias: in other years, dropping samples whose midpoint
-  falls in the same window changes a plot-year's midge rate by a factor with
-  median 1.13 (middle half 0.82–1.36). It is usually above 1 because
-  mid-June rates are often below the season average, but in 2015 and 2018 the
-  window held most of the season's midges (year medians 0.04 and 0.69) (25).
-- Check against the window-trap series (Einarsson et al. 2026, *Aquatic
-  Ecology* 60:58; data from https://doi.org/10.6084/m9.figshare.30471884,
-  kept untracked in `data/external/`). Across 2008–2019, log small midges per
-  day at our plots correlates 0.72–0.74 with log *Tanytarsus gracilentus*
-  window-trap counts, and log large midges per day 0.34–0.70 with
-  *Chironomus islandicus*. 2014 is the largest window-trap year and our
-  highest small-midge rate. Predicted from the window traps using the other
-  years, our 2014 rate is 0.70–0.73 times the prediction, well inside the
-  other years' scatter (residual SD about 0.95 log units) (26). So 2014 is
-  not grossly off, but this check can't detect a 20–40% bias.
-- Status: waiting on collaborators (why the 2014 mid-June samples have no
-  counts, and whether emergence was low then) before choosing a fix or
-  running a sensitivity check.
-
-### S5. Effect sizes are reported as posterior medians without intervals — Open
-
-`05` prints medians only. The 95% intervals for total percent change (03)
-include zero for rove beetles [−17.6, 92.5], harvestmen [−43.6, 27.1], and
-ground spiders [−52.8, 24.6]. The posterior probability of a positive time
-effect is 0.87 (rove beetles), 0.25 (harvestmen), and 0.14 (ground spiders).
-These shouldn't be presented as findings without their intervals. Sheet
-weavers and wolf spiders (probability 0 of a positive time effect) and ground
-beetles (0.985) are the clear trends. For the midge effect, the probability
-of a positive coefficient is 1.00 for ground spiders, 0.075 for sheet
-weavers, and 0.44–0.73 for the other four taxa.
-
-### S6. Priors drive some among-taxa parameters — Open
-
-Contraction (1 − posterior variance / prior variance; 1 means the data
-determine the value, 0 means the prior does) (03):
-
-| Parameter | Contraction |
-|---|---|
-| Among-taxa SD of intercepts | 0.585 |
-| Among-plot SD of intercepts | 0.978 |
-| Among-site SD of intercepts | 0.945 |
-| Among-taxa SD of midge slopes | 0.935 |
-| Among-taxa SD of time slopes | 0.916 |
-| Among-taxa SD of distance slopes | 0.806 |
-| φ (six taxa) | 0.763–0.981 |
-| σ_proc, σ_obs | 0.916, 0.985 |
-
-The `Gamma(1.5, 3)` prior (mean 0.5) shapes the among-taxa intercept SD. With
-only six taxa, the among-taxa SDs in the `coefs-mean-sd` figure should come
-with a prior-sensitivity check.
-
----
-
-## Package (`trans_trends_pkg`)
+## Resolved: package (`trans_trends_pkg`)
 
 ### P1. `log_lik` leaves out the offset — Fixed in package 1.0.6 (package commit `4a4c114`; installed in renv)
 
@@ -665,15 +659,40 @@ StanHeaders >= 2.26 and the version is 1.0.6. With the same data and seed,
 
 ---
 
-## Minor
+## Resolved: minor
 
-### M1. Convoluted `time` construction in `02-clean-data.R`
+### M1. Convoluted `time` construction in `02-clean-data.R` — Resolved
 
 `factor(year, levels = c(1:max(year))) |> as.numeric()` creates a factor with
 2,019 levels and returns `year`. `time = year - min(year)` is equivalent.
 
-### M2. Results recorded only as comments in `05`
+- **Status:** `02-clean-data.R` now uses `time = year - min(year)`, which
+  gives identical values (30).
+
+### M2. Results recorded only as comments in `05` — Resolved
 
 The effect-size tables in `05-model-summaries.R` exist only as pasted
 comments. Writing them to a file would tie each number in the paper to a
 saved output.
+
+- **Status:** `05-model-summaries.R` now computes each effect size draw by
+  draw and writes the median and 95% interval for every taxon to
+  `tables/effect-sizes.csv` (the 10-fold midge multiplier, total percent
+  change, and one-year percent change). The pasted comments are removed. Run
+  on the existing (old-data) fit, the medians match the old comments to within
+  5e-4 (30). The table isn't committed yet, because the current fit uses the
+  old data; it will be written when the model is refitted. The effects still
+  use the `change = FALSE` interpretation (S1).
+
+---
+
+## Sampler health (no issue)
+
+No divergences, no transitions at maximum tree depth, energy diagnostic
+(E-BFMI) 0.34–0.43 per chain, maximum R-hat 1.009, and minimum effective
+sample size 391 (`sig_proc`). The per-taxon slopes rebuilt in
+`05-model-summaries.R` (`re_draws`) match Stan's own `beta` exactly, and
+`rstan::extract(pars = c("sig_proc", "sig_obs", "sig_beta"))` returns them in
+the requested order, so the `set_names()` labels in `extract_effect_info()`
+are correct. (03)
+

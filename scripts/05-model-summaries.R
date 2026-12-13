@@ -384,23 +384,28 @@ autoreg_int_error_p <- autoreg_p + int_error_p +
 # Effects of 10-fold midge increase ----
 # =============================================================================*
 
-re_draws |>
+#'
+#' Effect sizes below are computed draw by draw, then summarized by the
+#' median and 95% interval, and all are written to `tables/effect-sizes.csv`
+#' at the end of this file. They interpret coefficients as in a
+#' `change = FALSE` model; see `review/ISSUES.md` (S1) before reporting them.
+#'
+summ_draws <- function(x) {
+    tibble(median = median(x), lo95 = unname(quantile(x, 0.025)),
+           hi95 = unname(quantile(x, 0.975)))
+}
+
+# Multiplicative effect of a 10-fold increase in midges:
+midge_effects <- re_draws |>
     filter(coef == "midges") |>
     mutate(taxon = factor(paste(taxon), levels = taxa_lvls,
-                          labels = tolower(taxa_labs))) |>
-    mutate(midge_effect = 10^(map_dbl(iters, ~ median(.x)) / midges_sd)) |>
-    select(taxon, midge_effect) |>
-    mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
+                          labels = tolower(taxa_labs)),
+           summ = map(iters, \(b) summ_draws(10^(b / midges_sd)))) |>
+    select(taxon, summ) |>
+    unnest(summ) |>
+    mutate(effect = "midges_10x_multiplier", .before = 1)
 
-# # A tibble: 6 × 2
-#   taxon          midge_effect
-#   <fct>             <num:.3!>
-# 1 ground beetles        1.071
-# 2 rove beetles          1.044
-# 3 harvestmen            1.058
-# 4 ground spiders        1.590
-# 5 sheet weavers         0.850
-# 6 wolf spiders          0.985
+midge_effects |> mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
 
 
 # =============================================================================*
@@ -452,24 +457,16 @@ max_time_z <- read_rds(data_rds) |>
 
 stopifnot(length(max_time_z) == 1L)
 
-re_draws |>
+time_total_effects <- re_draws |>
     filter(coef == "time") |>
     mutate(taxon = factor(paste(taxon), levels = taxa_lvls,
-                          labels = tolower(taxa_labs))) |>
-    mutate(time_coef = map_dbl(iters, median)) |>
-    mutate(time_effect = 100 * (exp(time_coef * max_time_z) - 1)) |>
-    select(taxon, time_effect) |>
-    mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
+                          labels = tolower(taxa_labs)),
+           summ = map(iters, \(b) summ_draws(100 * (exp(b * max_time_z) - 1)))) |>
+    select(taxon, summ) |>
+    unnest(summ) |>
+    mutate(effect = "time_total_pct_change", .before = 1)
 
-# # A tibble: 6 × 2
-#   taxon          time_effect
-#   <fct>            <num:.3!>
-# 1 ground beetles      58.529
-# 2 rove beetles        27.688
-# 3 harvestmen         -12.403
-# 4 ground spiders     -23.274
-# 5 sheet weavers      -58.855
-# 6 wolf spiders       -74.187
+time_total_effects |> mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
 
 
 
@@ -512,20 +509,24 @@ re_draws |>
 time_sd <- with(read_rds(data_rds), sd(time))
 
 
-re_draws |>
+time_year_effects <- re_draws |>
     filter(coef == "time") |>
     mutate(taxon = factor(paste(taxon), levels = taxa_lvls,
-                          labels = tolower(taxa_labs))) |>
-    mutate(time_coef = map_dbl(iters, median)) |>
-    mutate(time_effect = 100 * (exp(time_coef / time_sd) - 1)) |>
-    select(taxon, time_effect) |>
-    mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
-# # A tibble: 6 × 2
-#   taxon          time_effect
-#   <fct>            <num:.3!>
-# 1 ground beetles       4.278
-# 2 rove beetles         2.247
-# 3 harvestmen          -1.197
-# 4 ground spiders      -2.380
-# 5 sheet weavers       -7.756
-# 6 wolf spiders       -11.584
+                          labels = tolower(taxa_labs)),
+           summ = map(iters, \(b) summ_draws(100 * (exp(b / time_sd) - 1)))) |>
+    select(taxon, summ) |>
+    unnest(summ) |>
+    mutate(effect = "time_one_year_pct_change", .before = 1)
+
+time_year_effects |> mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
+
+
+
+
+# =============================================================================*
+# Write effect sizes ----
+# =============================================================================*
+
+if (!dir.exists("tables")) dir.create("tables")
+bind_rows(midge_effects, time_total_effects, time_year_effects) |>
+    write_csv("tables/effect-sizes.csv")

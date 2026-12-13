@@ -34,8 +34,7 @@ data_fit <- myv_arth |>
     ungroup() |>
     mutate(across(contains("midges"), \(x) z_trans(log(x / midge_days)),
                   .names = "{.col}_z"),
-           time = factor(year, levels = c(1:max(year))) |> as.numeric(),
-           time = time - min(time),
+           time = year - min(year),
            time_z = (time)/(sd(time)),
            dist  = log(distance),
            dist_z = z_trans(dist),

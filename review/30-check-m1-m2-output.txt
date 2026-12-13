@@ -1,0 +1,27 @@
+==== M1 ====
+Old and new `time` identical: TRUE 
+
+==== M2 ====
+# A tibble: 18 × 5
+   effect                   taxon             median      lo95     hi95
+   <chr>                    <chr>              <dbl>     <dbl>    <dbl>
+ 1 midges_10x_multiplier    ground beetles   1.0711    0.85376   1.3451
+ 2 midges_10x_multiplier    rove beetles     1.0445    0.83433   1.3109
+ 3 midges_10x_multiplier    harvestmen       1.0580    0.85439   1.3039
+ 4 midges_10x_multiplier    ground spiders   1.5897    1.1812    2.1320
+ 5 midges_10x_multiplier    sheet weavers    0.84993   0.68227   1.0621
+ 6 midges_10x_multiplier    wolf spiders     0.98501   0.78974   1.2242
+ 7 time_total_pct_change    ground beetles  58.529     5.1851  135.45  
+ 8 time_total_pct_change    rove beetles    27.688   -17.562    92.478 
+ 9 time_total_pct_change    harvestmen     -12.403   -43.577    27.115 
+10 time_total_pct_change    ground spiders -23.274   -52.766    24.644 
+11 time_total_pct_change    sheet weavers  -58.855   -73.540   -37.665 
+12 time_total_pct_change    wolf spiders   -74.187   -85.556   -58.956 
+13 time_one_year_pct_change ground beetles   4.2777    0.46061   8.0957
+14 time_one_year_pct_change rove beetles     2.2469   -1.7403    6.1336
+15 time_one_year_pct_change harvestmen      -1.1966   -5.0696    2.2051
+16 time_one_year_pct_change ground spiders  -2.3797   -6.5914    2.0228
+17 time_one_year_pct_change sheet weavers   -7.7560  -11.385    -4.2058
+18 time_one_year_pct_change wolf spiders   -11.584   -16.130    -7.7766
+
+Rows compared: 18 | max |median - previously pasted value|: 0.000477 
