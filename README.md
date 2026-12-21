@@ -22,7 +22,6 @@ These are the main top-level files/folders:
 ``` bash
 .
 ├── .Rprofile
-├── README.Rmd
 ├── README.md
 ├── renv.lock
 ├── trans_trends.Rproj
@@ -30,7 +29,9 @@ These are the main top-level files/folders:
 ├── figures
 ├── rds_files
 ├── renv
-└── scripts
+├── review
+├── scripts
+└── tables
 ```
 
 The following files/folders should be present:
@@ -51,17 +52,23 @@ The following files/folders should be present:
   R scripts.
 - `renv`: Largely empty folder containing the R package library if using
   the `renv` package to replicate our R environment
+- `review`: Code and statistical review of this project and its R package:
+  `ISSUES.md` lists every issue and its status, and each numbered R script
+  there has its output saved next to it.
 - `scripts`: Folder containing R scripts for data cleanup, model fitting, and 
   creating figures / tables.
+- `tables`: Folder containing tables created by the R scripts
+  (`effect-sizes.csv` from `scripts/05-model-summaries.R`).
+  Like `figures`, it is populated by running the R scripts.
 
-Note that all folders except `renv` have their own `README.md` files that 
-should be referenced for specific files.
+Note that `data`, `figures`, `rds_files`, and `scripts` have their own `README.md` files
+that should be referenced for specific files.
 
 
 
 # Replicating the R environment
 
-I used R version 4.6.1 (platform: aarch64-apple-darwin23) for all my scripts.
+I used R version 4.6.2 (platform: aarch64-apple-darwin23) for all my scripts.
 
 This project uses the `renv` package, so if you want to use this, you must
 first install it:
