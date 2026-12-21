@@ -2,6 +2,10 @@
 
 *Note: dates are written year/month/day (e.g., 2012/06/05), or month/day when the year is clear from context (e.g., 06/05).*
 
+**Status (2026/12/21):** not sent. The overlaps were resolved with the
+original 2012 entry files and a collaborator's input; see E4 in `ISSUES.md`.
+The text below is kept as a record.
+
 While cleaning the Mývatn pitfall data, I found 2012 samples whose
 deployment dates overlap with another sample from the same trap. Could you
 check them against the field sheets, or tell me who could?

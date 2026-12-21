@@ -1,8 +1,10 @@
 # Code and statistical review: issues
 
 Review of `scripts/` and of the package `trans_trends_pkg` (Stan model and
-`armm()`), using the committed `data/myv_arth.csv`,
-`rds_files/data-fit.rds`, and `rds_files/model-fit.rds`.
+`armm()`). Data issues (E1–E9) are fixed in `00-clean-data-round1.R` and
+`data/myv_arth.csv` is regenerated, but `rds_files/data-fit.rds` and
+`rds_files/model-fit.rds` predate those fixes, so every model result below
+(S1–S6) comes from the old data until the refit.
 
 Every number below comes from a script in this folder, run from the project
 root. Each script's output is saved next to it:
@@ -318,7 +320,7 @@ Effect on `data/myv_arth.csv` (02):
   `bind_rows(p1, anti_join(p2, p1, by = c("lakeid", "dist", "trans", "setdate", "coldate")))`.
   Mites (`acar`) are dropped from the analysis, so the `acar_total`
   disagreement does not need resolving for the analysed taxa.
-- **Status:** `00-clean-data-round1.R` lines 56–57 now use this join. Run
+- **Status:** `00-clean-data-round1.R` now uses this join. Run
   against the current raw files, it gives 1,170 pitfall rows (933 from
   `pitfalls-08-17.csv` plus 237 only in `pitfalls-11-19.csv`) with no
   duplicated sample among rows that survive cleaning. The resulting
@@ -326,9 +328,8 @@ Effect on `data/myv_arth.csv` (02):
   and equal in other years. The only plot-years whose `season_days` still
   exceeds their sampling window are in 2012 (E4). Where both files have a
   sample, they agree on every analysed column (05).
-- **Still to do:** `write_csv()` (line 182) is commented out, so
-  `data/myv_arth.csv`, `rds_files/data-fit.rds`, and the model fit still
-  contain the duplicates.
+- `data/myv_arth.csv` has been regenerated without the duplicates (see
+  "Regenerated data"); `rds_files/` will be rebuilt at the refit.
 - **Overlap checks (lines 37–53 and 130–146):** in addition to the NA problem
   above, they filter on `!is.na(x[[7]])`, which is a column from the first
   file and so never removes unmatched rows; they join on `daysout`, so a
@@ -477,7 +478,7 @@ Details, analyses, limitations, and references are in
   Analyses are in `E5-pair-assignment.md`.
 - 2012 midge totals change only at hag 5 m and btl 50 m (21, 23 second run).
 
-The infall `full_join` on all columns (lines 149–151) has the same weakness
+The infall `full_join` on all columns in `00-clean-data-round1.R` has the same weakness
 as the old pitfall join. It currently creates no cross-file duplicates,
 because the two files agree on every overlapping sample (05), but a key-based
 join would protect against future edits.
@@ -512,7 +513,7 @@ Pitfalls have no overlaps outside 2012 (E4).
 check to `00-clean-data-round1.R` with the known E4, E5, and E7 cases
 listed as allowed.
 
-- **Status:** `00-clean-data-round1.R` lines 170–173 drop the mis-dated
+- **Status:** `00-clean-data-round1.R` drops the mis-dated
   btl 5 m row from `inf2` (committed in `0408d4b`). Exactly one row is
   removed, and the rebuilt btl 5 m 2013 values are 9,117 midges over 70 days,
   as expected (11, 17). `data/myv_arth.csv` has been regenerated.

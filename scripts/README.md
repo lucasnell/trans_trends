@@ -38,5 +38,6 @@ File descriptions:
 - `05-model-summaries.R`: creates plots of coefficient estimates from the 
   model fit and other summaries from the model.
   This includes the autoregressive parameters for each taxon, error SDs,
-  and the effect of a 10-fold midge increase.
+  and the effect of a 10-fold midge increase. Writes the effect sizes
+  (medians and 95% intervals) to `tables/effect-sizes.csv`.
 - `README.md`: this file

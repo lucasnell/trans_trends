@@ -2,6 +2,11 @@
 
 *Note: dates are written year/month/day (e.g., 2012/06/05).*
 
+**Status (2026/12/21):** not sent. Pairs 3–4 are dropped as all-NA copies,
+pair 1 is summed as two subsamples (from the original 2012 entry sheets), and
+pair 2 is assigned by prediction; see E5 in `ISSUES.md` and
+`E5-pair-assignment.md`. The text below is kept as a record.
+
 While cleaning the Mývatn infall (midge) data, I found four samples that
 appear twice in the 2008–2017 infall file (`infalls-08-17.csv`, formerly
 `myvatn_infalls.csv`), with the same transect, distance, set date, and

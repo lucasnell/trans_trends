@@ -18,5 +18,5 @@ File descriptions:
   (created in `scripts/02-clean-data.R`)
 - `model-fit.rds`: RDS file containing the `armmMod` object that's the model
   fit to the cleaned dataset
-  (created in `scripts/04-fit-models.R`)
+  (created in `scripts/04-fit_models.R`)
 - `README.md`: this file
