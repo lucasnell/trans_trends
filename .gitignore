@@ -18,3 +18,4 @@ analysis/output/.Rapp.history
 # External data: download, do not track (see data/README.md)
 data/external/
 review/26-compare-window-traps-output.txt
+review/31-collab-response-checks-output.txt

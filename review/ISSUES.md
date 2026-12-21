@@ -42,6 +42,7 @@ root. Each script's output is saved next to it:
 | `28-pitfall-comment-alignment.R` | `28-pitfall-comment-alignment-output.txt` | E9: comment alignment between the two pitfall files |
 | `29-check-package-p1-p3.R`, `29b-old-version-reference.R` | `29-check-package-p1-p3-output.txt` | P1–P3: checks of TransTrendsPkg 1.0.6 against 1.0.5 |
 | `30-check-m1-m2.R` | `30-check-m1-m2-output.txt` | M1, M2: `time` construction and the effect-size table |
+| `31-collab-response-checks.R` | `31-collab-response-checks-output.txt` (not tracked) | Collaborator answers: 2008 subsampling, 2014 midges versus site-matched window traps; reads his files from Box, which aren't in the repo |
 
 Status key: **Open**, **Resolved**, **Partly resolved**, **Won't fix**.
 Open items come first: statistical issues, then questions for collaborators.
@@ -222,19 +223,53 @@ with a prior-sensitivity check.
 
 ## Open: questions for collaborators
 
-1. 2014 mid-June infall samples: why they have no midge counts, and whether
-   emergence was low then (S4).
-2. 2008 infall counts: all fractions were set to 1, though an earlier curator
-   noted some counts were "clearly" from subsamples. Were they already scaled
-   to the whole sample?
-3. 2012 pitfalls: 27 samples are noted "Possible subsample. No split
-   recorded", including all 15 collected 07/31. Were any split?
-4. Pitfall effort in 2008, 2010, and 2011 (median 3, 3, and 2 samples per
-   plot, versus 4–6 later): were more samples taken? 2011 has rows with only a
-   collection date (07/20, 08/02) and no counts.
-5. 15 pitfall and 5 infall samples with damage notes ("pit lid off",
-   "pitfall out of ground", "sample spilled", "trap tipped") still have
-   counts: should any be excluded? (27)
+Answers received 2026/12/21 (31). Four of five are settled; the 2014 midge
+gap stays open under S4.
+
+1. **2014 mid-June infall samples (open).** He expects per-day rates to
+   overestimate, not underestimate, because the remaining samples catch the
+   emergence peaks. His window-trap comparison used the uncorrected
+   `myv_arth.csv` (before E3, which raised 2014 midge rates). With the
+   corrected data, the evidence leans the other way, weakly: against the
+   published window-trap series our 2014 rate is 0.70–0.73 times the
+   prediction (26); against the window traps at our own sites (Haganes,
+   Kálfaströnd, Vindbelgur) it is 1.07 log units below each site's usual
+   ratio, but site-years scatter with SD 1.76 (31). In 2014, 90–98% of the
+   window traps' *Tanytarsus* were caught early in the season (the highest
+   share of 2008–2019 at Vindbelgur; 2011, a near-zero year, is higher at the
+   other two), and 2014 was the largest year in the published series, so the missing
+   mid-June weeks probably held part of a large early emergence. Next step: a
+   sensitivity analysis at the refit (S4).
+2. **2008 infall subsampling (resolved, no change).** The curator's comment
+   is on all 210 rows of 2008 in `infalls-08-17.csv` (lines 2–211). 62 of
+   them have non-integer counts, often in the thousands (e.g. 10,592.3),
+   which only arise from scaling a subsample up, so the counts are already
+   whole-sample estimates, as he suspected (31).
+3. **2012 pitfall subsampling (resolved, no change).** Pitfalls were never
+   subsampled for abundance; early crews sometimes split one sample among
+   several people, so the counts are whole samples.
+4. **Pitfall effort in 2008, 2010, and 2011 (resolved, no change).** Those
+   years predate the LTREB and were run by another group; the few samples
+   per plot reflect how they sampled, not missing data. The shorter seasons
+   are part of S4.
+5. **Damaged traps with counts (decided: keep all).** He recommends keeping
+   all samples that have counts, with these readings: "pit lid off" (rain
+   cover lost) is probably harmless; "out of ground" may underestimate catch;
+   "spilled" ranges from trivial to major; "trap tipped" (infalls) may
+   underestimate midges. All are kept; a sensitivity check without the
+   "out of ground", "spilled", and "tipped" samples is on the to-do list.
+
+He also notes that pitfall catches measure activity density, and that
+arthropods may move less when midges are abundant. That would bias the
+estimated midge effect on pitfall catch downward; it is a point for the
+paper's interpretation, not a data fix.
+
+## To do at the refit
+
+- [ ] Rerun `02-clean-data.R` and refit the model on the corrected data.
+- [ ] Sensitivity analysis for the 2014 midge gap (S4).
+- [ ] Sensitivity analysis without damaged-trap samples ("out of ground",
+  "spilled", "tipped"; question 5 above, list in 27).
 
 ---
 
