@@ -1,0 +1,30 @@
+Warning message:
+One or more parsing issues, call `problems()` on your data frame for details, e.g.:
+  dat <- vroom(...)
+  problems(dat) 
+Plot-year rows matched to data/myv_arth.csv: 1152 ; mismatched counts: 0 ; mismatched days: 0 
+
+== Within-plot OLS slope of log(rate) on year; window DOY 160-205 ==
+SEs ignore autocorrelation; not the paper's model.
+# A tibble: 6 × 6
+  taxon slope_all se_all slope_window se_window pct_change
+  <fct>     <dbl>  <dbl>        <dbl>     <dbl>      <dbl>
+1 cara     0.0139 0.0128      -0.002     0.0204       -115
+2 stap    -0.0138 0.0143      -0.0004    0.0209        -97
+3 opil    -0.0467 0.0183      -0.0181    0.0253        -61
+4 gnap    -0.0364 0.018       -0.0362    0.0203         -1
+5 sheet   -0.0824 0.0128      -0.0463    0.0184        -44
+6 lyco    -0.18   0.0194      -0.1808    0.0247          0
+Plot-years in window subset: 176 of 192 
+
+== midges_z variance among years (R^2 of midges_z ~ year) ==
+0.596 
+
+== Current model (fit A_pkg, corrected data): total % change 2008-2019 ==
+  taxon     beta_alone       long_run
+1  cara   46 [-3, 114]   73 [-4, 248]
+2  stap   23 [-19, 81]  36 [-26, 177]
+3  opil  -14 [-42, 22]  -21 [-54, 44]
+4  gnap  -28 [-55, 15]  -29 [-57, 16]
+5 sheet -58 [-72, -37] -65 [-78, -45]
+6  lyco -73 [-84, -58] -93 [-97, -87]

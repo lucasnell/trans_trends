@@ -1,0 +1,89 @@
+Warning message:
+One or more parsing issues, call `problems()` on your data frame for details, e.g.:
+  dat <- vroom(...)
+  problems(dat) 
+No-truncation rebuild matches data/myv_arth.csv at commit 29034cd on all 1344 rows.
+
+== Median last pitfall collection date by year ==
+   year median_last doy
+1  2008  2008-08-07 220
+2  2009  2009-07-23 204
+3  2010  2010-07-25 206
+4  2011  2011-08-02 214
+5  2012  2012-08-09 222
+6  2013  2013-08-14 226
+7  2014  2014-08-03 215
+8  2015  2015-08-16 228
+9  2016  2016-08-16 229
+10 2017  2017-08-18 230
+11 2018  2018-08-16 228
+12 2019  2019-08-08 220
+
+== First pitfall set day-of-year per plot-year, by year ==
+   year min median max
+1  2008 162    169 189
+2  2009 143    143 144
+3  2010 154    154 169
+4  2011 155    155 155
+5  2012 143    143 144
+6  2013 156    156 156
+7  2014 151    151 151
+8  2015 157    157 162
+9  2016 157    157 157
+10 2017 155    155 155
+11 2018 154    154 154
+12 2019 155    155 155
+Cutoff (earliest month/day): 07/23 
+Truncated table matches the current data/myv_arth.csv on all 1344 rows.
+
+== Share kept after truncation, by year (pitfall trap-days, infall trap-days, count of each taxon) ==
+   year pit_days inf_days midges cara gnap lyco opil sheet stap
+1  2008     0.68     0.79   0.84 0.79 0.75 0.53 0.71  0.51 0.74
+2  2009     1.00     0.90   0.79 1.00 1.00 1.00 1.00  1.00 1.00
+3  2010     0.96     0.82   0.89 0.98 0.98 0.99 1.00  0.96 0.95
+4  2011     0.78     0.87   0.85 0.46 0.78 0.40 0.84  0.83 0.59
+5  2012     0.80     0.80   0.74 0.85 0.92 0.92 0.87  0.89 0.77
+6  2013     0.68     0.69   0.49 0.86 0.88 0.97 0.85  0.81 0.76
+7  2014     0.82     0.73   0.80 0.76 0.90 0.95 0.95  0.63 0.73
+8  2015     0.65     0.86   0.99 0.63 0.67 0.96 0.73  0.72 0.53
+9  2016     0.67     0.68   0.89 0.85 0.37 0.95 0.60  0.75 0.64
+10 2017     0.65     0.68   0.56 0.76 0.89 0.93 0.84  0.55 0.69
+11 2018     0.70     0.68   0.76 0.76 0.96 0.93 0.67  0.68 0.73
+12 2019     0.75     0.74   0.88 0.85 0.90 0.80 0.96  0.88 0.89
+
+== Last day sampled (day-of-year), plot-years: before vs after truncation ==
+   year all_med trunc_min trunc_med trunc_max
+1  2008     220       205       205       205
+2  2009     204       203       204       204
+3  2010     206       204       204       204
+4  2011     214       201       204       204
+5  2012     222       199       205       205
+6  2013     226       204       204       204
+7  2014     215       204       204       204
+8  2015     228       194       204       204
+9  2016     229       182       205       205
+10 2017     230       193       204       204
+11 2018     228       165       204       204
+12 2019     220       202       204       204
+Correlation of last day-of-year with year: all 0.49 ; truncated -0.15 
+Plot-year-taxon rows with zero counts: all 112 ; truncated 135 
+
+midges_z correlation, truncated vs all samples: 0.99 
+log catch rate correlation by taxon, truncated vs all samples:
+  taxon     r
+1  cara 0.978
+2  stap 0.974
+3  opil 0.931
+4  gnap 0.873
+5 sheet 0.938
+6  lyco 0.975
+Wrote rds_files/review/data-fit-trunc.rds 
+
+== Within-plot OLS slope of log(rate) on year (SEs not shown; not the paper's model) ==
+  taxon slope_all slope_trunc
+1  cara    0.0151      0.0242
+2  stap   -0.0109     -0.0109
+3  opil   -0.0556     -0.0302
+4  gnap   -0.0590     -0.0513
+5 sheet   -0.0890     -0.0659
+6  lyco   -0.2232     -0.1654

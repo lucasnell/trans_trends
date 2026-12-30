@@ -214,6 +214,25 @@ stopifnot(sum(e8_lost) == 7, all(pit$lyco_total[e8_lost] == 0))
 pit <- pit |> mutate(lyco_total = if_else(e8_lost, NA_real_, lyco_total))
 
 
+# Common end of season (S4 in review/ISSUES.md; review/37). The last
+# collection moved later over the study (yearly median from 07/23 in 2009 to
+# 08/18 in 2017), so every year is cut at 07/23, the earliest yearly median
+# last-collection date. The start is not cut (no trend with year). A sample
+# set before the cutoff and collected after it keeps the share of its days
+# before the cutoff (`daysout`) and the same share of its count (`trunc_frac`;
+# assumes a constant catch rate within that sample). Samples set on or after
+# the cutoff are dropped. Used for both pitfalls and infalls.
+truncate_season <- function(x) {
+    cutoff <- make_date(year(x$coldate), 7, 23)
+    x |>
+        mutate(sample_days = as.numeric(coldate - setdate),
+               daysout = pmax(0, as.numeric(pmin(coldate, cutoff) - setdate)),
+               trunc_frac = daysout / sample_days,
+               coldate = pmin(coldate, cutoff)) |>
+        filter(daysout > 0)
+}
+
+
 
 # clean piftall data
 pit_clean <- pit |>
@@ -229,16 +248,17 @@ pit_clean <- pit |>
            lyco = lyco_total) |>
     # eliminate sample with missing set date
     filter(!is.na(setdate)) |>
-    # define span of sampling season by year and site
-    mutate(daysout = as.numeric(coldate - setdate)) |>
-    # select columns to keep
-    select(trans, dist, year, setdate, coldate, daysout, lyco, sheet, gnap,
-           opil, acar, stap, cara) |>
-    # Gather days out for mean and sd calc below:
+    # Gather days out (whole samples) for mean and sd calc below:
     (\(x) {
-        daysout <<- x$daysout[!is.na(x$daysout)]
+        daysout <<- as.numeric(x$coldate - x$setdate)
+        daysout <<- daysout[!is.na(daysout)]
         return(x)
     })() |>
+    # define span of sampling season by year and site, cut at the common end
+    truncate_season() |>
+    # select columns to keep
+    select(trans, dist, year, setdate, coldate, daysout, trunc_frac, lyco, sheet,
+           gnap, opil, acar, stap, cara) |>
     # convert to long form
     # keep specific taxa that make most sense for analysis
     pivot_longer(lyco:cara, names_to = "taxon", values_to = "count") |>
@@ -249,7 +269,7 @@ pit_clean <- pit |>
     group_by(trans, dist, year, taxon) |>
     # remove rows with no counts:
     filter(!is.na(count)) |>
-    summarize(count = sum(round(count), na.rm = TRUE),
+    summarize(count = round(sum(round(count) * trunc_frac, na.rm = TRUE)),
               first_day = min(setdate),
               last_day = max(coldate),
               season_days = sum(daysout),
@@ -371,7 +391,6 @@ inf_clean <- inf |>
     # calculate trapping days
     # correct large (bgch) and small (smch) midges for subsampling; calculate total midge abundance
     mutate(year = year(coldate),
-           daysout = as.numeric(coldate - setdate),
            bgch = bgch/fract_bgch,
            smch = smch/fract_smch,
            midges = bgch + smch) |>
@@ -379,6 +398,9 @@ inf_clean <- inf |>
     filter(!is.na(setdate)) |>
     # remove rows with no midge counts
     filter(!is.na(midges)) |>
+    # cut at the common end of season (see `truncate_season()`)
+    truncate_season() |>
+    mutate(across(c(midges, smch, bgch), \(x) x * trunc_frac)) |>
     # calculate total year abundance for each taxon and site
     group_by(trans, dist, year) |>
     summarize(midges = sum(midges, na.rm = TRUE),

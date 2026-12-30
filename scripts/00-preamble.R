@@ -126,3 +126,61 @@ save_plot <- function(n, p, w, h, .pdf = TRUE, .png = FALSE,
     invisible(NULL)
 }
 
+
+
+
+# Effect sizes for one taxon from posterior draws (see review/ISSUES.md, S1).
+#   b_midges, b_time: draws of the taxon's midges_z and time_z coefficients
+#   phi: draws of the taxon's autoregressive parameter
+#   change: the `change` argument used in `armm()`
+#   midges_sd, time_sd: SDs used to standardize log midges and time
+#   time_z_seq: standardized time for each year, first to last
+#
+# With change = FALSE, mu[t] - x[t] beta is an AR(1) process, so a
+# coefficient is the effect on mean log catch rate.
+# With change = TRUE, mu[t] = x[t] beta + phi mu[t-1] + error, so:
+#   - a predictor change lasting one year shifts mu by beta that year
+#     ("pulse"), then by beta phi^k k years later;
+#   - a sustained change shifts the long-run mean by beta / (1 - phi);
+#   - a linear trend in time raises mu by beta_time / (sd_T (1 - phi)) per
+#     year in the long run. If the trend started in the first year (time
+#     held at its first-year value before then), the expected change from
+#     the first year to year t is beta_time * g[t], with g[1] = 0 and
+#     g[t] = time_z[t] + phi g[t-1].
+# Returns a tibble with one row per effect and the draws in list column
+# `draws`; `null` is the no-effect value.
+effect_size_draws <- function(b_midges, b_time, phi, change, midges_sd,
+                              time_sd, time_z_seq) {
+    stopifnot(time_z_seq[1] == 0)
+    n_t <- length(time_z_seq)
+    pct <- \(x) 100 * (exp(x) - 1)
+    if (!change) {
+        return(tibble(
+            effect = c("midges_10x_multiplier", "time_one_year_pct_change",
+                       "time_total_pct_change"),
+            null = c(1, 0, 0),
+            draws = list(10^(b_midges / midges_sd), pct(b_time / time_sd),
+                         pct(b_time * time_z_seq[n_t]))))
+    }
+    g <- matrix(0, length(phi), n_t)
+    for (t in 2:n_t) g[, t] <- time_z_seq[t] + phi * g[, t - 1]
+    tibble(
+        effect = c("midges_10x_multiplier_pulse",
+                   "midges_10x_multiplier_sustained",
+                   "time_one_year_pct_change_longrun",
+                   "time_total_pct_change_longrun",
+                   "time_total_pct_change_trend_from_start"),
+        null = c(1, 1, 0, 0, 0),
+        draws = list(10^(b_midges / midges_sd),
+                     10^(b_midges / (midges_sd * (1 - phi))),
+                     pct(b_time / (time_sd * (1 - phi))),
+                     pct(b_time * time_z_seq[n_t] / (1 - phi)),
+                     pct(b_time * g[, n_t])))
+}
+
+# Median, 95% interval, and posterior probability that the effect exceeds
+# its no-effect value:
+summ_effect_draws <- function(x, null) {
+    tibble(median = median(x), lo95 = unname(quantile(x, 0.025)),
+           hi95 = unname(quantile(x, 0.975)), p_above_null = mean(x > null))
+}

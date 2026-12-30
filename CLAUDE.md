@@ -8,9 +8,11 @@ Code and data for the Mývatn arthropod trends paper. The model package is
 Run scripts from the project root, in order:
 
 1. `scripts/00-clean-data-round1.R`: raw files → `data/myv_arth.csv`
-   (running it rewrites that file).
+   (running it rewrites that file). Every season is cut at 07/23
+   (`truncate_season()`; S4 in `review/ISSUES.md`).
 2. `scripts/02-clean-data.R`: → `rds_files/data-fit.rds`.
-3. `scripts/04-fit_models.R`: → `rds_files/model-fit.rds`.
+3. `scripts/04-fit_models.R`: → `rds_files/model-fit.rds`. Needs
+   TransTrendsPkg >= 1.0.7 (`start` and `start_mean`; S2).
 4. `scripts/05-model-summaries.R`: figures and `tables/effect-sizes.csv`.
 
 `00-preamble.R` is sourced by the others; `01` and `03` make figures.
@@ -35,7 +37,7 @@ Run scripts from the project root, in order:
   top). Update it whenever an issue changes.
 - Every number in a note comes from `review/NN-name.R` with its output saved
   as `review/NN-name-output.txt`; add each script to the table in
-  `ISSUES.md`. Next number: 32.
+  `ISSUES.md`. Next number: 42.
 - In reports, write dates with slashes (2012/06/05, or 06/05 when the year is
   clear) and put a note under the title that dates are year/month/day.
 
@@ -43,7 +45,9 @@ Run scripts from the project root, in order:
 
 - renv is used. To update `TransTrendsPkg` in the lockfile, install it and
   then use `renv::record()`; `renv::snapshot(packages = ...)` drops every
-  other package from the lockfile.
+  other package from the lockfile. Install with `dependencies = "none"`
+  (`renv::install()`): otherwise it upgrades StanHeaders past the locked
+  version and builds the package against it.
 - Build the package against the project's renv library (install from the
   project directory), not the global library: the global `RcppParallel` is
   newer and the result won't load under renv.

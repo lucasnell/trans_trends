@@ -1,0 +1,54 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Rows: 1152  change: TRUE  start: stationary  start_mean: ~midges_z 
+
+== Sampler health ==
+Draws after warmup: 12000 
+Divergences: 0 
+Maximum tree depth reached: 0 
+E-BFMI by chain: 0.39 0.2 0.27 0.39 
+Main parameters: max R-hat 1.01 , min n_eff 350 
+Latent quantities: max R-hat 1.005 , min n_eff 803 
+
+== Median [95% interval] ==
+   quantity                     main              M_trunc           A_trunc          
+1  phi cara                     0.63 [0.38, 0.80] 0.64 [0.38, 0.81] 0.35 [0.17, 0.52]
+2  phi stap                     0.53 [0.23, 0.74] 0.54 [0.25, 0.76] 0.37 [0.21, 0.53]
+3  phi opil                     0.43 [0.12, 0.68] 0.43 [0.12, 0.70] 0.32 [0.12, 0.50]
+4  phi gnap                     0.18 [0.03, 0.52] 0.19 [0.03, 0.53] 0.04 [0.01, 0.12]
+5  phi sheet                    0.27 [0.06, 0.54] 0.28 [0.06, 0.55] 0.16 [0.02, 0.40]
+6  phi lyco                     0.66 [0.34, 0.81] 0.66 [0.37, 0.82] 0.49 [0.19, 0.70]
+7  time % total, long-run cara  32 [-32, 163]     33 [-31, 174]     113 [11, 349]    
+8  time % total, long-run stap  -17 [-53, 53]     -17 [-52, 54]     54 [-20, 237]    
+9  time % total, long-run opil  -35 [-61, 7]      -35 [-61, 7]      -7 [-45, 66]     
+10 time % total, long-run gnap  -41 [-64, -4]     -41 [-65, -3]     -31 [-58, 11]    
+11 time % total, long-run sheet -54 [-71, -29]    -54 [-71, -29]    -58 [-74, -33]   
+12 time % total, long-run lyco  -87 [-96, -73]    -88 [-96, -74]    -87 [-95, -74]   
+13 midges 10x, one year cara    1.05 [0.86, 1.30] 1.05 [0.86, 1.29] 1.06 [0.85, 1.32]
+14 midges 10x, one year stap    0.95 [0.77, 1.17] 0.95 [0.77, 1.17] 0.98 [0.79, 1.21]
+15 midges 10x, one year opil    0.95 [0.78, 1.16] 0.96 [0.78, 1.16] 0.99 [0.82, 1.22]
+16 midges 10x, one year gnap    1.39 [1.03, 1.88] 1.39 [1.03, 1.89] 1.39 [1.06, 1.85]
+17 midges 10x, one year sheet   0.83 [0.67, 1.01] 0.83 [0.67, 1.02] 0.78 [0.63, 0.96]
+18 midges 10x, one year lyco    1.00 [0.80, 1.30] 0.99 [0.80, 1.28] 1.00 [0.79, 1.30]
+19 midges 10x, sustained cara   1.15 [0.62, 2.14] 1.14 [0.62, 2.17] 1.09 [0.77, 1.52]
+20 midges 10x, sustained stap   0.90 [0.54, 1.41] 0.90 [0.53, 1.44] 0.96 [0.66, 1.36]
+21 midges 10x, sustained opil   0.92 [0.60, 1.31] 0.92 [0.59, 1.31] 0.99 [0.73, 1.34]
+22 midges 10x, sustained gnap   1.52 [1.05, 2.12] 1.52 [1.04, 2.13] 1.41 [1.06, 1.89]
+23 midges 10x, sustained sheet  0.77 [0.53, 1.02] 0.77 [0.53, 1.02] 0.74 [0.54, 0.96]
+24 midges 10x, sustained lyco   0.99 [0.42, 1.72] 0.98 [0.40, 1.71] 0.99 [0.53, 1.48]
+25 sig_proc                     0.36 [0.12, 0.58] 0.36 [0.12, 0.58] 0.19 [0.03, 0.40]
+26 sig_obs                      0.83 [0.69, 0.92] 0.83 [0.70, 0.92] 0.88 [0.80, 0.94]
+27 SD taxa intercept            0.60 [0.29, 1.20] 0.59 [0.29, 1.17] 0.79 [0.47, 1.45]
+28 SD plot intercept            0.28 [0.16, 0.43] 0.27 [0.16, 0.43] 0.43 [0.32, 0.56]
+29 SD site intercept            0.16 [0.04, 0.34] 0.16 [0.04, 0.33] 0.23 [0.04, 0.43]
+30 SD taxa midges               0.17 [0.05, 0.45] 0.17 [0.06, 0.45] 0.18 [0.07, 0.47]
+31 SD taxa time                 0.13 [0.06, 0.33] 0.13 [0.06, 0.33] 0.23 [0.12, 0.53]
+32 SD taxa distance             0.34 [0.16, 0.75] 0.33 [0.15, 0.75] 0.44 [0.24, 0.89]
+
+== tables/effect-sizes.csv, long-run total % change in time ==
+                         effect          taxon median   lo95   hi95 p_above_null
+1 time_total_pct_change_longrun ground beetles  32.30 -32.15 163.37         0.80
+2 time_total_pct_change_longrun   rove beetles -17.05 -52.63  52.72         0.27
+3 time_total_pct_change_longrun     harvestmen -34.60 -61.23   6.93         0.04
+4 time_total_pct_change_longrun ground spiders -40.56 -64.35  -4.00         0.02
+5 time_total_pct_change_longrun  sheet weavers -53.72 -70.94 -28.92         0.00
+6 time_total_pct_change_longrun   wolf spiders -87.23 -95.55 -73.04         0.00

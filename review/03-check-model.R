@@ -1,9 +1,11 @@
 
-# Code-review checks on the fitted model (rds_files/model-fit.rds) and on the
+# Code-review checks on the fitted model (the old fit, now rds_files/review/model-fit-old.rds) and on the
 # effect-size calculations in scripts/05-model-summaries.R. Run from project root:
 #   Rscript review/03-check-model.R > review/03-check-model-output.txt 2>&1
 
 source("scripts/00-preamble.R")
+data_rds <- "rds_files/review/data-fit-old.rds"     # old data and fit, archived
+model_rds <- "rds_files/review/model-fit-old.rds"   # at the 2026/12/30 refit
 options(width = 120, pillar.width = 120)
 
 d <- read_rds(data_rds)

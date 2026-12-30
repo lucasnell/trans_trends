@@ -381,146 +381,51 @@ autoreg_int_error_p <- autoreg_p + int_error_p +
 
 
 # =============================================================================*
-# Effects of 10-fold midge increase ----
+# Effect sizes ----
 # =============================================================================*
 
 #'
-#' Effect sizes below are computed draw by draw, then summarized by the
-#' median and 95% interval, and all are written to `tables/effect-sizes.csv`
-#' at the end of this file. They interpret coefficients as in a
-#' `change = FALSE` model; see `review/ISSUES.md` (S1) before reporting them.
+#' Effects of a 10-fold increase in midges and percent change through time,
+#' computed draw by draw by `effect_size_draws()` (in `00-preamble.R`, which
+#' gives the formulas) and summarized by the median, 95% interval, and
+#' posterior probability that the effect is above its no-effect value.
+#' Time is `time_z = (year - min(year)) / sd(time)`, and midges are
+#' `midges_z`, standardized log midges per day.
 #'
-summ_draws <- function(x) {
-    tibble(median = median(x), lo95 = unname(quantile(x, 0.025)),
-           hi95 = unname(quantile(x, 0.975)))
-}
-
-# Multiplicative effect of a 10-fold increase in midges:
-midge_effects <- re_draws |>
-    filter(coef == "midges") |>
-    mutate(taxon = factor(paste(taxon), levels = taxa_lvls,
-                          labels = tolower(taxa_labs)),
-           summ = map(iters, \(b) summ_draws(10^(b / midges_sd)))) |>
-    select(taxon, summ) |>
-    unnest(summ) |>
-    mutate(effect = "midges_10x_multiplier", .before = 1)
-
-midge_effects |> mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
-
-
-# =============================================================================*
-# Percent change through time ----
-# =============================================================================*
-
-#'
-#' ~~~~ Over the entire time series ~~~~
-#'
-#' LaTeX code showing math for relative change through time.
-#' Below, T is time, T hat is transformed time (used in model fitting),
-#' sigma_T is the standard deviation of time,
-#' y_t is counts at time t, beta_0 is intercept, and
-#' beta_1 is coefficient for time.
-#'
-#' ```latex
-#' \begin{align}
-#' \textrm{Let } \hat{T} &=: \frac{T - \min(T)}{\sigma_T} \\
-#' \log(y) &= \beta_0 + \beta_1 \, \hat{T} \\
-#' y &= \textrm{e}^{\beta_0 + \beta_1 \, \hat{T}} \\
-#' \end{align}
-#'
-#' At initial time, $\hat{T} = 0$:
-#' \begin{align}
-#' y_0 &= \textrm{e}^{\beta_0} \\
-#' \end{align}
-#'
-#' At last time, $m$:
-#' \begin{align}
-#' y_m &= \textrm{e}^{\beta_0 + \beta_1 \, \hat{T}_m} \\
-#' \end{align}
-#'
-#' Relative change between these times:
-#' \begin{align}
-#' \frac{y_m - y_0}{y_0} &= \frac{\textrm{e}^{\beta_0 + \beta_1 \, \hat{T}_m} - \textrm{e}^{\beta_0}}{
-#'     \textrm{e}^{\beta_0}}\\
-#'     &= \textrm{e}^{\beta_1 \, \hat{T}_m} - 1
-#' \end{align}
-#' ```
+#' Under `change = TRUE` (the current fit), a coefficient is the effect of a
+#' one-year change in a predictor, and a sustained change has effect
+#' beta / (1 - phi) (review/ISSUES.md, S1). The table has both.
 #'
 
-# Max transformed time (`\hat{T}_m` above)
-max_time_z <- read_rds(data_rds) |>
-    group_by(trans, distance, taxon) |>
-    filter(time_z == max(time_z)) |>
-    ungroup() |>
-    getElement("time_z") |>
-    unique()
-
-stopifnot(length(max_time_z) == 1L)
-
-time_total_effects <- re_draws |>
-    filter(coef == "time") |>
-    mutate(taxon = factor(paste(taxon), levels = taxa_lvls,
-                          labels = tolower(taxa_labs)),
-           summ = map(iters, \(b) summ_draws(100 * (exp(b * max_time_z) - 1)))) |>
-    select(taxon, summ) |>
-    unnest(summ) |>
-    mutate(effect = "time_total_pct_change", .before = 1)
-
-time_total_effects |> mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
-
-
-
-
-#'
-#' ~~~~ Over one year ~~~~
-#'
-#' LaTeX code showing same as above but for just one year.
-#' All parameters are the same except that T tilde is partially transformed
-#' time, where the minimum is subtracted but the standard deviation is not
-#' included.
-#'
-#' ```latex
-#' \begin{align}
-#' \textrm{Let } \tilde{T} &=: T - \min(T) \\
-#' \log(y) &= \beta_0 + \beta_1 \, \tilde{T} / \sigma_T \\
-#' y &= \textrm{e}^{\beta_0 + \beta_1 \, \tilde{T} / \sigma_T} \\
-#' \end{align}
-#'
-#' At initial time, $\tilde{T} = 0$:
-#' \begin{align}
-#' y_0 &= \textrm{e}^{\beta_0} \\
-#' \end{align}
-#'
-#' At the next time point, $\tilde{T} = 1$:
-#' \begin{align}
-#' y_1 &= \textrm{e}^{\beta_0 + \beta_1 / \sigma_T} \\
-#' \end{align}
-#'
-#' Relative change between these times:
-#' \begin{align}
-#' \frac{y_1 - y_0}{y_0} &= \frac{\textrm{e}^{\beta_0 + \beta_1  / \sigma_T} - \textrm{e}^{\beta_0}}{
-#'     \textrm{e}^{\beta_0}}\\
-#'     &= \textrm{e}^{\beta_1 / \sigma_T} - 1
-#' \end{align}
-#' ```
-#'
-
+fit_change <- isTRUE(model_fit$options$change)
 
 time_sd <- with(read_rds(data_rds), sd(time))
+time_z_seq <- read_rds(data_rds) |>
+    distinct(time, time_z) |>
+    arrange(time) |>
+    getElement("time_z")
 
+phi_draws <- rstan::extract(model_fit$stan, "phi")[[1]]
+colnames(phi_draws) <- gsub("^taxon", "", model_fit$ar_names)
 
-time_year_effects <- re_draws |>
-    filter(coef == "time") |>
-    mutate(taxon = factor(paste(taxon), levels = taxa_lvls,
-                          labels = tolower(taxa_labs)),
-           summ = map(iters, \(b) summ_draws(100 * (exp(b / time_sd) - 1)))) |>
-    select(taxon, summ) |>
+effect_sizes <- re_draws |>
+    filter(coef %in% c("midges", "time")) |>
+    select(taxon, coef, iters) |>
+    pivot_wider(names_from = coef, values_from = iters) |>
+    mutate(eff = pmap(list(midges, time, taxon), \(bm, bt, tx) {
+        effect_size_draws(bm, bt, phi_draws[, tx], fit_change, midges_sd,
+                          time_sd, time_z_seq)
+    })) |>
+    select(taxon, eff) |>
+    unnest(eff) |>
+    mutate(summ = map2(draws, null, summ_effect_draws)) |>
+    select(effect, taxon, summ) |>
     unnest(summ) |>
-    mutate(effect = "time_one_year_pct_change", .before = 1)
+    mutate(taxon = factor(paste(taxon), levels = taxa_lvls,
+                          labels = tolower(taxa_labs))) |>
+    arrange(effect, taxon)
 
-time_year_effects |> mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
-
-
+effect_sizes |> mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
 
 
 # =============================================================================*
@@ -528,5 +433,4 @@ time_year_effects |> mutate(across(where(is.numeric), \(x) num(x, digits = 3)))
 # =============================================================================*
 
 if (!dir.exists("tables")) dir.create("tables")
-bind_rows(midge_effects, time_total_effects, time_year_effects) |>
-    write_csv("tables/effect-sizes.csv")
+write_csv(effect_sizes, "tables/effect-sizes.csv")

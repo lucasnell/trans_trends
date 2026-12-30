@@ -29,7 +29,10 @@ data_df <- read_rds(data_rds)
 
 if (! file.exists(model_rds) || .REFIT_MODELS) {
 
-    # Takes ~15 min on my machine with >= 4 threads:
+    # `start = "stationary"` draws each series' first latent state from the
+    # model's stationary distribution. `start_mean` uses the series' mean midges
+    # for that state, so it doesn't need midges from before 2008 (S2 in
+    # review/ISSUES.md). Requires TransTrendsPkg >= 1.0.7.
     model_fit <- armm(formula = count ~ midges_z + time_z + dist_z +
                           (1 | taxon + taxon_plot + taxon_trans) +
                           (midges_z + time_z + dist_z | taxon) +
@@ -43,6 +46,8 @@ if (! file.exists(model_rds) || .REFIT_MODELS) {
                       y_scale = NULL,
                       hmc = TRUE,
                       change = TRUE,
+                      start = "stationary",
+                      start_mean = ~ midges_z,
                       rstan_control = list(iter = 6000, chains = 4, seed = 130748637,
                                            control = list(adapt_delta = 0.99)))
     write_rds(model_fit, model_rds)

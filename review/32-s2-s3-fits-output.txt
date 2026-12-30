@@ -1,0 +1,13 @@
+== Stan data from ext_stan_data() vs. the old fit's armm() data ==
+Fields compared: g_per_ff, lev_per_g, b_groups, x, n_coef, p_groups, y, n_obs, n_ts, obs_per, time, p_bound, change, offset 
+ g_per_ff lev_per_g  b_groups         x    n_coef  p_groups         y     n_obs 
+     TRUE      TRUE      TRUE      TRUE      TRUE      TRUE      TRUE      TRUE 
+     n_ts   obs_per      time   p_bound    change    offset 
+     TRUE      TRUE      TRUE      TRUE      TRUE      TRUE 
+
+== New data (current data/myv_arth.csv) ==
+Rows: 1152  series: 96  years: 2008-2019 
+Rows per series: 12 
+Taxon x year levels: 72 
+hash mismatch so recompiling; make sure Stan code ends with a blank line
+Prototype Stan model compiled.

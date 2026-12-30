@@ -5,6 +5,8 @@
 #   Rscript review/04-check-year-shocks.R > review/04-check-year-shocks-output.txt 2>&1
 
 source("scripts/00-preamble.R")
+data_rds <- "rds_files/review/data-fit-old.rds"     # old data and fit, archived
+model_rds <- "rds_files/review/model-fit-old.rds"   # at the 2026/12/30 refit
 options(width = 120, pillar.width = 120)
 
 d <- read_rds(data_rds)

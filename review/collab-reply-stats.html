@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reply on Model Comments</title>
+<style>
+  :root { --fg:#1d1f21; --muted:#5f6368; --line:#d9dce0; --bg:#ffffff; --panel:#f6f7f9; --accent:#1f5f8b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 48px; }
+  h1 { font-size: 1.5em; margin: 0 0 4px; }
+  h2 { font-size: 1.15em; margin: 30px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--accent); }
+  h3 { font-size: 1em; margin: 18px 0 6px; }
+  p, li { margin: 6px 0; }
+  .note { color: var(--muted); font-size: 0.9em; margin: 0 0 14px; }
+  .verdict { background: var(--panel); border-left: 3px solid var(--accent); padding: 8px 12px; margin: 10px 0; }
+  table { border-collapse: collapse; margin: 8px 0 4px; font-size: 0.92em; width: 100%; }
+  th, td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--panel); font-weight: 600; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    ol.steps li { margin: 4px 0; }
+  code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel); padding: 0 3px; border-radius: 3px; }
+  .wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>Reply on model comments</h1>
+<p class="note">Dates are year/month/day. Written 2026/12/21. All results use the corrected data (data fixes E1–E9).</p>
+
+<p><strong>Fits referred to below:</strong></p>
+<div class="wrap"><table>
+<tr><th>Fit</th><th>Description</th></tr>
+<tr><td>Current</td><td>Current paper model (<code>change = TRUE</code>, first year μ₁ = x₁·β)</td></tr>
+<tr><td>Stationary start</td><td>As current, but the first year drawn from the long-run distribution</td></tr>
+<tr><td>Year effect (obs.)</td><td>Stationary start plus a taxon × year random intercept in the observation equation; <code>change = TRUE</code> or <code>change = FALSE</code></td></tr>
+<tr><td>Year effect (proc.)</td><td>Same, with the effect added to process error so it carries over; <code>change = FALSE</code></td></tr>
+</table></div>
+
+<h2>1. Initial values</h2>
+<div class="verdict">Agreed: a free latent initial value for each series, with a prior. This also removes the start-up drift that the current setup creates.</div>
+<p>The lagged-midge comparison makes this necessary, and it also favours <code>change = TRUE</code>. Under <code>change = FALSE</code> the second year depends on μ₁ − x₁·β, so a lagged model would need 2007 midges. Under <code>change = TRUE</code>, μ₂ = x₂·β + φ·μ₁ needs only x₂.</p>
+<h3>Choice of prior</h3>
+<p>The latent state μ is the log catch rate per trap-day.</p>
+<ul>
+<li><strong>Lognormal on abundance</strong> = normal on μ₁. It is symmetric on the scale the model works on and matches the observation model.</li>
+<li><strong>Exponential on abundance</strong> is not diffuse on that scale. If e<sup>μ₁</sup> ~ Exponential(r), then μ₁ has a skewed (Gumbel-type) distribution with standard deviation fixed at π/√6 ≈ 1.28 and a long left tail toward near-zero abundance. That is a shape assumption, not a vague one.</li>
+</ul>
+<p><strong>Proposal:</strong> a hierarchical normal prior, μ₁ ~ Normal(m<sub>taxon</sub>, τ) for each series, with m<sub>taxon</sub> ~ Normal(0, 5) and τ ~ Gamma(1.5, 3) as for the other SDs. Here m<sub>taxon</sub> is the taxon's mean starting level and τ the spread among its 16 series. It uses no predictors. The first count informs μ₁ through the same observation likelihood as later years. With observation SD near 0.8, one count pins down μ₁ only loosely, so pooling within taxon helps. This hasn't been fitted yet.</p>
+<h3>Why the start matters</h3>
+<p>Replacing the current start with a stationary one changes the results. The current start penalizes large φ, because a larger φ means more drift away from μ₁ = x₁·β, so φ was held down. Long-run total change, 2008–2019, median [95% interval]:</p>
+<div class="wrap"><table>
+<tr><th>Taxon</th><th>φ, current</th><th>φ, stationary start</th><th>Time, current</th><th>Time, stationary start</th></tr>
+<tr><td>Ground beetles</td><td class="n">0.31</td><td class="n">0.63</td><td class="n">+73% [−4, +248]</td><td class="n">+31% [−33, +183]</td></tr>
+<tr><td>Rove beetles</td><td class="n">0.34</td><td class="n">0.55</td><td class="n">+36% [−26, +177]</td><td class="n">−9% [−51, +76]</td></tr>
+<tr><td>Harvestmen</td><td class="n">0.38</td><td class="n">0.46</td><td class="n">−21% [−54, +44]</td><td class="n">−46% [−69, −10]</td></tr>
+<tr><td>Ground spiders</td><td class="n">0.04</td><td class="n">0.19</td><td class="n">−29% [−57, +16]</td><td class="n">−39% [−65, +1]</td></tr>
+<tr><td>Sheet weavers</td><td class="n">0.17</td><td class="n">0.28</td><td class="n">−65% [−78, −45]</td><td class="n">−67% [−80, −48]</td></tr>
+<tr><td>Wolf spiders</td><td class="n">0.52</td><td class="n">0.68</td><td class="n">−93% [−97, −87]</td><td class="n">−95% [−99, −89]</td></tr>
+</table></div>
+<p>The free-start version should be compared against both columns once it is fitted.</p>
+
+<h2>2. Year × taxon random effect</h2>
+<div class="verdict">Leaving it out of the main model is a reasonable scope decision. It doesn't model correlation across taxa, though, and it changes the midge result, so it should be reported as a sensitivity analysis.</div>
+<h3>What it is</h3>
+<ul>
+<li>Each taxon gets its own 12 year effects, independent of the other taxa's. It has no cross-taxon correlations, says nothing about food-web interactions, and needs no correlations among random effects. It is a separate variance component.</li>
+<li>It addresses correlation among the 16 plots of one taxon in one year. The current model treats them as 16 independent observations.</li>
+</ul>
+<h3>Does it have the intended effect?</h3>
+<p>Yes. Share of residual variance explained by year × taxon (posterior-mean residuals; about 0.06 expected if residuals were independent):</p>
+<div class="wrap"><table>
+<tr><th>Fit</th><th>Process deviates</th><th>Observation residuals</th></tr>
+<tr><td>Current</td><td class="n">0.24</td><td class="n">0.27</td></tr>
+<tr><td>Year effect (any of the four variants)</td><td class="n">≤ 0.011</td><td class="n">≤ 0.012</td></tr>
+</table></div>
+<p>Its SD is 0.53–0.58, about the size of the observation SD, which falls from 0.81 to 0.55–0.60.</p>
+<h3>Why it matters here</h3>
+<p>60% of the variance in standardized midges is among years, so the midge effects rest mostly on 12 years. Without year-level noise, the model credits year-to-year covariation to midges. Sustained 10-fold midge multiplier for ground spiders, median [95%]:</p>
+<div class="wrap"><table>
+<tr><th>Fit</th><th>Ground spiders</th></tr>
+<tr><td>Stationary start, no year effect</td><td class="n">1.46 [1.02, 2.03]</td></tr>
+<tr><td>Year effect (obs.), <code>change = TRUE</code></td><td class="n">1.02 [0.73, 1.60]</td></tr>
+<tr><td>Year effect (obs.), <code>change = FALSE</code></td><td class="n">1.05 [0.82, 1.49]</td></tr>
+<tr><td>Year effect (proc.), <code>change = FALSE</code></td><td class="n">1.04 [0.80, 1.48]</td></tr>
+</table></div>
+<p>With the year effect, no taxon's midge interval excludes 1. Time trends also widen and shrink toward a common decline of about 50%. Wolf spiders are the only taxon whose decline is clear in most variants; in the process variant even their interval includes zero (−59% [−87, +9]).</p>
+<p><strong>Fitting:</strong> the <code>change = FALSE</code> observation version samples cleanly. <code>change = TRUE</code> with the effect in the process did not sample reliably even when run longer (E-BFMI 0.03, R-hat 1.09). In a simulation check, the 95% intervals covered 29 of 31 and 28 of 31 true values.</p>
+<p><strong>Proposal:</strong> keep the main model as planned and report the year-effect fit in the supplement. If the paper reports a midge effect for ground spiders, it should say this effect doesn't survive allowing for shared year variation.</p>
+<p>Agreed on not estimating correlations among random effects. That is a separate question and doesn't affect this one.</p>
+
+<h2>3. Effect sizes and φ</h2>
+<div class="verdict">β / (1 − φ) is right, but it grows without bound as φ → 1; it doesn't go to 0. The pulse reading is fine for midges. It doesn't work for the time trend.</div>
+<h3>Derivation</h3>
+<p>Under <code>change = TRUE</code>: μ<sub>t</sub> = x<sub>t</sub>·β + φ·μ<sub>t−1</sub> + ε<sub>t</sub>. Here μ is log catch rate, x the predictors, β the coefficients, φ the autoregressive parameter, and ε the process error with mean 0.</p>
+<ol class="steps">
+<li>Take expectations, with m<sub>t</sub> = E[μ<sub>t</sub>]: m<sub>t</sub> = x<sub>t</sub>·β + φ·m<sub>t−1</sub>.</li>
+<li>Hold x at a constant x̄. The equilibrium m* satisfies m* = x̄·β + φ·m*, so m* = x̄·β / (1 − φ), for |φ| &lt; 1.</li>
+<li><strong>Sustained change:</strong> raise one predictor by 1 for good. m* rises by β / (1 − φ).</li>
+<li><strong>Pulse:</strong> raise it in year s only. m<sub>s</sub> rises by β, m<sub>s+1</sub> by φ·β, and m<sub>s+k</sub> by φ<sup>k</sup>·β. The total over all later years is β·(1 + φ + φ² + …) = β / (1 − φ).</li>
+<li><strong>Under <code>change = FALSE</code></strong> the model is m<sub>t</sub> = x<sub>t</sub>·β, with AR(1) deviations of mean 0, so the pulse and sustained effects are both β.</li>
+</ol>
+<p>Example: β = 0.1 and φ = 0.5 give a one-year effect of 0.1 and a sustained effect of 0.2.</p>
+<p><strong>φ = 1.</strong> 1 − φ = 0, so the sustained effect diverges. The model becomes a random walk with drift, μ<sub>t</sub> = μ<sub>t−1</sub> + x<sub>t</sub>·β + ε<sub>t</sub>. A sustained one-unit change in x adds β every year and the level never settles. The predictors' effect accumulates; the random component doesn't replace it.</p>
+<h3>Midges</h3>
+<p>Reporting the pulse is a legitimate choice. Suggested wording: "the immediate effect on catch rate of a one-year, 10-fold change in midges, which then decays by a factor φ each year."</p>
+<h3>Time</h3>
+<p>Time increases every year, so the trend is a sustained input by construction. In the long run, log catch rate changes by β<sub>time</sub> / (σ<sub>T</sub>·(1 − φ)) per year, where σ<sub>T</sub> is the SD used to standardize time. The current percent-change-through-time calculation uses β alone, which understates trends where φ is large. In the current model, total change over 2008–2019 using β alone versus the long-run slope is −73% versus −93% for wolf spiders and +46% versus +73% for ground beetles.</p>
+
+<h2>4. Priors</h2>
+<div class="verdict">Agreed that 0.59 contraction means the data inform the estimate. The more important check is on the slope SDs.</div>
+<p>Contraction = 1 − posterior variance / prior variance, which ranges from 0 to 1. In the simulation check, the among-taxa SDs of the midge and time slopes had true values of 0.09–0.12, and the Gamma(1.5, 3) prior gave posterior medians of 0.19–0.42. These SDs set how far the six taxa's slopes are pulled toward a common value, and with only six taxa the prior has real weight.</p>
+<p>A flatter prior isn't neutral with six groups; it tends to push an SD estimate up. <strong>Proposal:</strong> refit with half-normal(0, 1) on all six among-group SDs and report both.</p>
+
+<h2>5. Shifting sampling window</h2>
+<div class="verdict">A caveat is fine if it gives the size of the effect.</div>
+<p>Least-squares slope of log catch rate on year within plots, all samples versus samples within a common window (day of year 160–205). This is a rough check: standard errors ignore autocorrelation, and it isn't the paper's model. The window keeps 176 of 192 plot-years.</p>
+<div class="wrap"><table>
+<tr><th>Taxon</th><th>All samples</th><th>Common window</th></tr>
+<tr><td>Ground beetles</td><td class="n">0.014</td><td class="n">−0.002</td></tr>
+<tr><td>Rove beetles</td><td class="n">−0.014</td><td class="n">−0.0004</td></tr>
+<tr><td>Harvestmen</td><td class="n">−0.047</td><td class="n">−0.018</td></tr>
+<tr><td>Ground spiders</td><td class="n">−0.036</td><td class="n">−0.036</td></tr>
+<tr><td>Sheet weavers</td><td class="n">−0.082</td><td class="n">−0.046</td></tr>
+<tr><td>Wolf spiders</td><td class="n">−0.180</td><td class="n">−0.181</td></tr>
+</table></div>
+<p>Within the common window, both beetle trends are near zero (the ground-beetle slope changes sign), and the harvestman and sheet-weaver slopes shrink by 61% and 44%. The ground-spider and wolf-spider declines are unchanged. A caveat should say so.</p>
+
+<h2>Proposed next steps</h2>
+<ol>
+<li>Fit the free-start model (<code>change = TRUE</code>, hierarchical normal prior on μ₁) to the corrected data and compare it with the current and stationary-start fits.</li>
+<li>Add the year × taxon fit to the supplement as a sensitivity analysis, with the observation placement.</li>
+<li>Run the prior-sensitivity fit (half-normal(0, 1) on the among-group SDs).</li>
+<li>Report midge effects as one-year (pulse) effects with the wording above, and time trends as long-run changes.</li>
+<li>State the sampling-window caveat with the numbers in section 5.</li>
+</ol>
+</main>
+</body>
+</html>

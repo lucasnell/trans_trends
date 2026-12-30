@@ -1,0 +1,44 @@
+Fit uses change = TRUE 
+
+== Effect sizes from scripts/05 (old fit) ==
+                                   effect          taxon  median    lo95    hi95 p_above_null
+1             midges_10x_multiplier_pulse ground beetles   1.071   0.854   1.345   0.72616667
+2             midges_10x_multiplier_pulse   rove beetles   1.044   0.834   1.311   0.64991667
+3             midges_10x_multiplier_pulse     harvestmen   1.058   0.854   1.304   0.70150000
+4             midges_10x_multiplier_pulse ground spiders   1.590   1.181   2.132   0.99958333
+5             midges_10x_multiplier_pulse  sheet weavers   0.850   0.682   1.062   0.07491667
+6             midges_10x_multiplier_pulse   wolf spiders   0.985   0.790   1.224   0.44433333
+7         midges_10x_multiplier_sustained ground beetles   1.111   0.771   1.582   0.72616667
+8         midges_10x_multiplier_sustained   rove beetles   1.069   0.750   1.516   0.64991667
+9         midges_10x_multiplier_sustained     harvestmen   1.096   0.762   1.563   0.70150000
+10        midges_10x_multiplier_sustained ground spiders   1.625   1.191   2.204   0.99958333
+11        midges_10x_multiplier_sustained  sheet weavers   0.821   0.615   1.074   0.07491667
+12        midges_10x_multiplier_sustained   wolf spiders   0.972   0.584   1.451   0.44433333
+13       time_one_year_pct_change_longrun ground beetles   6.674   0.637  14.854   0.98525000
+14       time_one_year_pct_change_longrun   rove beetles   3.503  -2.444  10.839   0.86766667
+15       time_one_year_pct_change_longrun     harvestmen  -1.953  -7.408   4.251   0.24850000
+16       time_one_year_pct_change_longrun ground spiders  -2.492  -6.866   2.158   0.14325000
+17       time_one_year_pct_change_longrun  sheet weavers  -9.311 -13.223  -5.245   0.00000000
+18       time_one_year_pct_change_longrun   wolf spiders -21.166 -26.842 -16.038   0.00000000
+19          time_total_pct_change_longrun ground beetles 103.537   7.231 358.778   0.98525000
+20          time_total_pct_change_longrun   rove beetles  46.040 -23.827 210.192   0.86766667
+21          time_total_pct_change_longrun     harvestmen -19.499 -57.113  58.075   0.24850000
+22          time_total_pct_change_longrun ground spiders -24.237 -54.273  26.475   0.14325000
+23          time_total_pct_change_longrun  sheet weavers -65.873 -78.988 -44.710   0.00000000
+24          time_total_pct_change_longrun   wolf spiders -92.692 -96.787 -85.382   0.00000000
+25 time_total_pct_change_trend_from_start ground beetles  96.737   7.004 306.446   0.98525000
+26 time_total_pct_change_trend_from_start   rove beetles  43.388 -22.968 185.692   0.86766667
+27 time_total_pct_change_trend_from_start     harvestmen -18.486 -55.255  51.951   0.24850000
+28 time_total_pct_change_trend_from_start ground spiders -24.154 -54.118  26.202   0.14325000
+29 time_total_pct_change_trend_from_start  sheet weavers -65.149 -78.260 -44.071   0.00000000
+30 time_total_pct_change_trend_from_start   wolf spiders -90.836 -95.077 -82.998   0.00000000
+
+== Against review/03-check-model-output.txt ==
+           taxon                          effect ref_median  median   diff
+1 ground beetles   time_total_pct_change_longrun    103.500 103.537  0.037
+2   wolf spiders   time_total_pct_change_longrun    -92.700 -92.692  0.008
+3 ground spiders   time_total_pct_change_longrun    -24.200 -24.237 -0.037
+4 ground beetles     midges_10x_multiplier_pulse      1.071   1.071  0.000
+5 ground spiders     midges_10x_multiplier_pulse      1.590   1.590  0.000
+6 ground beetles midges_10x_multiplier_sustained      1.111   1.111  0.000
+7  sheet weavers midges_10x_multiplier_sustained      0.821   0.821  0.000
