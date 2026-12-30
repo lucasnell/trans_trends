@@ -119,6 +119,10 @@ midges in the first year (M_trunc below).
   E-BFMI is 0.20 in one chain and 0.27–0.39 in the others; Stan warns below
   0.2. Every φ is within 0.01 of M_trunc and every long-run time trend
   within 1 percentage point (41).
+- **Package versions:** the refit used rstan 2.32.7. `renv.lock` was updated
+  afterwards (rstan 2.39.1), so rerunning `04` gives different draws from the
+  same seed. Under the new versions, 1.0.7's default start still gives the
+  same draws as 1.0.6, and the other checks pass (40).
 - **Still open:** `change = TRUE` versus `change = FALSE` (below).
 
 The first year is set to μ₁ = x₁ · β, with no autoregressive term and no

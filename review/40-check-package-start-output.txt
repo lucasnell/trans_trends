@@ -3,16 +3,16 @@ TransTrendsPkg 1.0.7
 1. Default start, same seed: max abs difference from 1.0.6 draws: 0 
 
 2. First latent states, Stan vs. R (max abs difference):
-   lnorm_poisson change = TRUE  time step 1: 2.66e-15
-   lnorm_poisson change = TRUE  time step 2: 3.55e-15
+   lnorm_poisson change = TRUE  time step 1: 8.88e-16
+   lnorm_poisson change = TRUE  time step 2: 1.78e-15
    lnorm_poisson change = FALSE time step 1: 1.78e-15
    lnorm_poisson change = FALSE time step 2: 1.78e-15
    normal        change = TRUE  time step 1: 4.44e-16
-   normal        change = TRUE  time step 2: 6.66e-16
+   normal        change = TRUE  time step 2: 4.44e-16
    normal        change = FALSE time step 1: 4.44e-16
    normal        change = FALSE time step 2: 4.44e-16
 
-3. Log posterior, package minus prototype, at 10 draws: range of values 208 ; range of differences 0 
+3. Log posterior, package minus prototype, at 10 draws: range of values 111.5 ; range of differences 1.46e-11 
 
 4. Error messages:
    - In `armm`, the `start` argument must be "fixed" or "stationary". 
