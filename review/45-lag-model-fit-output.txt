@@ -1,0 +1,40 @@
+Quadrature vs integrate(), max error in log probability: 1.2e-07 
+
+== PSIS-LOO by model ==
+ model    elpd p_loo k_above_0.7 max_k years_k_above_0.7
+  main -4043.4 237.5           8  0.90                12
+    L1 -4025.1 211.0           8  0.82                12
+    L2 -4039.3 205.4           6  0.95                12
+  Lead -4038.7 203.7           4  0.83                12
+
+== Difference in elpd from the main model (positive = better than main) ==
+ model diff se_obs se_year years_better
+    L1 18.3    7.1    20.1            5
+    L2  4.1    6.9    16.7            4
+  Lead  4.7    4.1     8.2            7
+
+== Same differences by year ==
+       L1   L2 Lead
+2008 -2.6 -2.7 -1.1
+2009 -0.4 -1.4 -0.1
+2010 -1.0 -2.7 -4.4
+2011 15.4  2.9  2.0
+2012  8.7 11.4  0.5
+2013  6.2  6.2  5.2
+2014 -3.4 -3.4 -1.3
+2015 -3.6 -1.0  1.5
+2016 -2.4 -5.6  0.2
+2017  2.3  3.4  2.0
+2018  0.9 -0.2  1.2
+2019 -1.8 -2.7 -1.0
+
+== Same differences by taxon ==
+        L1   L2 Lead
+cara   2.8  1.4 -0.7
+stap  -0.7 -0.2 -0.6
+opil  -2.3 -0.7 -0.5
+gnap   7.3 -3.4  1.4
+sheet  0.7 -1.8  1.3
+lyco  10.5  8.9  3.8
+
+L1 minus Lead: 13.6 , SE with years as units 17.6 

@@ -61,6 +61,7 @@ root. Each script's output is saved next to it:
 | `42-manuscript-numbers.R` | `42-manuscript-numbers-output.txt` | Numbers in the manuscript draft of 2026/09/30, recomputed from the new data and the main refit |
 | `43-lagged-midge-fits.R` | fits in `rds_files/review/` (not tracked) | S7: main model with last year's midges (L1, L2) and next year's midges (Lead, a placebo) |
 | `44-compare-lagged-midges.R` | `44-compare-lagged-midges-output.txt` | S7: sampler health and midge effects for the fits in 43 and the main refit |
+| `45-lag-model-fit.R` | `45-lag-model-fit-output.txt` | S7: approximate leave-one-out cross-validation of the main, L1, L2, and Lead models |
 
 Status key: **Open**, **Resolved**, **Partly resolved**, **Won't fix**.
 Open items come first: statistical issues, then questions for collaborators.
@@ -529,6 +530,13 @@ Multiplier of catch for 10-fold more midges, median [95%] (44):
   −0.21). That can't explain sheet weavers, which have no lagged effect.
 - This also applies to the main model: the ground-spider effect of this
   year's midges (1.40) is about the size of the placebo effect (1.34).
+- **Predictive fit (45):** in approximate leave-one-out cross-validation, L1
+  is ahead of the main model by 18.3 (difference in expected log predictive
+  density; SE 7.1 with observations as units, 20.1 with years as units). L2
+  (+4.1) and the placebo (+4.7) are level with the main model. L1's gain
+  comes from 2011–2013 (+30.3), the midge crash and recovery; it is worse
+  than the main model by 12 over the other nine years. Leaving out whole
+  years would need refits: the importance-sampling shortcut fails for all 12.
 - Time trends barely change with lagged midges, except that ground spiders
   go from −41% to −51% in L2.
 
