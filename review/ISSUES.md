@@ -58,6 +58,7 @@ root. Each script's output is saved next to it:
 | `39-run-fits.sh` (fits via `32-s2-s3-fits.R`), `39-compare-start-fits.R` | `39-compare-start-fits-output.txt`, `39-compare-start-fits-effects.csv` | S2: first-year treatments on the truncated data (package, stationary, stationary with mean midges, free) |
 | `40-check-package-start.R` | `40-check-package-start-output.txt` | S2: checks of the `start` and `start_mean` arguments in TransTrendsPkg 1.0.7 |
 | `41-check-main-refit.R` | `41-check-main-refit-output.txt` | S2: sampler health and results of the main refit, against M_trunc and A_trunc |
+| `42-manuscript-numbers.R` | `42-manuscript-numbers-output.txt` | Numbers in the manuscript draft of 2026/09/30, recomputed from the new data and the main refit |
 
 Status key: **Open**, **Resolved**, **Partly resolved**, **Won't fix**.
 Open items come first: statistical issues, then questions for collaborators.
@@ -544,7 +545,7 @@ paper's interpretation, not a data fix.
 - [x] Choose the first-year treatment and move it into the package (S2).
 - [x] Commit and push package 1.0.7 and update `renv.lock`.
 - [x] Remake the figures from the refit (`03` and `05`; axis limits widened).
-- [ ] Update the paper's numbers from the refit.
+- [ ] Update the paper's numbers from the refit (list from 42).
 
 ---
 
