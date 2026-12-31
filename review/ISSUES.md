@@ -59,6 +59,8 @@ root. Each script's output is saved next to it:
 | `40-check-package-start.R` | `40-check-package-start-output.txt` | S2: checks of the `start` and `start_mean` arguments in TransTrendsPkg 1.0.7 |
 | `41-check-main-refit.R` | `41-check-main-refit-output.txt` | S2: sampler health and results of the main refit, against M_trunc and A_trunc |
 | `42-manuscript-numbers.R` | `42-manuscript-numbers-output.txt` | Numbers in the manuscript draft of 2026/09/30, recomputed from the new data and the main refit |
+| `43-lagged-midge-fits.R` | fits in `rds_files/review/` (not tracked) | S7: main model with last year's midges (L1, L2) and next year's midges (Lead, a placebo) |
+| `44-compare-lagged-midges.R` | `44-compare-lagged-midges-output.txt` | S7: sampler health and midge effects for the fits in 43 and the main refit |
 
 Status key: **Open**, **Resolved**, **Partly resolved**, **Won't fix**.
 Open items come first: statistical issues, then questions for collaborators.
@@ -487,6 +489,47 @@ among-taxa intercept SD; a contraction of 0.59 is not "barely informs".
   prior noted.
 - Not yet checked: the same prior on the other among-taxa SDs (midge, time,
   and distance slopes), which do affect pooling of the effects (S3, 34).
+
+### S7. Lagged effects of midges — Open (fitted; interpretation to decide)
+
+*Oikos* reviewer 2 suggests that predators may increase the year after high
+midge abundance, through fecundity. The main model already lets effects carry
+over through φ; these fits (43, 44) add last year's midges as a predictor, on
+the same data and with the same settings. The models were chosen before
+fitting: L1 (this and last year's midges), L2 (last year's only), and Lead
+(this and next year's midges; a placebo, since next year's midges can't
+affect this year's catch).
+
+Multiplier of catch for 10-fold more midges, median [95%] (44):
+
+| Taxon | This year, main model | This year, L1 | Extra effect of last year, L1 | Next year (placebo), Lead |
+|---|---|---|---|---|
+| Ground beetles | 1.05 [0.86, 1.30] | 1.24 [0.97, 1.61] | 0.75 [0.57, 0.97] | 1.07 [0.82, 1.31] |
+| Rove beetles | 0.95 [0.77, 1.17] | 0.98 [0.76, 1.26] | 0.95 [0.74, 1.24] | 1.12 [0.88, 1.36] |
+| Harvestmen | 0.95 [0.78, 1.16] | 0.96 [0.76, 1.20] | 1.02 [0.80, 1.31] | 1.22 [0.99, 1.49] |
+| Ground spiders | 1.40 [1.03, 1.89] | 1.84 [1.38, 2.47] | 0.60 [0.46, 0.78] | 1.34 [1.11, 1.72] |
+| Sheet weavers | 0.83 [0.67, 1.01] | 0.83 [0.67, 1.04] | 0.93 [0.75, 1.17] | 1.23 [1.01, 1.50] |
+| Wolf spiders | 1.00 [0.80, 1.30] | 1.36 [1.05, 1.76] | 0.54 [0.41, 0.70] | 1.35 [1.11, 1.71] |
+
+- Sampling is healthy in all three (no divergences or tree-depth hits, R-hat
+  ≤ 1.018, minimum effective sample size 218, E-BFMI ≥ 0.35).
+- No taxon shows the increase the reviewer expected. Last year's midges have
+  a negative extra effect on ground beetles, ground spiders, and wolf
+  spiders, also with this year's midges left out (L2; ground beetles then
+  include 1).
+- **The placebo fails:** next year's midges have an "effect" whose 95%
+  interval excludes 1 for three of six taxa. So these intervals are too
+  narrow for predictors that vary mostly among years (57% of last year's
+  midges does), as expected without a shared year effect (S3). The lagged
+  effects of ground and wolf spiders are about twice the placebo's size on
+  the log scale; the ground-beetle one is similar to it.
+- The placebo could partly reflect a real lag, because next year's and last
+  year's midges are weakly related given this year's (partial correlation
+  −0.21). That can't explain sheet weavers, which have no lagged effect.
+- This also applies to the main model: the ground-spider effect of this
+  year's midges (1.40) is about the size of the placebo effect (1.34).
+- Time trends barely change with lagged midges, except that ground spiders
+  go from −41% to −51% in L2.
 
 ## Open: questions for collaborators
 
