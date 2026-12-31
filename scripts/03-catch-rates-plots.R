@@ -67,7 +67,7 @@ cr_plotter <- function(.df, x_var, grp_var) {
                   "Rove beetles" = 3L,
                   "Ground spiders" = 3L)[[txn]]
     # now set y limits and labels (breaks are log1p(labels)):
-    y_max <- c(2.569, 1.684, 1.329)[[y_idx]]
+    y_max <- c(2.569, 1.872, 1.618)[[y_idx]]
     y_labs <- list(c(0, 2, 8), c(0, 1, 4), c(0, 1, 2.5))[[y_idx]]
     # Similar but for transforming between catch rates and midge abundances:
     b0 <- -midges_mu / midges_sd

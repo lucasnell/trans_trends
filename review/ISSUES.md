@@ -114,15 +114,15 @@ midges in the first year (M_trunc below).
   the first states match the formula recomputed in R; and the log posterior
   equals the prototype's (40).
 - **Main refit:** `04-fit_models.R` uses `start = "stationary"` and
-  `start_mean = ~ midges_z` (6,000 iterations). No divergences, no
-  maximum-tree-depth hits, R-hat ≤ 1.010, minimum effective sample size 350.
-  E-BFMI is 0.20 in one chain and 0.27–0.39 in the others; Stan warns below
-  0.2. Every φ is within 0.01 of M_trunc and every long-run time trend
-  within 1 percentage point (41).
-- **Package versions:** the refit used rstan 2.32.7. `renv.lock` was updated
-  afterwards (rstan 2.39.1), so rerunning `04` gives different draws from the
-  same seed. Under the new versions, 1.0.7's default start still gives the
-  same draws as 1.0.6, and the other checks pass (40).
+  `start_mean = ~ midges_z` (6,000 iterations; rstan 2.39.1, as in
+  `renv.lock`). No divergences, R-hat ≤ 1.007, minimum effective sample size
+  396, E-BFMI 0.23–0.42. One of the four chains hit the maximum tree depth
+  on almost every draw (2,994 of 3,000), which makes sampling less efficient.
+  Every φ is within 0.01 of M_trunc and every long-run time trend within 1
+  percentage point (41).
+- **Package versions:** the same seed gives different draws under rstan
+  2.39.1 than under 2.32.7. Under the new versions, 1.0.7's default start
+  still gives the same draws as 1.0.6, and the other checks pass (40).
 - **Still open:** `change = TRUE` versus `change = FALSE` (below).
 
 The first year is set to μ₁ = x₁ · β, with no autoregressive term and no
@@ -543,7 +543,8 @@ paper's interpretation, not a data fix.
   planned for this paper.
 - [x] Choose the first-year treatment and move it into the package (S2).
 - [x] Commit and push package 1.0.7 and update `renv.lock`.
-- [ ] Remake the model figures and update the paper's numbers from the refit.
+- [x] Remake the figures from the refit (`03` and `05`; axis limits widened).
+- [ ] Update the paper's numbers from the refit.
 
 ---
 

@@ -232,9 +232,9 @@ slope_density_df <- extract_effect_info(model_fit, "fixed", "density")
 slope_sd_density_df <- extract_effect_info(model_fit, "random", "density")
 
 slope_ui_df <- extract_effect_info(model_fit, "fixed", "ui") |>
-    mutate(y = -0.2 - 0.2 * (as.integer(coef)-1))
+    mutate(y = -0.33 - 0.33 * (as.integer(coef)-1))
 slope_sd_ui_df <- extract_effect_info(model_fit, "random", "ui") |>
-    mutate(y = -0.2 - 0.2 * (as.integer(coef)-1))
+    mutate(y = -0.33 - 0.33 * (as.integer(coef)-1))
 
 
 coef_mean_p <- slope_density_df |>
@@ -247,16 +247,16 @@ coef_mean_p <- slope_density_df |>
                  alpha = 0.5, linewidth = 0.5, position = "identity") +
     geom_text(data = tibble(coef = factor(c("time", "dist", "midges")),
                             value = rep(-1.3, 3),
-                            y = 5 - (0:2 * 0.4),
+                            y = 8.2 - (0:2 * 0.66),
                             lab = c("Time", "Distance", "Midges")),
               aes(y = y, label = lab, color = coef), hjust = 0, vjust = 1,
               fontface = "bold", size = 10 / 2.8) +
     scale_fill_manual(values = coef_pal, aesthetics = c("color", "fill"),
                       guide = "none") +
     scale_linewidth_manual(values = c(1.5, 0.5), guide = "none") +
-    scale_y_continuous("Density", breaks = c(0, 2, 4)) +
+    scale_y_continuous("Density", breaks = c(0, 3, 6)) +
     scale_x_continuous("Mean for among-taxa response", breaks = -1:1) +
-    coord_cartesian(xlim = c(-1.3, 1.3), ylim = c(-0.6, 5))
+    coord_cartesian(xlim = c(-1.3, 1.3), ylim = c(-1, 8.2))
 
 
 coef_sd_p <- slope_sd_density_df |>
@@ -270,9 +270,9 @@ coef_sd_p <- slope_sd_density_df |>
     scale_fill_manual(values = coef_pal, aesthetics = c("color", "fill"),
                       guide = "none") +
     scale_linewidth_manual(values = c(1.5, 0.5), guide = "none") +
-    scale_y_continuous("Density", breaks = c(0, 2, 4)) +
+    scale_y_continuous("Density", breaks = c(0, 3, 6)) +
     scale_x_continuous("SD for among-taxa response") +
-    coord_cartesian(xlim = c(0, 1.5), ylim = c(-0.6, 5))
+    coord_cartesian(xlim = c(0, 1.5), ylim = c(-1, 8.2))
 
 
 coef_among_p <- (coef_mean_p | coef_sd_p) +
@@ -319,11 +319,11 @@ autoreg_p <- tibble(taxon = factor(gsub("^taxon", "", model_fit$ar_names),
             geom_point(aes(fill = taxon, shape = taxon), size = 3)+
             scale_y_continuous(breaks = 1:6, labels = levels(.dd$taxon)) +
             scale_x_continuous("Autoregressive parameter",
-                               breaks = c(0, 0.3, 0.6)) +
+                               breaks = c(0, 0.4, 0.8)) +
             scale_color_manual(NULL, values = taxa_pal) +
             scale_fill_manual(NULL, values = taxa_pal) +
             scale_shape_manual(NULL, values = taxa_shapes) +
-            coord_cartesian(xlim = c(-0.01, 0.7), ylim = c(0, 7), expand = FALSE) +
+            coord_cartesian(xlim = c(-0.01, 0.9), ylim = c(0, 7), expand = FALSE) +
             theme(axis.text.x = element_text(size = 8,
                                              margin = margin(0,0,0,t=2)),
                   axis.title.x = element_text(size = 10, margin = margin(0,0,0,t=0)),
@@ -340,7 +340,7 @@ autoreg_p <- tibble(taxon = factor(gsub("^taxon", "", model_fit$ar_names),
 int_error_sd_density_df <- extract_effect_info(model_fit, "error", "density")
 
 int_error_sd_ui_df <- extract_effect_info(model_fit, "error", "ui") |>
-    mutate(y = -0.2 - 0.2 * (as.integer(coef)-1))
+    mutate(y = -0.28 - 0.28 * (as.integer(coef)-1))
 
 int_error_p <- int_error_sd_density_df |>
     ggplot(aes(value)) +
@@ -355,14 +355,14 @@ int_error_p <- int_error_sd_density_df |>
                       guide = "none") +
     geom_text(data = int_error_sd_density_df |> distinct(coef) |>
                   mutate(value = 0.04,
-                         y = 7.2 - (0:(n()-1) * 0.5821429)),
+                         y = 10.1 - (0:(n()-1) * 0.82)),
               aes(y = y, label = paste(coef) |> str_remove_all("\\s+"),
                   color = coef), hjust = 0, vjust = 1,
               fontface = "bold", size = 10 / 2.8) +
     scale_linewidth_manual(values = c(1.5, 0.5), guide = "none") +
-    scale_y_continuous("Density", breaks = c(0, 3, 6)) +
+    scale_y_continuous("Density", breaks = c(0, 4, 8)) +
     scale_x_continuous("Standard deviation") +
-    coord_cartesian(xlim = c(-0.03, 1.01), ylim = c(-1, 7.55), expand = FALSE)
+    coord_cartesian(xlim = c(-0.03, 1.01), ylim = c(-1.4, 10.6), expand = FALSE)
 
 
 
