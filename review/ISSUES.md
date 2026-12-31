@@ -521,8 +521,9 @@ Multiplier of catch for 10-fold more midges, median [95%] (44):
   interval excludes 1 for three of six taxa. So these intervals are too
   narrow for predictors that vary mostly among years (57% of last year's
   midges does), as expected without a shared year effect (S3). The lagged
-  effects of ground and wolf spiders are about twice the placebo's size on
-  the log scale; the ground-beetle one is similar to it.
+  effects of ground and wolf spiders are about twice their placebo effects
+  on the log scale; the ground-beetle one is about the size of the largest
+  placebo effects.
 - The placebo could partly reflect a real lag, because next year's and last
   year's midges are weakly related given this year's (partial correlation
   −0.21). That can't explain sheet weavers, which have no lagged effect.
