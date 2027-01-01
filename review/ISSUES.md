@@ -62,6 +62,8 @@ root. Each script's output is saved next to it:
 | `43-lagged-midge-fits.R` | fits in `rds_files/review/` (not tracked) | S7: main model with last year's midges (L1, L2) and next year's midges (Lead, a placebo) |
 | `44-compare-lagged-midges.R` | `44-compare-lagged-midges-output.txt` | S7: sampler health and midge effects for the fits in 43 and the main refit |
 | `45-lag-model-fit.R` | `45-lag-model-fit-output.txt` | S7: approximate leave-one-out cross-validation of the main, L1, L2, and Lead models |
+| `46-leave-year-out-fits.R`, `stan/armm_ss_lnp_holdout.stan` | results in `rds_files/review/loyo/` (not tracked) | S7: 48 leave-one-year-out fits (main, L1, L2, and Lead) |
+| `47-leave-year-out-results.R` | `47-leave-year-out-results-output.txt` | S7: predictive fit of those models for left-out years |
 
 Status key: **Open**, **Resolved**, **Partly resolved**, **Won't fix**.
 Open items come first: statistical issues, then questions for collaborators.
@@ -535,8 +537,23 @@ Multiplier of catch for 10-fold more midges, median [95%] (44):
   density; SE 7.1 with observations as units, 20.1 with years as units). L2
   (+4.1) and the placebo (+4.7) are level with the main model. L1's gain
   comes from 2011–2013 (+30.3), the midge crash and recovery; it is worse
-  than the main model by 12 over the other nine years. Leaving out whole
-  years would need refits: the importance-sampling shortcut fails for all 12.
+  than the main model by 12 over the other nine years.
+- **Leave-one-year-out (46, 47):** predicting a whole year's counts from the
+  other years. LOYOIC = −2 × elpd; lower is better; SEs use years as units.
+  L2 was added after seeing the other three.
+
+  | Model | LOYOIC | Difference from main | SE | Years better than main |
+  |---|---|---|---|---|
+  | Main (this year) | 8234.7 | – | – | – |
+  | L1 (this and last year) | 8240.9 | +6.2 | 34.5 | 5 of 12 |
+  | L2 (last year) | 8215.1 | −19.6 | 43.4 | 4 of 12 |
+  | Lead (placebo) | 8275.3 | +40.6 | 46.1 | 5 of 12 |
+
+  No difference exceeds its SE, so there is no clear predictive support for a
+  lagged effect. L1 and L2 do better than main in 2011–2013 and worse over
+  the other nine years (elpd −23.0 and −18.1). Some of the 48 fits mixed
+  poorly (R-hat up to 1.10, 47 divergences in total), but halves of the draws
+  agree within 0.9 elpd per year.
 - Time trends barely change with lagged midges, except that ground spiders
   go from −41% to −51% in L2.
 

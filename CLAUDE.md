@@ -37,7 +37,7 @@ Run scripts from the project root, in order:
   top). Update it whenever an issue changes.
 - Every number in a note comes from `review/NN-name.R` with its output saved
   as `review/NN-name-output.txt`; add each script to the table in
-  `ISSUES.md`. Next number: 46.
+  `ISSUES.md`. Next number: 48.
 - In reports, write dates with slashes (2012/06/05, or 06/05 when the year is
   clear) and put a note under the title that dates are year/month/day.
 
