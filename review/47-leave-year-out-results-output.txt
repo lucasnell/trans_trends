@@ -48,3 +48,10 @@ opil       -8.0      -2.6        -1.4      -6.7
 gnap        6.1      -1.5        -2.4       8.5
 sheet      -2.3      -0.8         0.0      -2.3
 lyco        5.5       9.7        -7.0      12.5
+
+== Differences in LOYOIC from the best (lowest) model ==
+  model LOYOIC delta   se years_better_than_best
+1    L2 8215.1   0.0  0.0                      0
+2  main 8234.7  19.6 43.4                      8
+3    L1 8240.9  25.8 25.5                      5
+4  Lead 8275.3  60.2 49.9                      5

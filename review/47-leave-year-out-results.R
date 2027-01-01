@@ -36,3 +36,9 @@ cat("\n== By held-out year ==\n"); print(round(by_y, 1))
 cat("\n== Without 2011-2013 (midge crash and recovery) ==\n")
 print(round(colSums(by_y[!rownames(by_y) %in% 2011:2013, ]), 1))
 cat("\n== By taxon ==\n"); print(round(sapply(cmp, \(z) tapply(z, p$taxon, sum)), 1))
+cat("\n== Differences in LOYOIC from the best (lowest) model ==\n")
+tot <- -2 * colSums(p[mods]); best <- names(which.min(tot))
+print(map_dfr(names(sort(tot)), \(m) { z <- tapply(p[[m]] - p[[best]], p$year, sum)
+    tibble(model = m, LOYOIC = tot[[m]], delta = -2 * sum(z), se = 2 * se(z),
+           years_better_than_best = sum(z > 0)) }) |>
+    mutate(across(where(is.double), \(x) round(x, 1))) |> as.data.frame())
